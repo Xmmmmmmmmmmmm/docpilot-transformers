@@ -1,0 +1,219 @@
+{
+  "query": "max_length 和 max_new_tokens 都能控制长度，设置时怎样避免把输入长度计算错？",
+  "expanded_query": "max_length 和 max_new_tokens 都能控制长度，设置时怎样避免把输入长度计算错？ input length",
+  "version": "v4.57.1",
+  "mode": "hybrid_rrf_bilingual_terms",
+  "embedding_model": "intfloat/multilingual-e5-small",
+  "query_windows": 1,
+  "results": [
+    {
+      "id": "95453938882a298c",
+      "title": "GenerationConfig parameter documentation",
+      "heading": "",
+      "text": "        max_length (`int`, *optional*, defaults to 20):\n            The maximum length the generated tokens can have. Corresponds to the length of the input prompt +\n            `max_new_tokens`. Its effect is overridden by `max_new_tokens`, if also set.\n        max_new_tokens (`int`, *optional*):\n            The maximum numbers of tokens to generate, ignoring the number of tokens in the prompt.\n        min_length (`int`, *optional*, defaults to 0):\n            The minimum length of the sequence to be generated. Corresponds to the length of the input prompt +\n            `min_new_tokens`. Its effect is overridden by `min_new_tokens`, if also set.\n        min_new_tokens (`int`, *optional*):\n            The minimum numbers of tokens to generate, ignoring the number of tokens in the prompt.\n        early_stopping (`bool` or `str`, *optional*, defaults to `False`):\n            Controls the stopping condition for beam-based methods, like beam-search. It accepts the following values:\n            `True`, where the generation stops as soon as there are `num_beams` complete candidates; `False`, where an\n            heuristic is applied and the generation stops when is it very unlikely to find better candidates;\n            `\"never\"`, where the beam search procedure only stops when there cannot be better candidates (canonical\n            beam search algorithm).\n        max_time (`float`, *optional*):\n            The maximum amount of time you allow the computation to run for in seconds. generation will still finish\n            the current pass after allocated time has been passed.\n        stop_strings (`str or list[str]`, *optional*):\n            A string or a list of strings that should terminate generation if the model outputs them.\n\n        > Parameters that control the generation strategy used\n\n        do_sample (`bool`, *optional*, defaults to `False`):\n            Whether or not to use sampling ; use greedy decoding otherwise.\n        num_beams (`int`, *optional*, defaults to 1):\n            Number of beams for beam search. 1 means no beam search.\n\n        > Parameters that control the cache\n",
+      "path": "src/transformers/generation/configuration_utils.py",
+      "start": 107,
+      "end": 137,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "api_source_reference",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/src/transformers/generation/configuration_utils.py#L107-L137",
+      "score": 0.03174603,
+      "ranks": {
+        "bm25": 3,
+        "vector": 3
+      },
+      "base_rank": 3,
+      "matched_terms": [
+        "max_length",
+        "max_new_tokens"
+      ]
+    },
+    {
+      "id": "eafc5e7ac4d5c24f",
+      "title": "Generation strategies",
+      "heading": "generate.py",
+      "text": "```py\nimport torch\n\ndef generate(model, input_ids, generation_config=None, left_padding=None, **kwargs):\n    generation_config = generation_config or model.generation_config  # default to the model generation config\n    cur_length = input_ids.shape[1]\n    max_length = generation_config.max_length or cur_length + generation_config.max_new_tokens\n\n    # Example of custom argument: add `left_padding` (integer) pad tokens before the prompt\n    if left_padding is not None:\n        if not isinstance(left_padding, int) or left_padding < 0:\n            raise ValueError(f\"left_padding must be an integer larger than 0, but is {left_padding}\")\n\n        pad_token = kwargs.pop(\"pad_token\", None) or generation_config.pad_token_id or model.config.pad_token_id\n        if pad_token is None:\n            raise ValueError(\"pad_token is not defined\")\n        batch_size = input_ids.shape[0]\n        pad_tensor = torch.full(size=(batch_size, left_padding), fill_value=pad_token).to(input_ids.device)\n        input_ids = torch.cat((pad_tensor, input_ids), dim=1)\n        cur_length = input_ids.shape[1]\n\n    # Simple greedy decoding loop\n    while cur_length < max_length:\n        logits = model(input_ids).logits\n        next_token_logits = logits[:, -1, :]\n        next_tokens = torch.argmax(next_token_logits, dim=-1)\n        input_ids = torch.cat((input_ids, next_tokens[:, None]), dim=-1)\n        cur_length += 1\n\n    return input_ids\n```\n\nFollow the recommended practices below to ensure your custom generation method works as expected.\n\n- Feel free to reuse the logic for validation and input preparation in the original [`~GenerationMixin.generate`].\n- Pin the `transformers` version in the requirements if you use any private method/attribute in `model`.\n- Consider adding model validation, input validation, or even a separate test file to help users sanity-check your code in their environment.\n\nYour custom `generate` method can relative import code from the `custom_generate` folder. For example, if you have a `utils.py` file, you can import it like this:\n\n```py\nfrom .utils import some_function\n```\n",
+      "path": "docs/source/en/generation_strategies.md",
+      "start": 349,
+      "end": 392,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/generation_strategies.md#L349-L392",
+      "score": 0.02941813,
+      "ranks": {
+        "bm25": 9,
+        "vector": 7
+      },
+      "base_rank": 6,
+      "matched_terms": [
+        "max_length",
+        "max_new_tokens"
+      ]
+    },
+    {
+      "id": "7d35410a4177e174",
+      "title": "Generation strategies",
+      "heading": "Reusing `generate`'s input preparation",
+      "text": "### Reusing `generate`'s input preparation\n\nIf you're adding a new decoding loop, you might want to preserve the input preparation present in `generate` (batch expansion, attention masks, logits processors, stopping criteria, etc.). You can also pass a **callable** to `custom_generate` to reuse [`~GenerationMixin.generate`]'s full preparation pipeline while overriding only the decoding loop.\n\n```py\ndef custom_loop(model, input_ids, attention_mask, logits_processor, stopping_criteria, generation_config, **model_kwargs):\n    next_tokens = input_ids\n    while input_ids.shape[1] < stopping_criteria[0].max_length:\n        logits = model(next_tokens, attention_mask=attention_mask, **model_kwargs).logits\n        next_token_logits = logits_processor(input_ids, logits[:, -1, :])\n        next_tokens = torch.argmax(next_token_logits, dim=-1)[:, None]\n        input_ids = torch.cat((input_ids, next_tokens), dim=-1)\n        attention_mask = torch.cat((attention_mask, torch.ones_like(next_tokens)), dim=-1)\n    return input_ids\n\noutput = model.generate(\n    **inputs,\n    custom_generate=custom_loop,\n    max_new_tokens=10,\n)\n```\n\n> [!TIP]\n> If you publish a `custom_generate` repository, your `generate` implementation can itself define a callable and pass it to `model.generate()`. This lets you customize the decoding loop while still benefiting from Transformers' built-in input preparation logic.\n",
+      "path": "docs/source/en/generation_strategies.md",
+      "start": 421,
+      "end": 445,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/generation_strategies.md#L421-L445",
+      "score": 0.01470588,
+      "ranks": {
+        "bm25": 8
+      },
+      "base_rank": 13,
+      "matched_terms": [
+        "max_length",
+        "max_new_tokens"
+      ]
+    },
+    {
+      "id": "f718a78061478c7f",
+      "title": "Padding and truncation",
+      "heading": "Padding and truncation",
+      "text": "| Truncation                           | Padding                           | Instruction                                                                                 |\n|--------------------------------------|-----------------------------------|---------------------------------------------------------------------------------------------|\n| no truncation                        | no padding                        | `tokenizer(batch_sentences)`                                                           |\n|                                      | padding to max sequence in batch  | `tokenizer(batch_sentences, padding=True)` or                                          |\n|                                      |                                   | `tokenizer(batch_sentences, padding='longest')`                                        |\n|                                      | padding to max model input length | `tokenizer(batch_sentences, padding='max_length')`                                     |\n|                                      | padding to specific length        | `tokenizer(batch_sentences, padding='max_length', max_length=42)`                      |\n|                                      | padding to a multiple of a value  | `tokenizer(batch_sentences, padding=True, pad_to_multiple_of=8)`                        |\n| truncation to max model input length | no padding                        | `tokenizer(batch_sentences, truncation=True)` or                                       |\n|                                      |                                   | `tokenizer(batch_sentences, truncation=STRATEGY)`                                      |\n|                                      | padding to max sequence in batch  | `tokenizer(batch_sentences, padding=True, truncation=True)` or                         |\n|                                      |                                   | `tokenizer(batch_sentences, padding=True, truncation=STRATEGY)`                        |\n|                                      | padding to max model input length | `tokenizer(batch_sentences, padding='max_length', truncation=True)` or                 |\n|                                      |                                   | `tokenizer(batch_sentences, padding='max_length', truncation=STRATEGY)`                |\n|                                      | padding to specific length        | Not possible                                                                                |\n| truncation to specific length        | no padding                        | `tokenizer(batch_sentences, truncation=True, max_length=42)` or                        |\n|                                      |                                   | `tokenizer(batch_sentences, truncation=STRATEGY, max_length=42)`                       |\n|                                      | padding to max sequence in batch  | `tokenizer(batch_sentences, padding=True, truncation=True, max_length=42)` or          |\n|                                      |                                   | `tokenizer(batch_sentences, padding=True, truncation=STRATEGY, max_length=42)`         |\n|                                      | padding to max model input length | Not possible                                                                                |\n|                                      | padding to specific length        | `tokenizer(batch_sentences, padding='max_length', truncation=True, max_length=42)` or  |\n|                                      |                                   | `tokenizer(batch_sentences, padding='max_length', truncation=STRATEGY, max_length=42)` |",
+      "path": "docs/source/en/pad_truncation.md",
+      "start": 50,
+      "end": 71,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": true,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/pad_truncation.md#L50-L71",
+      "score": 0.03252247,
+      "ranks": {
+        "bm25": 1,
+        "vector": 2
+      },
+      "base_rank": 1,
+      "matched_terms": [
+        "max_length"
+      ]
+    },
+    {
+      "id": "a96b38bc4c0c4623",
+      "title": "PreTrainedTokenizerBase._get_padding_truncation_strategies source reference",
+      "heading": "",
+      "text": "        # Set max length if needed\n        if max_length is None:\n            if padding_strategy == PaddingStrategy.MAX_LENGTH:\n                if self.model_max_length > LARGE_INTEGER:\n                    if verbose:\n                        if not self.deprecation_warnings.get(\"Asking-to-pad-to-max_length\", False):\n                            logger.warning(\n                                \"Asking to pad to max_length but no maximum length is provided and the model has no\"\n                                \" predefined maximum length. Default to no padding.\"\n                            )\n                        self.deprecation_warnings[\"Asking-to-pad-to-max_length\"] = True\n                    padding_strategy = PaddingStrategy.DO_NOT_PAD\n                else:\n                    max_length = self.model_max_length\n\n            if truncation_strategy != TruncationStrategy.DO_NOT_TRUNCATE:\n                if self.model_max_length > LARGE_INTEGER:\n                    if verbose:\n                        if not self.deprecation_warnings.get(\"Asking-to-truncate-to-max_length\", False):\n                            logger.warning(\n                                \"Asking to truncate to max_length but no maximum length is provided and the model has\"\n                                \" no predefined maximum length. Default to no truncation.\"\n                            )\n                        self.deprecation_warnings[\"Asking-to-truncate-to-max_length\"] = True\n                    truncation_strategy = TruncationStrategy.DO_NOT_TRUNCATE\n                else:\n                    max_length = self.model_max_length\n\n        # Test if we have a padding token\n        if padding_strategy != PaddingStrategy.DO_NOT_PAD and (self.pad_token is None or self.pad_token_id < 0):\n            raise ValueError(\n                \"Asking to pad but the tokenizer does not have a padding token. \"\n                \"Please select a token to use as `pad_token` `(tokenizer.pad_token = tokenizer.eos_token e.g.)` \"\n                \"or add a new pad token via `tokenizer.add_special_tokens({'pad_token': '[PAD]'})`.\"\n            )\n",
+      "path": "src/transformers/tokenization_utils_base.py",
+      "start": 2804,
+      "end": 2839,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "api_source_reference",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/src/transformers/tokenization_utils_base.py#L2804-L2839",
+      "score": 0.03201844,
+      "ranks": {
+        "bm25": 4,
+        "vector": 1
+      },
+      "base_rank": 2,
+      "matched_terms": [
+        "max_length"
+      ]
+    }
+  ],
+  "lexical_expansion": {
+    "policy": "zh_generation_terms_v2",
+    "status": "applied",
+    "matches": [
+      {
+        "term": "输入长度",
+        "english": "input length"
+      }
+    ],
+    "vector_query_changed": false,
+    "model_calls": 0
+  },
+  "ranking": {
+    "policy": "explicit_terms_v1",
+    "status": "applied",
+    "terms": [
+      "max_length",
+      "max_new_tokens"
+    ],
+    "candidate_count": 30,
+    "cutoff": 5,
+    "warning": "Exact term coverage is not semantic support; scores retain their original meaning."
+  },
+  "retrieval_query": "max_length 和 max_new_tokens 都能控制长度，设置时怎样避免把输入长度计算错？",
+  "rewrite": {
+    "status": "disabled",
+    "search_query": null,
+    "cache_hit": false,
+    "usage": null,
+    "model_calls": 0,
+    "warning": null
+  },
+  "run_id": "d3c74f5525854910a8d2dee5c11d5cfe",
+  "answer": "1. max_length 定义的是“输入提示词长度 + max_new_tokens”的总长度上限，而 max_new_tokens 仅定义生成的新 token 数量，忽略输入长度。\n\n2. 如果同时设置 max_length 和 max_new_tokens，max_length 的效果会被 max_new_tokens 覆盖（即优先使用 max_new_tokens 逻辑）。\n\n3. 在自定义生成逻辑中，若未显式设置 max_length，系统通常通过 `当前输入长度 + max_new_tokens` 计算实际的最大序列长度，需确保 input_ids.shape[1] 准确反映当前已包含的 token 数。\n\n4. 在使用 left_padding 等预处理增加输入长度时，必须更新 cur_length（如 `cur_length = input_ids.shape[1]`）后再参与 max_length 的计算或比较，否则会导致长度判断错误。",
+  "citations": [
+    "95453938882a298c",
+    "eafc5e7ac4d5c24f"
+  ],
+  "usage": {
+    "prompt_tokens": 2805,
+    "completion_tokens": 285,
+    "total_tokens": 3090
+  },
+  "status": "generated",
+  "warning": null,
+  "model": "qwen3.8-flash",
+  "generation_usage": {
+    "prompt_tokens": 2805,
+    "total_tokens": 3090,
+    "completion_tokens": 285,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "text_tokens": 2805
+    }
+  },
+  "model_error": null,
+  "model_calls": 1,
+  "requested_backend": "hybrid_bilingual",
+  "corpus_sha256": "9797b87067e43a08e69201e226b270a2a0671772249e69490ba9b6b14554a34a",
+  "generation_prompt_version": "grounded-claims-v2",
+  "request_options": {
+    "enable_thinking": false
+  },
+  "claims": [
+    {
+      "text": "max_length 定义的是“输入提示词长度 + max_new_tokens”的总长度上限，而 max_new_tokens 仅定义生成的新 token 数量，忽略输入长度。",
+      "citations": [
+        "95453938882a298c"
+      ]
+    },
+    {
+      "text": "如果同时设置 max_length 和 max_new_tokens，max_length 的效果会被 max_new_tokens 覆盖（即优先使用 max_new_tokens 逻辑）。",
+      "citations": [
+        "95453938882a298c"
+      ]
+    },
+    {
+      "text": "在自定义生成逻辑中，若未显式设置 max_length，系统通常通过 `当前输入长度 + max_new_tokens` 计算实际的最大序列长度，需确保 input_ids.shape[1] 准确反映当前已包含的 token 数。",
+      "citations": [
+        "eafc5e7ac4d5c24f"
+      ]
+    },
+    {
+      "text": "在使用 left_padding 等预处理增加输入长度时，必须更新 cur_length（如 `cur_length = input_ids.shape[1]`）后再参与 max_length 的计算或比较，否则会导致长度判断错误。",
+      "citations": [
+        "eafc5e7ac4d5c24f"
+      ]
+    }
+  ],
+  "limitations": [],
+  "insufficient_evidence": false,
+  "elapsed_seconds": 6.594
+}

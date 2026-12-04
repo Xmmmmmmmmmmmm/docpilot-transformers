@@ -1,0 +1,74 @@
+name: Offline application checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  stdlib:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.11', '3.13']
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      DOCPILOT_API_KEY: ''
+      DASHSCOPE_API_KEY: ''
+      OPENAI_API_KEY: ''
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Bootstrap fixed sources (public downloads, no model API)
+        run: python -m docpilot bootstrap
+      - run: python -m docpilot restore-demo
+      - run: python -m docpilot prepare-review
+      - run: python -m unittest discover -s tests -v
+      - run: python -m docpilot score-answers
+      - run: node --test tests/web.test.cjs tests/review-parser.test.cjs
+      - run: python -m compileall -q docpilot tests
+      - run: python -m docpilot agent 'padding truncation'
+      - run: python -m docpilot agent 'padding truncation' --policy evidence
+      - run: python -m docpilot quality-eval
+      - run: python -m docpilot quality-score runs/quality_batch_038280f3d20d44ea94757e3f29ae7d5c.json
+      - run: python -m docpilot quality-report runs/quality_batch_038280f3d20d44ea94757e3f29ae7d5c.json --output runs/workflow-report.md
+      - run: python -m docpilot quality-score runs/quality_batch_final_prospective_20261201.json
+      - run: python -m docpilot quality-report runs/quality_batch_final_prospective_20261201.json --output runs/final-prospective.md
+      - run: python -m docpilot task-score
+      - run: python -m docpilot task-report --output runs/task-review.md
+      - run: python -m docpilot probe-tools
+      - run: python -m docpilot package --version 0.2.1-rc.1 --output build/docpilot-v0.2.1-rc.1.zip
+      - run: python scripts/verify_archive.py build/docpilot-v0.2.1-rc.1.zip
+  durable:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.11', '3.13']
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    env:
+      DOCPILOT_API_KEY: ''
+      DASHSCOPE_API_KEY: ''
+      OPENAI_API_KEY: ''
+      LANGSMITH_TRACING: 'false'
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install -r requirements-agent.txt
+      - run: python -m pip check
+      - run: python -m docpilot bootstrap
+      - run: python -m unittest discover -s tests -p test_durable_agent.py -v
+      - run: python -m docpilot durable-start 'padding'

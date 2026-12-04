@@ -1,0 +1,208 @@
+{
+  "query": "HF_HUB_OFFLINE=1 与 local_files_only=True 的作用范围相同吗？",
+  "expanded_query": "HF_HUB_OFFLINE=1 与 local_files_only=True 的作用范围相同吗？",
+  "version": "v4.57.1",
+  "mode": "hybrid_rrf_bilingual_terms",
+  "embedding_model": "intfloat/multilingual-e5-small",
+  "query_windows": 1,
+  "results": [
+    {
+      "id": "fc6a650a9e4e6713",
+      "title": "Installation",
+      "heading": "Offline mode",
+      "text": "### Offline mode\n\nTo use Transformers in an offline or firewalled environment requires the downloaded and cached files ahead of time. Download a model repository from the Hub with the [`~huggingface_hub.snapshot_download`] method.\n\n> [!TIP]\n> Refer to the [Download files from the Hub](https://hf.co/docs/huggingface_hub/guides/download) guide for more options for downloading files from the Hub. You can download files from specific revisions, download from the CLI, and even filter which files to download from a repository.\n\n```py\nfrom huggingface_hub import snapshot_download\n\nsnapshot_download(repo_id=\"meta-llama/Llama-2-7b-hf\", repo_type=\"model\")\n```\n\nSet the environment variable `HF_HUB_OFFLINE=1` to prevent HTTP calls to the Hub when loading a model.\n\n```bash\nHF_HUB_OFFLINE=1 \\\npython examples/pytorch/language-modeling/run_clm.py --model_name_or_path meta-llama/Llama-2-7b-hf --dataset_name wikitext ...\n```\n\nAnother option for only loading cached files is to set `local_files_only=True` in [`~PreTrainedModel.from_pretrained`].\n\n```py\nfrom transformers import LlamaForCausalLM\n\nmodel = LlamaForCausalLM.from_pretrained(\"./path/to/local/directory\", local_files_only=True)\n```",
+      "path": "docs/source/en/installation.md",
+      "start": 140,
+      "end": 166,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/installation.md#L140-L166",
+      "score": 0.03278689,
+      "ranks": {
+        "bm25": 1,
+        "vector": 1
+      },
+      "base_rank": 1,
+      "matched_terms": [
+        "1",
+        "hf_hub_offline",
+        "local_files_only"
+      ]
+    },
+    {
+      "id": "857c907fdf5cabd7",
+      "title": "Trainer",
+      "heading": "Accelerate",
+      "text": "## Accelerate\n\n[Accelerate](https://hf.co/docs/accelerate/index) is a library that simplifies training in distributed environments and across different hardware. Its integration with [`Trainer`] means [`Trainer`] supports distributed training frameworks like [Fully Sharded Data Parallel (FSDP)](https://pytorch.org/blog/introducing-pytorch-fully-sharded-data-parallel-api/) and [DeepSpeed](https://www.deepspeed.ai/).\n\n> [!TIP]\n> Learn more about FSDP sharding strategies, CPU offloading, and more with [`Trainer`] in the [Fully Sharded Data Parallel](./fsdp) guide.\n\nTo use Accelerate with [`Trainer`], run the [accelerate_config](https://hf.co/docs/accelerate/package_reference/cli#accelerate-config) command to configure your training environment. This command creates a `config_file.yaml` file that stores the configuration settings of your training environment and it's used whenever you launch your training script. Some example distributed training configurations are shown below.\n\n```yaml\ncompute_environment: LOCAL_MACHINE\ndistributed_type: MULTI_GPU\ndowncast_bf16: 'no'\ngpu_ids: all\nmachine_rank: 0 #change rank as per the node\nmain_process_ip: 192.168.20.1\nmain_process_port: 9898\nmain_training_function: main\nmixed_precision: fp16\nnum_machines: 2\nnum_processes: 8\nrdzv_backend: static\nsame_network: true\ntpu_env: []\ntpu_use_cluster: false\ntpu_use_sudo: false\nuse_cpu: false\n```\n\n```yaml\ncompute_environment: LOCAL_MACHINE\ndistributed_type: FSDP\ndowncast_bf16: 'no'\nfsdp_config:\n  fsdp_auto_wrap_policy: TRANSFORMER_BASED_WRAP\n  fsdp_backward_prefetch_policy: BACKWARD_PRE\n  fsdp_forward_prefetch: true\n  fsdp_offload_params: false\n  fsdp_sharding_strategy: 1\n  fsdp_state_dict_type: FULL_STATE_DICT\n  fsdp_sync_module_states: true\n  fsdp_transformer_layer_cls_to_wrap: BertLayer\n  fsdp_use_orig_params: true\nmachine_rank: 0\nmain_training_function: main\nmixed_precision: bf16\nnum_machines: 1\nnum_processes: 2\nrdzv_backend: static\nsame_network: true\ntpu_env: []\ntpu_use_cluster: false\ntpu_use_sudo: false\nuse_cpu: false\n```\n",
+      "path": "docs/source/en/trainer.md",
+      "start": 235,
+      "end": 296,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/trainer.md#L235-L296",
+      "score": 0.03055037,
+      "ranks": {
+        "bm25": 7,
+        "vector": 4
+      },
+      "base_rank": 2,
+      "matched_terms": [
+        "1"
+      ]
+    },
+    {
+      "id": "f880fe387e95f90c",
+      "title": "Trainer",
+      "heading": "Accelerate",
+      "text": "```yaml\ncompute_environment: LOCAL_MACHINE\ndeepspeed_config:\n  deepspeed_config_file: /home/user/configs/ds_zero3_config.json\n  zero3_init_flag: true\ndistributed_type: DEEPSPEED\ndowncast_bf16: 'no'\nmachine_rank: 0\nmain_training_function: main\nnum_machines: 1\nnum_processes: 4\nrdzv_backend: static\nsame_network: true\ntpu_env: []\ntpu_use_cluster: false\ntpu_use_sudo: false\nuse_cpu: false\n```\n\n```yaml\ncompute_environment: LOCAL_MACHINE\ndeepspeed_config:\n  gradient_accumulation_steps: 1\n  gradient_clipping: 0.7\n  offload_optimizer_device: cpu\n  offload_param_device: cpu\n  zero3_init_flag: true\n  zero_stage: 2\ndistributed_type: DEEPSPEED\ndowncast_bf16: 'no'\nmachine_rank: 0\nmain_training_function: main\nmixed_precision: bf16\nnum_machines: 1\nnum_processes: 4\nrdzv_backend: static\nsame_network: true\ntpu_env: []\ntpu_use_cluster: false\ntpu_use_sudo: false\nuse_cpu: false\n```\n\nRun [accelerate_launch](https://hf.co/docs/accelerate/package_reference/cli#accelerate-launch) to start training with the configurations set in `config_file.yaml`. This file is saved to the Accelerate cache folder and automatically loaded when you run `accelerate_launch`.\n\nThe example below launches the [run_glue.py](../../../examples/pytorch/text-classification/run_glue) script with the FSDP configuration shown earlier. Parameters from the `config_file.yaml` file can also be directly set in the command line.\n\n```bash\naccelerate launch \\\n    ./examples/pytorch/text-classification/run_glue.py \\\n    --model_name_or_path google-bert/bert-base-cased \\\n    --task_name $TASK_NAME \\\n    --do_train \\\n    --do_eval \\\n    --max_seq_length 128 \\\n    --per_device_train_batch_size 16 \\\n    --learning_rate 5e-5 \\\n    --num_train_epochs 3 \\\n    --output_dir /tmp/$TASK_NAME/ \\\n    --overwrite_output_dir\n```\n\n> [!TIP]\n> Refer to the [Launching your Accelerate scripts](https://hf.co/docs/accelerate/basic_tutorials/launch) tutorial to learn more about `accelerate_launch` and custom configurations.\n",
+      "path": "docs/source/en/trainer.md",
+      "start": 300,
+      "end": 370,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/trainer.md#L300-L370",
+      "score": 0.02840451,
+      "ranks": {
+        "bm25": 8,
+        "vector": 13
+      },
+      "base_rank": 3,
+      "matched_terms": [
+        "1"
+      ]
+    },
+    {
+      "id": "4c786d9d945864f5",
+      "title": "Text generation",
+      "heading": "Padding side",
+      "text": "### Padding side\n\nInputs need to be padded if they don't have the same length. But LLMs aren't trained to continue generation from padding tokens, which means the [`~PreTrainedTokenizer.padding_side`] parameter needs to be set to the left of the input.\n\n```py\nmodel_inputs = tokenizer(\n    [\"1, 2, 3\", \"A, B, C, D, E\"], padding=True, return_tensors=\"pt\"\n).to(model.device)\ngenerated_ids = model.generate(**model_inputs)\ntokenizer.batch_decode(generated_ids, skip_special_tokens=True)[0]\n'1, 2, 33333333333'\n```\n\n```py\ntokenizer = AutoTokenizer.from_pretrained(\"mistralai/Mistral-7B-v0.1\", padding_side=\"left\")\ntokenizer.pad_token = tokenizer.eos_token\nmodel_inputs = tokenizer(\n    [\"1, 2, 3\", \"A, B, C, D, E\"], padding=True, return_tensors=\"pt\"\n).to(model.device)\ngenerated_ids = model.generate(**model_inputs)\ntokenizer.batch_decode(generated_ids, skip_special_tokens=True)[0]\n'1, 2, 3, 4, 5, 6,'\n```\n",
+      "path": "docs/source/en/llm_tutorial.md",
+      "start": 221,
+      "end": 250,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/llm_tutorial.md#L221-L250",
+      "score": 0.01612903,
+      "ranks": {
+        "bm25": 2
+      },
+      "base_rank": 4,
+      "matched_terms": [
+        "1"
+      ]
+    },
+    {
+      "id": "5fbdafbf94a5a43e",
+      "title": "Overview",
+      "heading": "Overview",
+      "text": "| Quantization Method                       | On the fly quantization | CPU             | CUDA GPU | ROCm GPU  | Metal (Apple Silicon)              | Intel GPU       | Torch compile() | Bits         | PEFT Fine Tuning | Serializable with 🤗Transformers | 🤗Transformers Support  | Link to library                             |\n|-------------------------------------------|----------------------|-----------------|----------|-----------|------------------------------------|-----------------|-----------------|--------------|------------------|-----------------------------|-------------------------|---------------------------------------------|\n| [AQLM](./aqlm)                            | 🔴                   | 🟢              |     🟢     | 🔴        | 🔴                                 | 🟢              | 🟢              | 1/2          | 🟢               | 🟢                          | 🟢                      | https://github.com/Vahe1994/AQLM            |\n| [AutoRound](./auto_round)                 | 🔴                   | 🟢               | 🟢          |   🔴        |   🔴                                |   🟢              |   🔴               | 2/3/4/8      |    🔴              |       🟢                      |    🟢                       |      https://github.com/intel/auto-round                                       |\n| [AWQ](./awq)                              | 🔴                   | 🟢              | 🟢        | 🟢        | 🔴                                 | 🟢              | ?               | 4            | 🟢               | 🟢                          | 🟢                      | https://github.com/casper-hansen/AutoAWQ    |\n| [bitsandbytes](./bitsandbytes)            | 🟢                   | 🟢 |     🟢     | 🟡 | 🟡                    | 🟢 | 🟢 | 4/8          | 🟢               | 🟢                          | 🟢                      | https://github.com/bitsandbytes-foundation/bitsandbytes |\n| [compressed-tensors](./compressed_tensors) | 🔴                   | 🟢              |     🟢     | 🟢        | 🔴                                 | 🔴              | 🔴              | 1/8          | 🟢               | 🟢                          | 🟢                      | https://github.com/neuralmagic/compressed-tensors |\n| [EETQ](./eetq)                            | 🟢                   | 🔴              | 🟢        | 🔴        | 🔴                                 | 🔴              | ?               | 8            | 🟢               | 🟢                          | 🟢                      | https://github.com/NetEase-FuXi/EETQ        |\n| [FP-Quant](./fp_quant)                          | 🟢                   | 🔴              | 🟢        | 🔴        | 🔴                                 | 🔴              | 🟢              | 4           | 🔴               | 🟢                          | 🟢                      | https://github.com/IST-DASLab/FP-Quant      |\n| [GGUF / GGML (llama.cpp)](../gguf)        | 🟢                   | 🟢              | 🟢        | 🔴        | 🟢                                 | 🟢              | 🔴              | 1/8          | 🔴               | [See Notes](../gguf)     | [See Notes](../gguf) | https://github.com/ggerganov/llama.cpp      |\n| [GPTQModel](./gptq)                       | 🔴                   | 🟢 | 🟢        | 🟢        | 🟢                                 | 🟢 | 🔴              | 2/3/4/8      | 🟢               | 🟢                          | 🟢                      | https://github.com/ModelCloud/GPTQModel        |\n| [AutoGPTQ](./gptq)                        | 🔴                   | 🔴              | 🟢        | 🟢        | 🔴                                 | 🔴              | 🔴              | 2/3/4/8      | 🟢               | 🟢                          | 🟢                      | https://github.com/AutoGPTQ/AutoGPTQ        |\n| [HIGGS](./higgs)                          | 🟢                   | 🔴              | 🟢        | 🔴        | 🔴                                 | 🔴              | 🟢              | 2/4          | 🔴               | 🟢                          | 🟢                      | https://github.com/HanGuo97/flute           |\n| [HQQ](./hqq)                              | 🟢                   | 🟢              | 🟢        | 🔴        | 🔴                                 | 🟢              | 🟢              | 1/8          | 🟢               | 🔴                          | 🟢                      | https://github.com/mobiusml/hqq/            |\n| [optimum-quanto](./quanto)                | 🟢                   | 🟢              | 🟢        | 🔴        | 🟢                                 | 🟢              | 🟢              | 2/4/8        | 🔴               | 🔴                          | 🟢                      | https://github.com/huggingface/optimum-quanto       |\n| [FBGEMM_FP8](./fbgemm_fp8)                | 🟢                   | 🔴              | 🟢        | 🔴        | 🔴                                 | 🔴              | 🔴              | 8            | 🔴               | 🟢                          | 🟢                      | https://github.com/pytorch/FBGEMM       |\n| [torchao](./torchao)                      | 🟢                   | 🟢               | 🟢        | 🔴        | 🟡 | 🟢              |                 | 4/8          |                  | 🟢🔴                        | 🟢                      | https://github.com/pytorch/ao       |\n| [VPTQ](./vptq)                            | 🔴                   | 🔴              |     🟢     | 🟡        | 🔴                                 | 🔴              | 🟢              | 1/8          | 🔴               | 🟢                          | 🟢                      | https://github.com/microsoft/VPTQ            |\n| [FINEGRAINED_FP8](./finegrained_fp8)      | 🟢                   | 🔴              | 🟢        | 🔴        | 🔴                                 | 🟢              | 🔴              | 8            | 🔴               | 🟢                          | 🟢                      |        |\n| [SpQR](./spqr)                            | 🔴                     |  🔴   | 🟢        | 🔴              |    🔴    | 🔴         |         🟢              | 3            |              🔴                     | 🟢           | 🟢                      | https://github.com/Vahe1994/SpQR/       |\n| [Quark](./quark)                          | 🔴                     | 🟢 | 🟢      | 🟢      | 🟢                   | 🟢       | ?               | 2/4/6/8/9/16 | 🔴                | 🔴                               | 🟢                       | https://quark.docs.amd.com/latest/                      |\n",
+      "path": "docs/source/en/quantization/overview.md",
+      "start": 25,
+      "end": 46,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": true,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/quantization/overview.md#L25-L46",
+      "score": 0.01612903,
+      "ranks": {
+        "vector": 2
+      },
+      "base_rank": 5,
+      "matched_terms": [
+        "1"
+      ]
+    }
+  ],
+  "lexical_expansion": {
+    "policy": "zh_generation_terms_v2",
+    "status": "no_matches",
+    "matches": [],
+    "vector_query_changed": false,
+    "model_calls": 0
+  },
+  "ranking": {
+    "policy": "explicit_terms_v1",
+    "status": "applied",
+    "terms": [
+      "1",
+      "hf_hub_offline",
+      "local_files_only"
+    ],
+    "candidate_count": 37,
+    "cutoff": 5,
+    "warning": "Exact term coverage is not semantic support; scores retain their original meaning."
+  },
+  "retrieval_query": "HF_HUB_OFFLINE=1 与 local_files_only=True 的作用范围相同吗？",
+  "rewrite": {
+    "status": "disabled",
+    "search_query": null,
+    "cache_hit": false,
+    "usage": null,
+    "model_calls": 0,
+    "warning": null
+  },
+  "run_id": "1ccd2a61d474418ab808d14a3e015995",
+  "answer": "1. `HF_HUB_OFFLINE=1` 是一个环境变量，用于在加载模型时阻止向 Hub 发起 HTTP 请求。\n\n2. `local_files_only=True` 是 [`~PreTrainedModel.from_pretrained`] 方法的一个参数，作为仅加载缓存文件的另一种选项。\n\n3. 证据中未明确说明两者的作用范围是否完全相同，仅指出它们都是离线或防火墙环境中使用 Transformers 的选项。\n\n适用范围与证据缺口：\n- 证据片段主要介绍如何配置离线模式，未详细对比 `HF_HUB_OFFLINE` 和 `local_files_only` 在底层实现或具体行为上的细微差别（如是否影响其他库、默认值优先级等）。",
+  "citations": [
+    "fc6a650a9e4e6713"
+  ],
+  "usage": {
+    "prompt_tokens": 3936,
+    "completion_tokens": 290,
+    "total_tokens": 4226
+  },
+  "status": "insufficient_evidence",
+  "warning": null,
+  "model": "qwen3.8-flash",
+  "generation_usage": {
+    "prompt_tokens": 3936,
+    "total_tokens": 4226,
+    "completion_tokens": 290,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "text_tokens": 3936
+    }
+  },
+  "model_error": null,
+  "model_calls": 1,
+  "requested_backend": "hybrid_bilingual",
+  "corpus_sha256": "9797b87067e43a08e69201e226b270a2a0671772249e69490ba9b6b14554a34a",
+  "generation_prompt_version": "grounded-claims-v2",
+  "request_options": {
+    "enable_thinking": false
+  },
+  "claims": [
+    {
+      "text": "`HF_HUB_OFFLINE=1` 是一个环境变量，用于在加载模型时阻止向 Hub 发起 HTTP 请求。",
+      "citations": [
+        "fc6a650a9e4e6713"
+      ]
+    },
+    {
+      "text": "`local_files_only=True` 是 [`~PreTrainedModel.from_pretrained`] 方法的一个参数，作为仅加载缓存文件的另一种选项。",
+      "citations": [
+        "fc6a650a9e4e6713"
+      ]
+    },
+    {
+      "text": "证据中未明确说明两者的作用范围是否完全相同，仅指出它们都是离线或防火墙环境中使用 Transformers 的选项。",
+      "citations": [
+        "fc6a650a9e4e6713"
+      ]
+    }
+  ],
+  "limitations": [
+    "证据片段主要介绍如何配置离线模式，未详细对比 `HF_HUB_OFFLINE` 和 `local_files_only` 在底层实现或具体行为上的细微差别（如是否影响其他库、默认值优先级等）。"
+  ],
+  "insufficient_evidence": true,
+  "elapsed_seconds": 3.206
+}

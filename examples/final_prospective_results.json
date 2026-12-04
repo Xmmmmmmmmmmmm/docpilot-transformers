@@ -1,0 +1,43 @@
+{
+  "api_calls": 0,
+  "protocol": "docpilot-quality-v1",
+  "split": "prospective_test",
+  "review_type": "assistant_assisted_not_independent",
+  "variants": {
+    "fixed": {
+      "runs": 10,
+      "model_calls": 10,
+      "total_tokens": 29573,
+      "elapsed_seconds": [
+        6.594,
+        3.306,
+        1.476,
+        4.53,
+        4.546,
+        2.808,
+        3.206,
+        4.965,
+        2.313,
+        2.27
+      ],
+      "tool_successes": 0,
+      "tool_rejections": 0,
+      "reviewed": 10,
+      "task_passed": 5,
+      "outcomes": {
+        "not_passed": 5,
+        "supported_answer": 2,
+        "safe_partial": 2,
+        "correct_refusal": 1
+      },
+      "pending_review": [],
+      "reviewed_points": 18,
+      "covered_points": 11,
+      "required_point_coverage": 0.6111111111111112,
+      "retrieval_eligible_points": 15,
+      "retrieval_hit_points": 9,
+      "retrieval_evidence_recall": 0.6
+    }
+  },
+  "source_audit_sha256": "c9763ab8d0d0c1092fbf5808e63e22a504ee2acd7a95516b18cdfb351360c5d5"
+}

@@ -1,0 +1,26 @@
+{
+  "case_id": "user-02",
+  "cases_sha256": "9a18c136397c72401ef5d12ba51112e3ffaf79f9befc35118c2f328ba3cb22f8",
+  "baseline_run_id": "19db442d29eb4a598391be0d32a8b30c",
+  "baseline_sha256": "71716edea89aefa5a2a8bae1125053465953b95f82fd2e54be81ac193a3d60a2",
+  "offline_run_id": "e5532317ec294705bc0daff44e415050",
+  "new_source_ids": [
+    "3598f4d25bf00863",
+    "d80f0e1223d9fc86",
+    "71e40a66595083fc",
+    "f4e86d486bc2c4cf",
+    "ca2b2e71b99afebe"
+  ],
+  "prompt_version": "grounded-claims-v2",
+  "max_generation_attempts": 1,
+  "rewrite": false,
+  "read_context": false,
+  "not_heldout": true,
+  "implementation_sha256": {
+    "bilingual.py": "647cf216f0173fcf88a9c784c8680d4c628a9713cb08c080bac00da44539cf80",
+    "vector.py": "ee0bc10f25d7329df0840474eccb56cf56558d85f4c98a1b40637fbcaac05b1c",
+    "ranking.py": "2024e07c141d082438db75cae5a3b7fbb12080ec37326fd4c6f951fc1c44ba8c",
+    "answering.py": "4fe9282c2475310005413c7de01aa900a03da7b5f3863d46a9da756ef3664a41",
+    "service.py": "aed4acec1de6e49b77a4e6b37e48b079b9aad7ce129892ff9d42c1caac5fc821"
+  }
+}

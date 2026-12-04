@@ -1,0 +1,28 @@
+{
+  "api_calls": 0,
+  "protocol": "docpilot-quality-v1",
+  "split": "development",
+  "review_type": "assistant_assisted_not_independent",
+  "variants": {
+    "evidence": {
+      "runs": 1,
+      "model_calls": 3,
+      "total_tokens": 29271,
+      "elapsed_seconds": [
+        26.95
+      ],
+      "tool_successes": 1,
+      "tool_rejections": 0,
+      "reviewed": 1,
+      "task_passed": 0,
+      "outcomes": {
+        "not_passed": 1
+      },
+      "pending_review": [],
+      "reviewed_points": 3,
+      "covered_points": 0,
+      "required_point_coverage": 0.0,
+      "retrieval_evidence_recall": null
+    }
+  }
+}

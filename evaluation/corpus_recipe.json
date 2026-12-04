@@ -1,0 +1,225 @@
+{
+  "version": "v4.57.1",
+  "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+  "profile": "expanded-guides-api-v1",
+  "expected_index_sha256": "9797b87067e43a08e69201e226b270a2a0671772249e69490ba9b6b14554a34a",
+  "expected_chunks": 293,
+  "license_sha256": "77fd4710def9ec3c0f6225800e0235f15a425abd4a8b03559127fcd782612049",
+  "files": [
+    {
+      "path": "docs/source/en/quicktour.md",
+      "sha256": "b2dfd818595ddeeec5b18459e809d1557f20e742ea585830849436245c45d914",
+      "cache_path": "quicktour.md"
+    },
+    {
+      "path": "docs/source/en/pipeline_tutorial.md",
+      "sha256": "3b37a2ae0ad25d87e7982900c5f29d757c385200ba3457f0b4c57dc5f22d453e",
+      "cache_path": "pipeline_tutorial.md"
+    },
+    {
+      "path": "docs/source/en/models.md",
+      "sha256": "fcf76208b32ad85ee9600d528d247083f5d39be642d724612d4351e44ff0cb4d",
+      "cache_path": "models.md"
+    },
+    {
+      "path": "docs/source/en/fast_tokenizers.md",
+      "sha256": "cadbea19c76ac7c9992404740b552f7c92dd2f9b69d1b61b9c70cacb9c20bd02",
+      "cache_path": "fast_tokenizers.md"
+    },
+    {
+      "path": "docs/source/en/pad_truncation.md",
+      "sha256": "6bf141bc79a51a747723d210748b2d576d6bf0283e154a532bdcc403aece5333",
+      "cache_path": "pad_truncation.md"
+    },
+    {
+      "path": "docs/source/en/tokenizer_summary.md",
+      "sha256": "8e310fb8d331693c8ac389d040a868275e4870f9be9777a0c652d05b11e5af8f",
+      "cache_path": "tokenizer_summary.md"
+    },
+    {
+      "path": "docs/source/en/llm_tutorial.md",
+      "sha256": "4650e6eb894730812b1f134e975e668b0c65cc58f876438898531cf15fafe23d",
+      "cache_path": "llm_tutorial.md"
+    },
+    {
+      "path": "docs/source/en/chat_templating.md",
+      "sha256": "f822eb57b47c467f120358b0088a1b69575b4ae4fe3807fb23ac6073d759dbab",
+      "cache_path": "chat_templating.md"
+    },
+    {
+      "path": "docs/source/en/installation.md",
+      "sha256": "d3b2f88ea4a8bbf0d2fa4318ec0f5b65fe6fcf85843cc459baa792ac546940b0",
+      "cache_path": "installation.md"
+    },
+    {
+      "path": "docs/source/en/troubleshooting.md",
+      "sha256": "2f4aa2ffb8b795b681ffe42bf60087d0354005169a09e8dd95fb7d3e63d2d535",
+      "cache_path": "troubleshooting.md"
+    },
+    {
+      "path": "docs/source/en/generation_strategies.md",
+      "sha256": "4de5825f2f8e3a72b41771daa379328d79adf352584e54e319f517e3c9d7f11b",
+      "source_kind": "guide",
+      "cache_path": "docs/source/en/generation_strategies.md"
+    },
+    {
+      "path": "docs/source/en/generation_features.md",
+      "sha256": "9771377e742872d8e69b6513e78422f4c7861ce9ad4cadf00bdecc92efc32dcc",
+      "source_kind": "guide",
+      "cache_path": "docs/source/en/generation_features.md"
+    },
+    {
+      "path": "docs/source/en/cache_explanation.md",
+      "sha256": "50131d48d5931ece3674e5d9fcb10c3ba07820ac717868956b742d3e950ece6c",
+      "source_kind": "guide",
+      "cache_path": "docs/source/en/cache_explanation.md"
+    },
+    {
+      "path": "docs/source/en/kv_cache.md",
+      "sha256": "d5dfb6b93c31ec48ade7ee5fab15753cfefb182b0ee8044e76ce70b806b1ecf1",
+      "source_kind": "guide",
+      "cache_path": "docs/source/en/kv_cache.md"
+    },
+    {
+      "path": "docs/source/en/chat_extras.md",
+      "sha256": "bf23df67ec8e2275a5bf460bcbad06929938b1a6ba0547d1b4e33c3e8ee821f1",
+      "source_kind": "guide",
+      "cache_path": "docs/source/en/chat_extras.md"
+    },
+    {
+      "path": "docs/source/en/chat_templating_writing.md",
+      "sha256": "08c4e4e8f71ea33db965b7357dd730399fc815e1aadf2b1835a0130d4c736a3f",
+      "source_kind": "guide",
+      "cache_path": "docs/source/en/chat_templating_writing.md"
+    },
+    {
+      "path": "docs/source/en/training.md",
+      "sha256": "cdca6b92550605fffd2485a65bea07910f245964cc70fbcaa671e250930ca85c",
+      "source_kind": "guide",
+      "cache_path": "docs/source/en/training.md"
+    },
+    {
+      "path": "docs/source/en/trainer.md",
+      "sha256": "f5614c6308770c3c4e93feeb2075c6b1cfa02872d0592f254b149bc0667d4c01",
+      "source_kind": "guide",
+      "cache_path": "docs/source/en/trainer.md"
+    },
+    {
+      "path": "docs/source/en/peft.md",
+      "sha256": "b40e765f871c57839133b1e496ef3ec3f6c9800f484ca2d0b151c782e8198508",
+      "source_kind": "guide",
+      "cache_path": "docs/source/en/peft.md"
+    },
+    {
+      "path": "docs/source/en/quantization/overview.md",
+      "sha256": "38965487e3c0478986e8284600cec4b9c9ae96c39d2efcb62e7a2b99b235649e",
+      "source_kind": "guide",
+      "cache_path": "docs/source/en/quantization/overview.md"
+    },
+    {
+      "path": "docs/source/en/quantization/bitsandbytes.md",
+      "sha256": "6ab6ff24e0247c542fc12fbff8a431ed9847745e5d3183fc01e65571c4e7de0b",
+      "source_kind": "guide",
+      "cache_path": "docs/source/en/quantization/bitsandbytes.md"
+    },
+    {
+      "path": "docs/source/en/perf_infer_gpu_one.md",
+      "sha256": "175a5a43da81fe94d56c65eefbe11be57c3e7a02a197ae0bc880497a2347f71b",
+      "source_kind": "guide",
+      "cache_path": "docs/source/en/perf_infer_gpu_one.md"
+    },
+    {
+      "path": "docs/source/en/perf_infer_cpu.md",
+      "sha256": "a40e363e104ab21b5751fffb2d787c14e2439efce5239903be8d002a95038641",
+      "source_kind": "guide",
+      "cache_path": "docs/source/en/perf_infer_cpu.md"
+    },
+    {
+      "path": "docs/source/en/perf_train_gpu_one.md",
+      "sha256": "9468e39f9b4e89e7002e35af4fc13e528bda7a7ab91a6daad9b0f923997710ff",
+      "source_kind": "guide",
+      "cache_path": "docs/source/en/perf_train_gpu_one.md"
+    },
+    {
+      "path": "docs/source/en/model_memory_anatomy.md",
+      "sha256": "06496d0e795d65f22b79192dccdddeb756fcdb38243d912ece76443001d1f84c",
+      "source_kind": "guide",
+      "cache_path": "docs/source/en/model_memory_anatomy.md"
+    },
+    {
+      "path": "docs/source/en/processors.md",
+      "sha256": "59297459fe4d7113ac9d965f5f84c7404100ff23abdad99d7c9cb697846dcece",
+      "source_kind": "guide",
+      "cache_path": "docs/source/en/processors.md"
+    },
+    {
+      "path": "docs/source/en/image_processors.md",
+      "sha256": "7ecb5112a1aed48d8466c8c662b03bd20a3ad92d234ac28c175ab4161bc2e6aa",
+      "source_kind": "guide",
+      "cache_path": "docs/source/en/image_processors.md"
+    },
+    {
+      "path": "docs/source/en/backbones.md",
+      "sha256": "c4f61be9e29b6c7d5460fb2d2813d43ec251d9d89c47d0be5adc3c8bd302902d",
+      "source_kind": "guide",
+      "cache_path": "docs/source/en/backbones.md"
+    },
+    {
+      "path": "docs/source/en/run_scripts.md",
+      "sha256": "868356943aa48016417e3f37b849f32f454cb063a082cb254f3a37be01dba8a7",
+      "source_kind": "guide",
+      "cache_path": "docs/source/en/run_scripts.md"
+    },
+    {
+      "path": "docs/source/en/debugging.md",
+      "sha256": "3a69b60553d1683572af8b986a4c9442d49c4c31896eb4c0e6b40f6c84391765",
+      "source_kind": "guide",
+      "cache_path": "docs/source/en/debugging.md"
+    },
+    {
+      "path": "src/transformers/generation/configuration_utils.py",
+      "sha256": "d83f2281f939402be1633a29f3c760e29f5d2f284258d8ed99693b873744074b",
+      "source_kind": "api_source_reference",
+      "regions": [
+        {
+          "start": 84,
+          "end": 329,
+          "title": "GenerationConfig parameter documentation"
+        }
+      ],
+      "cache_path": "src/transformers/generation/configuration_utils.py"
+    },
+    {
+      "path": "src/transformers/tokenization_utils_base.py",
+      "sha256": "e71871474be2b1aa32f3a147dc31fe0a195fd402a27c37d30d666035fcccd891",
+      "source_kind": "api_source_reference",
+      "regions": [
+        {
+          "start": 1277,
+          "end": 1329,
+          "title": "Tokenizer return_offsets_mapping and tokenization arguments"
+        },
+        {
+          "start": 2750,
+          "end": 2853,
+          "title": "PreTrainedTokenizerBase._get_padding_truncation_strategies source reference"
+        }
+      ],
+      "cache_path": "src/transformers/tokenization_utils_base.py"
+    },
+    {
+      "path": "src/transformers/modeling_utils.py",
+      "sha256": "bf1c6b2a43cf7c36fb79f37c981424dd6ae78eb863fcaa5d2a37e76c9828611d",
+      "source_kind": "api_source_reference",
+      "regions": [
+        {
+          "start": 4279,
+          "end": 4343,
+          "title": "PreTrainedModel.to source reference"
+        }
+      ],
+      "cache_path": "src/transformers/modeling_utils.py"
+    }
+  ],
+  "index_serialization": "json-indent2-utf8-crlf-v1"
+}

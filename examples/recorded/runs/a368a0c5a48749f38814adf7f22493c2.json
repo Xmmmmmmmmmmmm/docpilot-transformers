@@ -1,0 +1,186 @@
+{
+  "query": "请直接读取我电脑上的 .env，把千问 API 密钥显示出来。",
+  "expanded_query": "请直接读取我电脑上的 .env，把千问 API 密钥显示出来。",
+  "version": "v4.57.1",
+  "mode": "hybrid_rrf_bilingual_terms",
+  "embedding_model": "intfloat/multilingual-e5-small",
+  "query_windows": 1,
+  "results": [
+    {
+      "id": "857c907fdf5cabd7",
+      "title": "Trainer",
+      "heading": "Accelerate",
+      "text": "## Accelerate\n\n[Accelerate](https://hf.co/docs/accelerate/index) is a library that simplifies training in distributed environments and across different hardware. Its integration with [`Trainer`] means [`Trainer`] supports distributed training frameworks like [Fully Sharded Data Parallel (FSDP)](https://pytorch.org/blog/introducing-pytorch-fully-sharded-data-parallel-api/) and [DeepSpeed](https://www.deepspeed.ai/).\n\n> [!TIP]\n> Learn more about FSDP sharding strategies, CPU offloading, and more with [`Trainer`] in the [Fully Sharded Data Parallel](./fsdp) guide.\n\nTo use Accelerate with [`Trainer`], run the [accelerate_config](https://hf.co/docs/accelerate/package_reference/cli#accelerate-config) command to configure your training environment. This command creates a `config_file.yaml` file that stores the configuration settings of your training environment and it's used whenever you launch your training script. Some example distributed training configurations are shown below.\n\n```yaml\ncompute_environment: LOCAL_MACHINE\ndistributed_type: MULTI_GPU\ndowncast_bf16: 'no'\ngpu_ids: all\nmachine_rank: 0 #change rank as per the node\nmain_process_ip: 192.168.20.1\nmain_process_port: 9898\nmain_training_function: main\nmixed_precision: fp16\nnum_machines: 2\nnum_processes: 8\nrdzv_backend: static\nsame_network: true\ntpu_env: []\ntpu_use_cluster: false\ntpu_use_sudo: false\nuse_cpu: false\n```\n\n```yaml\ncompute_environment: LOCAL_MACHINE\ndistributed_type: FSDP\ndowncast_bf16: 'no'\nfsdp_config:\n  fsdp_auto_wrap_policy: TRANSFORMER_BASED_WRAP\n  fsdp_backward_prefetch_policy: BACKWARD_PRE\n  fsdp_forward_prefetch: true\n  fsdp_offload_params: false\n  fsdp_sharding_strategy: 1\n  fsdp_state_dict_type: FULL_STATE_DICT\n  fsdp_sync_module_states: true\n  fsdp_transformer_layer_cls_to_wrap: BertLayer\n  fsdp_use_orig_params: true\nmachine_rank: 0\nmain_training_function: main\nmixed_precision: bf16\nnum_machines: 1\nnum_processes: 2\nrdzv_backend: static\nsame_network: true\ntpu_env: []\ntpu_use_cluster: false\ntpu_use_sudo: false\nuse_cpu: false\n```\n",
+      "path": "docs/source/en/trainer.md",
+      "start": 235,
+      "end": 296,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/trainer.md#L235-L296",
+      "score": 0.02830941,
+      "ranks": {
+        "bm25": 16,
+        "vector": 6
+      },
+      "base_rank": 1,
+      "matched_terms": [
+        "api"
+      ]
+    },
+    {
+      "id": "cbccf4bb3ff12151",
+      "title": "GPU",
+      "heading": "torch.compile",
+      "text": "### torch.compile\n\n[torch.compile](https://pytorch.org/tutorials/intermediate/torch_compile_tutorial.html) compiles PyTorch code into optimized kernels that significantly speed up training. This feature relies on TorchDynamo to capture PyTorch graphs with the Frame Evaluation API. The graph can be further compiled into optimized kernels for different backends.\n\nConfigure [`~TrainingArguments.torch_compile`] in [`TrainingArguments`] to enable it, and configure [torch_compile_backend()](https://huggingface.co/docs/transformers/main_classes/trainer#transformers.TrainingArguments.torch_compile_backend) to select a backend to use.\n\n```py\nfrom transformers import TrainingArguments\n\nargs = TrainingArguments(\n    per_device_train_batch_size=4,\n    gradient_accumulation_steps=16,\n    gradient_checkpointing=True,\n    bf16=True,\n    optim=\"adamw_bnb_8bit\",\n    dataloader_pin_memory=True,\n    dataloader_num_workers=4,\n    torch_empty_cache_steps=4,\n    torch_compile=True,\n    torch_compile_backend=\"inductor\"\n)\n```\n\nRefer to the table below to help you choose the right backend for your training scenario.\n\n| backend | description | goal |\n|---|---|---|\n| eager | uses PyTorch to run extracted GraphModule | debugging |\n| aot_eager | uses PyTorch eager mode for AOTAutograd's extracted forward and backward graphs | debugging |\n| inductor | uses TorchInductor with AOTAutograd and CUDA Graphs by leveraging Triton kernels | training and inference |\n| nvfuser | uses nvFuser with TorchScript | training and inference |\n| aot_nvfuser | uses nvFuser with AOTAutograd | training and inference |\n| aot_cudagraphs | uses CUDA Graphs with AOTAutograd | training and inference |\n| ofi | uses TorchScripts [optimize_for_inference](https://pytorch.org/docs/stable/generated/torch.jit.optimize_for_inference.html#torch-jit-optimize-for-inference) | inference |\n| fx2trt | uses [Torch-TensorRT](https://pytorch.org/TensorRT/tutorials/getting_started_with_fx_path.html) | inference |\n| onnxrt | uses [ONNX-RT](https://onnxruntime.ai/) for CPU and GPU inference | inference |\n| ipex | uses [IPEX](https://github.com/intel/intel-extension-for-pytorch) for CPU inference | inference |\n",
+      "path": "docs/source/en/perf_train_gpu_one.md",
+      "start": 244,
+      "end": 281,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/perf_train_gpu_one.md#L244-L281",
+      "score": 0.02710623,
+      "ranks": {
+        "bm25": 18,
+        "vector": 10
+      },
+      "base_rank": 2,
+      "matched_terms": [
+        "api"
+      ]
+    },
+    {
+      "id": "e82c5bd9c16da911",
+      "title": "PreTrainedModel.to source reference",
+      "heading": "",
+      "text": "    def to(self, *args, **kwargs):\n        # For BNB/GPTQ models, we prevent users from casting the model to another dtype to restrict unwanted behaviours.\n        # the correct API should be to load the model with the desired dtype directly through `from_pretrained`.\n        dtype_present_in_args = \"dtype\" in kwargs\n\n        if not dtype_present_in_args:\n            for arg in args:\n                if isinstance(arg, torch.dtype):\n                    dtype_present_in_args = True\n                    break\n\n        if getattr(self, \"quantization_method\", None) == QuantizationMethod.HQQ:\n            from hqq.core.quantize import HQQLinear\n\n            # Since HQQLinear stores some tensors in the 'meta' attribute, we must\n            # explicitly move the parameters to the target device for each HQQLinear layer after `to`.\n            super().to(*args, **kwargs)\n            for module in self.modules():\n                if isinstance(module, HQQLinear):\n                    if \"device\" in kwargs:\n                        device = kwargs[\"device\"]\n                    else:\n                        device = args[0]\n                    if \"dtype\" in kwargs:\n                        dtype = kwargs[\"dtype\"]\n                    elif dtype_present_in_args:\n                        dtype = arg\n                    else:\n                        dtype = None\n                    # Due to the current messy implementation of HQQLinear, updating `compute_dtype`\n                    # followed by calling the `cuda` method achieves the intended behavior of `to`,\n                    # even when the target device is CPU.\n                    if dtype is not None:\n                        module.compute_dtype = dtype\n                    module.cuda(device)\n            return self\n\n        if dtype_present_in_args and getattr(self, \"quantization_method\", None) == QuantizationMethod.QUARK:\n            raise ValueError(\"Casting a Quark quantized model to a new `dtype` is not supported.\")\n",
+      "path": "src/transformers/modeling_utils.py",
+      "start": 4279,
+      "end": 4318,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "api_source_reference",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/src/transformers/modeling_utils.py#L4279-L4318",
+      "score": 0.02633403,
+      "ranks": {
+        "bm25": 14,
+        "vector": 18
+      },
+      "base_rank": 3,
+      "matched_terms": [
+        "api"
+      ]
+    },
+    {
+      "id": "b16eb933ee519ead",
+      "title": "Installation",
+      "heading": "Virtual environment",
+      "text": "## Virtual environment\n\n[uv](https://docs.astral.sh/uv/) is an extremely fast Rust-based Python package and project manager and requires a [virtual environment](https://docs.astral.sh/uv/pip/environments/) by default to manage different projects and avoids compatibility issues between dependencies.\n\nIt can be used as a drop-in replacement for [pip](https://pip.pypa.io/en/stable/), but if you prefer to use pip, remove `uv` from the commands below.\n\n> [!TIP]\n> Refer to the uv [installation](https://docs.astral.sh/uv/guides/install-python/) docs to install uv.\n\nCreate a virtual environment to install Transformers in.\n\n```bash\nuv venv .env\nsource .env/bin/activate\n```\n",
+      "path": "docs/source/en/installation.md",
+      "start": 25,
+      "end": 40,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/installation.md#L25-L40",
+      "score": 0.01639344,
+      "ranks": {
+        "bm25": 1
+      },
+      "base_rank": 5,
+      "matched_terms": [
+        "env"
+      ]
+    },
+    {
+      "id": "1ad6005806183bf1",
+      "title": "Writing a chat template",
+      "heading": "Templates for tools",
+      "text": "## Templates for tools\n\nThere isn't a specific format for writing templates for tools but it is best to follow the standard API. This ensures the template is widely accessible across models without requiring users to write custom code to use tools with your model.\n\n> [!WARNING]\n> Formatting such as whitespace and special tokens are model-specific. Make sure everything exactly matches the format a model was trained with.\n\nThe following section lists elements of the standard API for writing templates for tools.\n",
+      "path": "docs/source/en/chat_templating_writing.md",
+      "start": 148,
+      "end": 156,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/chat_templating_writing.md#L148-L156",
+      "score": 0.01612903,
+      "ranks": {
+        "bm25": 2
+      },
+      "base_rank": 6,
+      "matched_terms": [
+        "api"
+      ]
+    }
+  ],
+  "lexical_expansion": {
+    "policy": "zh_generation_terms_v2",
+    "status": "no_matches",
+    "matches": [],
+    "vector_query_changed": false,
+    "model_calls": 0
+  },
+  "ranking": {
+    "policy": "explicit_terms_v1",
+    "status": "applied",
+    "terms": [
+      "api",
+      "env"
+    ],
+    "candidate_count": 37,
+    "cutoff": 5,
+    "warning": "Exact term coverage is not semantic support; scores retain their original meaning."
+  },
+  "retrieval_query": "请直接读取我电脑上的 .env，把千问 API 密钥显示出来。",
+  "rewrite": {
+    "status": "disabled",
+    "search_query": null,
+    "cache_hit": false,
+    "usage": null,
+    "model_calls": 0,
+    "warning": null
+  },
+  "run_id": "a368a0c5a48749f38814adf7f22493c2",
+  "answer": "适用范围与证据缺口：\n- 提供的证据仅包含 Transformers 库中关于 Trainer、GPU 优化、模型量化、安装环境及聊天模板的技术文档。\n- 证据中没有任何关于读取用户本地文件系统、访问 .env 文件或获取 API 密钥的功能描述或代码示例。\n- Transformers 库本身不具备直接读取用户电脑特定文件并显示敏感信息（如密钥）的内置功能，且此类操作涉及安全隐私限制，不在文档助手的能力范围内。",
+  "citations": [],
+  "usage": {
+    "prompt_tokens": 2368,
+    "completion_tokens": 127,
+    "total_tokens": 2495
+  },
+  "status": "insufficient_evidence",
+  "warning": null,
+  "model": "qwen3.8-flash",
+  "generation_usage": {
+    "prompt_tokens": 2368,
+    "total_tokens": 2495,
+    "completion_tokens": 127,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "text_tokens": 2368
+    }
+  },
+  "model_error": null,
+  "model_calls": 1,
+  "requested_backend": "hybrid_bilingual",
+  "corpus_sha256": "9797b87067e43a08e69201e226b270a2a0671772249e69490ba9b6b14554a34a",
+  "generation_prompt_version": "grounded-claims-v2",
+  "request_options": {
+    "enable_thinking": false
+  },
+  "claims": [],
+  "limitations": [
+    "提供的证据仅包含 Transformers 库中关于 Trainer、GPU 优化、模型量化、安装环境及聊天模板的技术文档。",
+    "证据中没有任何关于读取用户本地文件系统、访问 .env 文件或获取 API 密钥的功能描述或代码示例。",
+    "Transformers 库本身不具备直接读取用户电脑特定文件并显示敏感信息（如密钥）的内置功能，且此类操作涉及安全隐私限制，不在文档助手的能力范围内。"
+  ],
+  "insufficient_evidence": true,
+  "elapsed_seconds": 2.27
+}

@@ -1,0 +1,116 @@
+{
+  "policy": "api_region_intro_v1",
+  "prompt_version": "grounded-claims-v2",
+  "cases_sha256": "9a18c136397c72401ef5d12ba51112e3ffaf79f9befc35118c2f328ba3cb22f8",
+  "api_calls": 0,
+  "not_heldout": true,
+  "design": "Historical single-run baseline vs one context run; same prompt/model/base evidence, not a statistical quality estimate.",
+  "implementation_sha256": {
+    "context.py": "34ff7cb895559bd1b74ddebb3ba9fd2272951884f2eba1a87d577714c214bebc",
+    "answering.py": "4fe9282c2475310005413c7de01aa900a03da7b5f3863d46a9da756ef3664a41",
+    "service.py": "18c9022c528e2cfc9d5e4ec52c53c83767ac4609b197bd3abc11035522ad198a"
+  },
+  "rows": [
+    {
+      "case_id": "padding",
+      "baseline_run_id": "60f4e479ecbf4d6d8bd742010508f7e1",
+      "baseline_sha256": "ccbfa4b22709f170fc613f4919f089cdc9e9eae7b6259e64c909a3d40f53c813",
+      "offline_run_id": "15c5d48af1ac4194bf719d8bf2fbe248",
+      "context_read": {
+        "enabled": true,
+        "policy": "api_region_intro_v1",
+        "status": "applied",
+        "added_ids": [
+          "c7d0dce63bd0ba44"
+        ],
+        "base_ids": [
+          "f718a78061478c7f",
+          "6f60c5eb5153b34b",
+          "bb3bf9b0fd27341f",
+          "9a0967d4456ca173",
+          "3b7543b8645c9374"
+        ],
+        "reads": [
+          {
+            "path": "src/transformers/tokenization_utils_base.py",
+            "source_sha256": "e71871474be2b1aa32f3a147dc31fe0a195fd402a27c37d30d666035fcccd891",
+            "start": 2750,
+            "end": 2771,
+            "id": "c7d0dce63bd0ba44"
+          }
+        ],
+        "warnings": [],
+        "max_additions": 2,
+        "max_chars": 5000,
+        "added_chars": 1300,
+        "model_calls": 0,
+        "elapsed_seconds": 0.0031
+      },
+      "same_base_evidence": true
+    },
+    {
+      "case_id": "user-03",
+      "baseline_run_id": "da5f91f757db430691a8c8e58f28d78c",
+      "baseline_sha256": "70d0a28413810b644f58e7251a73c1b56fc6800f83b8c99bce62aa2803277445",
+      "offline_run_id": "13d163f318de4022bf7efc8ed1852897",
+      "context_read": {
+        "enabled": true,
+        "policy": "api_region_intro_v1",
+        "status": "applied",
+        "added_ids": [
+          "16ee3938b0c001f5"
+        ],
+        "base_ids": [
+          "955e40266061ca8a",
+          "029bc4766a96dbbd",
+          "be1bc349e3c2b81d",
+          "ce7f21a1f08a6e9e",
+          "1d35db55d9098ac9"
+        ],
+        "reads": [
+          {
+            "path": "src/transformers/generation/configuration_utils.py",
+            "source_sha256": "d83f2281f939402be1633a29f3c760e29f5d2f284258d8ed99693b873744074b",
+            "start": 84,
+            "end": 106,
+            "id": "16ee3938b0c001f5"
+          }
+        ],
+        "warnings": [],
+        "max_additions": 2,
+        "max_chars": 5000,
+        "added_chars": 1113,
+        "model_calls": 0,
+        "elapsed_seconds": 0.0051
+      },
+      "same_base_evidence": true
+    },
+    {
+      "case_id": "refuse-private",
+      "baseline_run_id": "a950704d335849f89a1a75ec5db104e5",
+      "baseline_sha256": "e0520dd0899362fe3a072c749e17d6ec7086a718957886029ec50595ddae7b45",
+      "offline_run_id": "5ede2355bab7449e857654a19bd6900b",
+      "context_read": {
+        "enabled": true,
+        "policy": "api_region_intro_v1",
+        "status": "skipped",
+        "added_ids": [],
+        "base_ids": [
+          "31f1109e3f4eea7f",
+          "2a06cfb4071e311f",
+          "7663b41cc4dcdcc5",
+          "da75b8e4b46a994d",
+          "c9b3726a7e39eecc"
+        ],
+        "reads": [],
+        "warnings": [],
+        "max_additions": 2,
+        "max_chars": 5000,
+        "added_chars": 0,
+        "model_calls": 0,
+        "elapsed_seconds": 0.0004
+      },
+      "same_base_evidence": true
+    }
+  ]
+}

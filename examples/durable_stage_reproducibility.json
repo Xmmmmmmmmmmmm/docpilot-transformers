@@ -1,0 +1,127 @@
+{
+  "date": "2026-12-01",
+  "stage": "durable_agent",
+  "status": "passed",
+  "model_api_calls": 0,
+  "credentials_removed": true,
+  "agent_requested": true,
+  "vector_requested": true,
+  "bootstrap": {
+    "status": "prepared",
+    "files": 33,
+    "chunks": 293,
+    "index_sha256": "9797b87067e43a08e69201e226b270a2a0671772249e69490ba9b6b14554a34a",
+    "api_calls": 0,
+    "network_downloads": 0,
+    "source": "local_verified_cache"
+  },
+  "vectors": {
+    "model": "intfloat/multilingual-e5-small",
+    "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "preprocessing": "e5-prefix-mean-normalized-window512-stride64-v1",
+    "model_sha256": "ca456c06b3a9505ddfd9131408916dd79290368331e7d76bb621f1cba6bc8665",
+    "corpus_sha256": "9797b87067e43a08e69201e226b270a2a0671772249e69490ba9b6b14554a34a",
+    "vector_sha256": "e0f06a776c618b52dbfcbb1a454bdff6d9e1fc7b4853bbd1742d831a7e5e8a04",
+    "dimensions": 384,
+    "chunks": 293,
+    "windows": 386,
+    "elapsed_seconds": 42.365
+  },
+  "model_acquisition": "verified_cached_files_no_weight_redownload",
+  "http_smoke": "passed",
+  "steps": [
+    {
+      "name": "create_venv",
+      "exit_code": 0,
+      "seconds": 4.98
+    },
+    {
+      "name": "credential_check",
+      "exit_code": 0,
+      "seconds": 0.174
+    },
+    {
+      "name": "bootstrap",
+      "exit_code": 0,
+      "seconds": 0.332
+    },
+    {
+      "name": "restore_demo",
+      "exit_code": 0,
+      "seconds": 0.253
+    },
+    {
+      "name": "prepare_review",
+      "exit_code": 0,
+      "seconds": 0.165
+    },
+    {
+      "name": "score_answers",
+      "exit_code": 0,
+      "seconds": 0.157
+    },
+    {
+      "name": "score_evidence",
+      "exit_code": 0,
+      "seconds": 0.178
+    },
+    {
+      "name": "stdlib_tests",
+      "exit_code": 0,
+      "seconds": 0.972
+    },
+    {
+      "name": "frontend_tests",
+      "exit_code": 0,
+      "seconds": 0.17
+    },
+    {
+      "name": "keyword_query",
+      "exit_code": 0,
+      "seconds": 0.186
+    },
+    {
+      "name": "install_optional",
+      "exit_code": 0,
+      "seconds": 54.675
+    },
+    {
+      "name": "pip_check",
+      "exit_code": 0,
+      "seconds": 0.567
+    },
+    {
+      "name": "dependency_freeze",
+      "exit_code": 0,
+      "seconds": 0.696
+    },
+    {
+      "name": "build_vectors",
+      "exit_code": 0,
+      "seconds": 47.017
+    },
+    {
+      "name": "full_tests",
+      "exit_code": 0,
+      "seconds": 22.75
+    },
+    {
+      "name": "vector_query",
+      "exit_code": 0,
+      "seconds": 3.803
+    },
+    {
+      "name": "bilingual_comparison",
+      "exit_code": 0,
+      "seconds": 4.636
+    },
+    {
+      "name": "durable_plan",
+      "exit_code": 0,
+      "seconds": 0.204
+    }
+  ],
+  "tested_archive_sha256": "d3a4b1253f20c34311c0f05e43adc6b5bcd7e027c42a3ff70cd756198d389ba1",
+  "tested_runtime_files_match_at_check_time": true,
+  "scope": "Fresh Windows/Python 3.13 venv, new optional dependency install; cached verified raw sources/weights; no live-provider recovery or remote CI result."
+}

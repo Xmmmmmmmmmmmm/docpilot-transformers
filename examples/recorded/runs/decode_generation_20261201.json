@@ -1,0 +1,16 @@
+{
+  "case_id": "user-02",
+  "run_id": "674958900ba349e69f8dc9ad1f82c8e5",
+  "run_sha256": "c92068b469d376fb0d53edf62f26ec15dbddd6cfb09316c7ff25a6271743d385",
+  "max_attempts": 1,
+  "model_calls": 1,
+  "status": "generated",
+  "usage": {
+    "prompt_tokens": 2656,
+    "completion_tokens": 1251,
+    "total_tokens": 3907
+  },
+  "elapsed_seconds": 19.364,
+  "not_heldout": true,
+  "semantic_review": "pending"
+}

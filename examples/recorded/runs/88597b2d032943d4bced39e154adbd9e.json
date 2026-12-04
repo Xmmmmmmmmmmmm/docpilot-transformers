@@ -1,0 +1,215 @@
+{
+  "query": "批量推理已经有 padding token，为什么还需要 attention_mask？",
+  "expanded_query": "批量推理已经有 padding token，为什么还需要 attention_mask？ batch batching inference pipeline",
+  "version": "v4.57.1",
+  "mode": "hybrid_rrf_bilingual_terms",
+  "embedding_model": "intfloat/multilingual-e5-small",
+  "query_windows": 1,
+  "results": [
+    {
+      "id": "5420280a432c4699",
+      "title": "Troubleshoot",
+      "heading": "Incorrect output when padding tokens aren't masked",
+      "text": "## Incorrect output when padding tokens aren't masked\n\nIn some cases, the output `hidden_state` may be incorrect if the `input_ids` include padding tokens. To demonstrate, load a model and tokenizer. You can access a model's `pad_token_id` to see its value. The `pad_token_id` may be `None` for some models, but you can always manually set it.\n\n```py\n>>> from transformers import AutoModelForSequenceClassification\n>>> import torch\n\n>>> model = AutoModelForSequenceClassification.from_pretrained(\"google-bert/bert-base-uncased\")\n>>> model.config.pad_token_id\n0\n```\n\nThe following example shows the output without masking the padding tokens:\n\n```py\n>>> input_ids = torch.tensor([[7592, 2057, 2097, 2393, 9611, 2115], [7592, 0, 0, 0, 0, 0]])\n>>> output = model(input_ids)\n>>> print(output.logits)\ntensor([[ 0.0082, -0.2307],\n        [ 0.1317, -0.1683]], grad_fn=<AddmmBackward0>)\n```\n\nHere is the actual output of the second sequence:\n\n```py\n>>> input_ids = torch.tensor([[7592]])\n>>> output = model(input_ids)\n>>> print(output.logits)\ntensor([[-0.1008, -0.4061]], grad_fn=<AddmmBackward0>)\n```\n\nMost of the time, you should provide an `attention_mask` to your model to ignore the padding tokens to avoid this silent error. Now the output of the second sequence matches its actual output:\n\nBy default, the tokenizer creates an `attention_mask` for you based on your specific tokenizer's defaults.\n\n```py\n>>> attention_mask = torch.tensor([[1, 1, 1, 1, 1, 1], [1, 0, 0, 0, 0, 0]])\n>>> output = model(input_ids, attention_mask=attention_mask)\n>>> print(output.logits)\ntensor([[ 0.0082, -0.2307],\n        [-0.1008, -0.4061]], grad_fn=<AddmmBackward0>)\n```\n\n🤗 Transformers doesn't automatically create an `attention_mask` to mask a padding token if it is provided because:\n\n- Some models don't have a padding token.\n- For some use-cases, users want a model to attend to a padding token.\n",
+      "path": "docs/source/en/troubleshooting.md",
+      "start": 105,
+      "end": 157,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/troubleshooting.md#L105-L157",
+      "score": 0.03201844,
+      "ranks": {
+        "bm25": 1,
+        "vector": 4
+      },
+      "base_rank": 1,
+      "matched_terms": [
+        "attention_mask",
+        "padding",
+        "token"
+      ]
+    },
+    {
+      "id": "a74bfcd56791d340",
+      "title": "Caching",
+      "heading": "Cache storage implementation",
+      "text": "```py\nimport torch\nfrom transformers import AutoTokenizer, AutoModelForCausalLM, DynamicCache, infer_device\n\ndevice = f\"{infer_device()}:0\"\n\nmodel_id = \"meta-llama/Llama-2-7b-chat-hf\"\nmodel = AutoModelForCausalLM.from_pretrained(model_id, dtype=torch.bfloat16, device_map=device)\ntokenizer = AutoTokenizer.from_pretrained(model_id)\n\npast_key_values = DynamicCache(config=model.config)\nmessages = [{\"role\": \"user\", \"content\": \"Hello, what's your name.\"}]\ninputs = tokenizer.apply_chat_template(messages, add_generation_prompt=True, return_tensors=\"pt\", return_dict=True).to(model.device)\n\ngenerated_ids = inputs.input_ids\ncache_position = torch.arange(inputs.input_ids.shape[1], dtype=torch.int64, device=model.device)\nmax_new_tokens = 10\n\nfor _ in range(max_new_tokens):\n    outputs = model(**inputs, cache_position=cache_position, past_key_values=past_key_values, use_cache=True)\n    # Greedily sample one next token\n    next_token_ids = outputs.logits[:, -1:].argmax(-1)\n    generated_ids = torch.cat([generated_ids, next_token_ids], dim=-1)\n    # Prepare inputs for the next generation step by leaving unprocessed tokens, in our case we have only one new token\n    # and expanding attn mask for the new token, as explained above\n    attention_mask = inputs[\"attention_mask\"]\n    attention_mask = torch.cat([attention_mask, attention_mask.new_ones((attention_mask.shape[0], 1))], dim=-1)\n    inputs = {\"input_ids\": next_token_ids, \"attention_mask\": attention_mask}\n    cache_position = cache_position[-1:] + 1 # add one more position for the next token\n\nprint(tokenizer.batch_decode(generated_ids, skip_special_tokens=True)[0])\n\"[INST] Hello, what's your name. [/INST]  Hello! My name is LLaMA,\"\n```\n",
+      "path": "docs/source/en/cache_explanation.md",
+      "start": 99,
+      "end": 132,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/cache_explanation.md#L99-L132",
+      "score": 0.0308862,
+      "ranks": {
+        "bm25": 9,
+        "vector": 1
+      },
+      "base_rank": 2,
+      "matched_terms": [
+        "attention_mask",
+        "token"
+      ]
+    },
+    {
+      "id": "a96b38bc4c0c4623",
+      "title": "PreTrainedTokenizerBase._get_padding_truncation_strategies source reference",
+      "heading": "",
+      "text": "        # Set max length if needed\n        if max_length is None:\n            if padding_strategy == PaddingStrategy.MAX_LENGTH:\n                if self.model_max_length > LARGE_INTEGER:\n                    if verbose:\n                        if not self.deprecation_warnings.get(\"Asking-to-pad-to-max_length\", False):\n                            logger.warning(\n                                \"Asking to pad to max_length but no maximum length is provided and the model has no\"\n                                \" predefined maximum length. Default to no padding.\"\n                            )\n                        self.deprecation_warnings[\"Asking-to-pad-to-max_length\"] = True\n                    padding_strategy = PaddingStrategy.DO_NOT_PAD\n                else:\n                    max_length = self.model_max_length\n\n            if truncation_strategy != TruncationStrategy.DO_NOT_TRUNCATE:\n                if self.model_max_length > LARGE_INTEGER:\n                    if verbose:\n                        if not self.deprecation_warnings.get(\"Asking-to-truncate-to-max_length\", False):\n                            logger.warning(\n                                \"Asking to truncate to max_length but no maximum length is provided and the model has\"\n                                \" no predefined maximum length. Default to no truncation.\"\n                            )\n                        self.deprecation_warnings[\"Asking-to-truncate-to-max_length\"] = True\n                    truncation_strategy = TruncationStrategy.DO_NOT_TRUNCATE\n                else:\n                    max_length = self.model_max_length\n\n        # Test if we have a padding token\n        if padding_strategy != PaddingStrategy.DO_NOT_PAD and (self.pad_token is None or self.pad_token_id < 0):\n            raise ValueError(\n                \"Asking to pad but the tokenizer does not have a padding token. \"\n                \"Please select a token to use as `pad_token` `(tokenizer.pad_token = tokenizer.eos_token e.g.)` \"\n                \"or add a new pad token via `tokenizer.add_special_tokens({'pad_token': '[PAD]'})`.\"\n            )\n",
+      "path": "src/transformers/tokenization_utils_base.py",
+      "start": 2804,
+      "end": 2839,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "api_source_reference",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/src/transformers/tokenization_utils_base.py#L2804-L2839",
+      "score": 0.02853124,
+      "ranks": {
+        "bm25": 19,
+        "vector": 3
+      },
+      "base_rank": 5,
+      "matched_terms": [
+        "padding",
+        "token"
+      ]
+    },
+    {
+      "id": "092569c510db0bc6",
+      "title": "Tokenizer return_offsets_mapping and tokenization arguments",
+      "heading": "",
+      "text": "            - **token_type_ids** -- List of token type ids to be fed to a model (when `return_token_type_ids=True` or\n              if *\"token_type_ids\"* is in `self.model_input_names`).\n\n              [What are token type IDs?](../glossary#token-type-ids)\n\n            - **attention_mask** -- List of indices specifying which tokens should be attended to by the model (when\n              `return_attention_mask=True` or if *\"attention_mask\"* is in `self.model_input_names`).\n\n              [What are attention masks?](../glossary#attention-mask)\n\n            - **overflowing_tokens** -- List of overflowing tokens sequences (when a `max_length` is specified and\n              `return_overflowing_tokens=True`).\n            - **num_truncated_tokens** -- Number of tokens truncated (when a `max_length` is specified and\n              `return_overflowing_tokens=True`).\n            - **special_tokens_mask** -- List of 0s and 1s, with 1 specifying added special tokens and 0 specifying\n              regular sequence tokens (when `add_special_tokens=True` and `return_special_tokens_mask=True`).\n            - **length** -- The length of the inputs (when `return_length=True`)\n\"\"\"",
+      "path": "src/transformers/tokenization_utils_base.py",
+      "start": 1312,
+      "end": 1329,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "api_source_reference",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/src/transformers/tokenization_utils_base.py#L1312-L1329",
+      "score": 0.02667141,
+      "ranks": {
+        "bm25": 14,
+        "vector": 16
+      },
+      "base_rank": 7,
+      "matched_terms": [
+        "attention_mask",
+        "token"
+      ]
+    },
+    {
+      "id": "3b7543b8645c9374",
+      "title": "Tokenizers",
+      "heading": "Padding",
+      "text": "### Padding\n\n> [!TIP]\n> Learn about additional padding strategies in the [Padding and truncation](./pad_truncation) guide.\n\nIn the output above, the `input_ids` have different lengths. This is an issue because Transformers expects them to have the same lengths so it can pack them into a batch. Sequences with uneven lengths can't be batched.\n\nPadding adds a special *padding token* to ensure all sequences have the same length. Set `padding=True` to pad the sequences to the longest sequence length in the batch.\n\n```py\nencoded_inputs = tokenizer(batch_sentences, padding=True, return_tensors=\"pt\")\nprint(encoded_inputs)\n```\n\nThe tokenizer added the special padding token `0` to the left side (*left padding*) because Gemma and LLMs in general are not trained to continue generation from a padding token.\n",
+      "path": "docs/source/en/fast_tokenizers.md",
+      "start": 334,
+      "end": 349,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/fast_tokenizers.md#L334-L349",
+      "score": 0.015625,
+      "ranks": {
+        "bm25": 4
+      },
+      "base_rank": 12,
+      "matched_terms": [
+        "padding",
+        "token"
+      ]
+    }
+  ],
+  "lexical_expansion": {
+    "policy": "zh_generation_terms_v2",
+    "status": "no_matches",
+    "matches": [],
+    "vector_query_changed": false,
+    "model_calls": 0
+  },
+  "ranking": {
+    "policy": "explicit_terms_v1",
+    "status": "applied",
+    "terms": [
+      "attention_mask",
+      "padding",
+      "token"
+    ],
+    "candidate_count": 32,
+    "cutoff": 5,
+    "warning": "Exact term coverage is not semantic support; scores retain their original meaning."
+  },
+  "retrieval_query": "批量推理已经有 padding token，为什么还需要 attention_mask？",
+  "rewrite": {
+    "status": "disabled",
+    "search_query": null,
+    "cache_hit": false,
+    "usage": null,
+    "model_calls": 0,
+    "warning": null
+  },
+  "run_id": "88597b2d032943d4bced39e154adbd9e",
+  "answer": "1. 如果输入包含 padding token 且未提供 attention_mask，模型的输出 hidden_state 或 logits 可能会错误，因为模型会尝试对 padding token 进行注意力计算。\n\n2. 🤗 Transformers 不会自动创建 attention_mask 来屏蔽 padding token，因为部分模型没有 padding token，或者在某些用例中用户希望模型关注 padding token。\n\n3. 默认情况下，tokenizer 会根据其特定设置生成 attention_mask，指示哪些 tokens 应被模型关注（1）以及哪些应被忽略（0）。\n\n适用范围与证据缺口：\n- 证据主要基于序列分类模型（如 BERT）演示了未 mask 导致的错误，对于其他架构（如仅使用因果掩码的生成模型）的具体影响细节未在片段中详述。",
+  "citations": [
+    "5420280a432c4699",
+    "092569c510db0bc6"
+  ],
+  "usage": {
+    "prompt_tokens": 2521,
+    "completion_tokens": 324,
+    "total_tokens": 2845
+  },
+  "status": "generated",
+  "warning": null,
+  "model": "qwen3.8-flash",
+  "generation_usage": {
+    "prompt_tokens": 2521,
+    "total_tokens": 2845,
+    "completion_tokens": 324,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "text_tokens": 2521
+    }
+  },
+  "model_error": null,
+  "model_calls": 1,
+  "requested_backend": "hybrid_bilingual",
+  "corpus_sha256": "9797b87067e43a08e69201e226b270a2a0671772249e69490ba9b6b14554a34a",
+  "generation_prompt_version": "grounded-claims-v2",
+  "request_options": {
+    "enable_thinking": false
+  },
+  "claims": [
+    {
+      "text": "如果输入包含 padding token 且未提供 attention_mask，模型的输出 hidden_state 或 logits 可能会错误，因为模型会尝试对 padding token 进行注意力计算。",
+      "citations": [
+        "5420280a432c4699"
+      ]
+    },
+    {
+      "text": "🤗 Transformers 不会自动创建 attention_mask 来屏蔽 padding token，因为部分模型没有 padding token，或者在某些用例中用户希望模型关注 padding token。",
+      "citations": [
+        "5420280a432c4699"
+      ]
+    },
+    {
+      "text": "默认情况下，tokenizer 会根据其特定设置生成 attention_mask，指示哪些 tokens 应被模型关注（1）以及哪些应被忽略（0）。",
+      "citations": [
+        "5420280a432c4699",
+        "092569c510db0bc6"
+      ]
+    }
+  ],
+  "limitations": [
+    "证据主要基于序列分类模型（如 BERT）演示了未 mask 导致的错误，对于其他架构（如仅使用因果掩码的生成模型）的具体影响细节未在片段中详述。"
+  ],
+  "insufficient_evidence": false,
+  "elapsed_seconds": 3.306
+}

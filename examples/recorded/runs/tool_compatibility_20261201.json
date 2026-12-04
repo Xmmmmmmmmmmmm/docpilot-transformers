@@ -1,0 +1,15 @@
+{
+  "model_calls": 1,
+  "native_tool_call_supported": true,
+  "model": "qwen3.8-flash",
+  "usage": {
+    "prompt_tokens": 303,
+    "total_tokens": 321,
+    "completion_tokens": 18,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "text_tokens": 303
+    }
+  },
+  "note": "One request on this account/endpoint/model; not a guarantee for other accounts."
+}

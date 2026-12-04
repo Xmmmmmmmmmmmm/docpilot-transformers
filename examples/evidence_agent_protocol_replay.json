@@ -1,0 +1,11 @@
+{
+  "type": "offline_protocol_replay",
+  "actual_model_api_calls": 0,
+  "source_plan_run_id": "c6228ecff2c943a1a5de212ccd7b491e",
+  "synthetic_final": true,
+  "not_answer_quality_evaluation": true,
+  "simulated_rounds": 3,
+  "compact_final_contract": "passed",
+  "unresolved_gap_guard": "passed",
+  "note": "Reuses real planning events with a synthetic quotation-only final fixture; does not replace the failed live run."
+}

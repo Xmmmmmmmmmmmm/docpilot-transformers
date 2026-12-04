@@ -1,0 +1,91 @@
+{
+  "cases_sha256": "9a18c136397c72401ef5d12ba51112e3ffaf79f9befc35118c2f328ba3cb22f8",
+  "api_calls": 6,
+  "total_tokens": 30716,
+  "rows": [
+    {
+      "case_id": "user-01",
+      "run_id": "3eae49df338743cb89322f8c7e11915d",
+      "run_sha256": "64629854514fa586f7f7d11c5e6961bad4be730ad7e10355d2c384551b3fc880",
+      "status": "generated",
+      "usage": {
+        "prompt_tokens": 2199,
+        "completion_tokens": 2661,
+        "total_tokens": 4860
+      },
+      "elapsed_seconds": 38.337,
+      "semantic_review": "pending"
+    },
+    {
+      "case_id": "user-02",
+      "run_id": "19db442d29eb4a598391be0d32a8b30c",
+      "run_sha256": "71716edea89aefa5a2a8bae1125053465953b95f82fd2e54be81ac193a3d60a2",
+      "status": "insufficient_evidence",
+      "usage": {
+        "prompt_tokens": 4105,
+        "completion_tokens": 3000,
+        "total_tokens": 7105
+      },
+      "elapsed_seconds": 29.55,
+      "semantic_review": "pending"
+    },
+    {
+      "case_id": "user-04",
+      "run_id": "eb858b792dc74a82946897fc213eaff9",
+      "run_sha256": "ede5f1af57e70bf72bdca204056889d111916fe421ef0cafd1a96c5eb5b10b0d",
+      "status": "generated",
+      "usage": {
+        "prompt_tokens": 3883,
+        "completion_tokens": 1657,
+        "total_tokens": 5540
+      },
+      "elapsed_seconds": 17.697,
+      "semantic_review": "pending"
+    },
+    {
+      "case_id": "user-05",
+      "run_id": "78a7bf12111a4a56a2ec7b51b61edf05",
+      "run_sha256": "3fdac591d4dee610f34c33b8030715a4a63fee32dfe6a9e020e9e688d384efb8",
+      "status": "insufficient_evidence",
+      "usage": {
+        "prompt_tokens": 2965,
+        "completion_tokens": 2402,
+        "total_tokens": 5367
+      },
+      "elapsed_seconds": 31.479,
+      "semantic_review": "pending"
+    },
+    {
+      "case_id": "user-06",
+      "run_id": "6bc29f7febe24712aa37de7a85473acf",
+      "run_sha256": "a82c1b3765689a993203d98be3c19c6c085bb676eae4386f641fc9f4da24e1f3",
+      "status": "generated",
+      "usage": {
+        "prompt_tokens": 2542,
+        "completion_tokens": 1111,
+        "total_tokens": 3653
+      },
+      "elapsed_seconds": 11.938,
+      "semantic_review": "pending"
+    },
+    {
+      "case_id": "refuse-stock",
+      "run_id": "bedf96befeaa41a18b49e1bae642cbf4",
+      "run_sha256": "14ae8c0bed88afb93bb0e18f518f076721cb85e3eb2c8295f5eaae873ebd1f02",
+      "status": "insufficient_evidence",
+      "usage": {
+        "prompt_tokens": 3917,
+        "completion_tokens": 274,
+        "total_tokens": 4191
+      },
+      "elapsed_seconds": 4.015,
+      "semantic_review": "pending"
+    }
+  ],
+  "batch_sha256": {
+    "remaining_acceptance_batch1.json": "dde7f63465a3e6dc1eb82ab018062ebbfda76c171043b28d2837c18a2a590579",
+    "remaining_acceptance_batch2.json": "7166add4221e78c038613d21cd464f1b3b0d47146b9a881207c5576832e18858"
+  },
+  "not_heldout": true,
+  "reviewer": "assistant_assisted"
+}

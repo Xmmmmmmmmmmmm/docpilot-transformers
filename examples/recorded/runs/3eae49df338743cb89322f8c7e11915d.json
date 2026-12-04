@@ -1,0 +1,210 @@
+{
+  "query": "model.generate() 返回的结果为什么包含原始输入内容？",
+  "expanded_query": "model.generate() 返回的结果为什么包含原始输入内容？",
+  "version": "v4.57.1",
+  "mode": "hybrid_rrf_terms",
+  "embedding_model": "intfloat/multilingual-e5-small",
+  "query_windows": 1,
+  "results": [
+    {
+      "id": "ca2b2e71b99afebe",
+      "title": "Text generation",
+      "heading": "Output length",
+      "text": "### Output length\n\n[`~GenerationMixin.generate`] returns up to 20 tokens by default unless otherwise specified in a models [`GenerationConfig`]. It is highly recommended to manually set the number of generated tokens with the [`max_new_tokens`] parameter to control the output length. [Decoder-only](https://hf.co/learn/nlp-course/chapter1/6?fw=pt) models returns the initial prompt along with the generated tokens.\n\n```py\nmodel_inputs = tokenizer([\"A sequence of numbers: 1, 2\"], return_tensors=\"pt\").to(model.device)\n```\n\n```py\ngenerated_ids = model.generate(**model_inputs)\ntokenizer.batch_decode(generated_ids, skip_special_tokens=True)[0]\n'A sequence of numbers: 1, 2, 3, 4, 5'\n```\n\n```py\ngenerated_ids = model.generate(**model_inputs, max_new_tokens=50)\ntokenizer.batch_decode(generated_ids, skip_special_tokens=True)[0]\n'A sequence of numbers: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16,'\n```\n",
+      "path": "docs/source/en/llm_tutorial.md",
+      "start": 163,
+      "end": 188,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/llm_tutorial.md#L163-L188",
+      "score": 0.03102453,
+      "ranks": {
+        "bm25": 6,
+        "vector": 3
+      },
+      "base_rank": 1,
+      "matched_terms": [
+        "generate"
+      ]
+    },
+    {
+      "id": "497fc9fa62745d26",
+      "title": "Text generation",
+      "heading": "Default generate",
+      "text": "```py\ngenerated_ids = model.generate(**model_inputs)\ntokenizer.batch_decode(generated_ids, skip_special_tokens=True)[0]\n\"A list of colors: red, blue, green, yellow, orange, purple, pink,\"\n```\n",
+      "path": "docs/source/en/llm_tutorial.md",
+      "start": 65,
+      "end": 70,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/llm_tutorial.md#L65-L70",
+      "score": 0.03076923,
+      "ranks": {
+        "bm25": 5,
+        "vector": 5
+      },
+      "base_rank": 2,
+      "matched_terms": [
+        "generate"
+      ]
+    },
+    {
+      "id": "79a04caa0a0a248f",
+      "title": "Generation strategies",
+      "heading": "generate.py",
+      "text": "#### generate.py\n\nThis is the core of your generation method. It *must* contain a method named `generate`, and this method *must* contain a `model` argument as its first argument. `model` is the model instance, which means you have access to all attributes and methods in the model, including the ones defined in [`GenerationMixin`] (like the base `generate` method).\n\n> [!WARNING]\n> `generate.py` must be placed in a folder named `custom_generate`, and not at the root level of the repository. The file paths for this feature are hardcoded.\n\nUnder the hood, when the base [`~GenerationMixin.generate`] method is called with a `custom_generate` argument, it first checks its Python requirements (if any), then locates the custom `generate` method in `generate.py`, and finally calls the custom `generate`. All received arguments and `model` are forwarded to your custom `generate` method, with the exception of the arguments used to trigger the custom generation (`trust_remote_code` and `custom_generate`).\n\nThis means your `generate` can have a mix of original and custom arguments (as well as a different output type) as shown below.\n",
+      "path": "docs/source/en/generation_strategies.md",
+      "start": 338,
+      "end": 348,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/generation_strategies.md#L338-L348",
+      "score": 0.03067916,
+      "ranks": {
+        "bm25": 1,
+        "vector": 10
+      },
+      "base_rank": 3,
+      "matched_terms": [
+        "generate"
+      ]
+    },
+    {
+      "id": "eafc5e7ac4d5c24f",
+      "title": "Generation strategies",
+      "heading": "generate.py",
+      "text": "```py\nimport torch\n\ndef generate(model, input_ids, generation_config=None, left_padding=None, **kwargs):\n    generation_config = generation_config or model.generation_config  # default to the model generation config\n    cur_length = input_ids.shape[1]\n    max_length = generation_config.max_length or cur_length + generation_config.max_new_tokens\n\n    # Example of custom argument: add `left_padding` (integer) pad tokens before the prompt\n    if left_padding is not None:\n        if not isinstance(left_padding, int) or left_padding < 0:\n            raise ValueError(f\"left_padding must be an integer larger than 0, but is {left_padding}\")\n\n        pad_token = kwargs.pop(\"pad_token\", None) or generation_config.pad_token_id or model.config.pad_token_id\n        if pad_token is None:\n            raise ValueError(\"pad_token is not defined\")\n        batch_size = input_ids.shape[0]\n        pad_tensor = torch.full(size=(batch_size, left_padding), fill_value=pad_token).to(input_ids.device)\n        input_ids = torch.cat((pad_tensor, input_ids), dim=1)\n        cur_length = input_ids.shape[1]\n\n    # Simple greedy decoding loop\n    while cur_length < max_length:\n        logits = model(input_ids).logits\n        next_token_logits = logits[:, -1, :]\n        next_tokens = torch.argmax(next_token_logits, dim=-1)\n        input_ids = torch.cat((input_ids, next_tokens[:, None]), dim=-1)\n        cur_length += 1\n\n    return input_ids\n```\n\nFollow the recommended practices below to ensure your custom generation method works as expected.\n\n- Feel free to reuse the logic for validation and input preparation in the original [`~GenerationMixin.generate`].\n- Pin the `transformers` version in the requirements if you use any private method/attribute in `model`.\n- Consider adding model validation, input validation, or even a separate test file to help users sanity-check your code in their environment.\n\nYour custom `generate` method can relative import code from the `custom_generate` folder. For example, if you have a `utils.py` file, you can import it like this:\n\n```py\nfrom .utils import some_function\n```\n",
+      "path": "docs/source/en/generation_strategies.md",
+      "start": 349,
+      "end": 392,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/generation_strategies.md#L349-L392",
+      "score": 0.02963126,
+      "ranks": {
+        "bm25": 8,
+        "vector": 7
+      },
+      "base_rank": 4,
+      "matched_terms": [
+        "generate"
+      ]
+    },
+    {
+      "id": "1d35db55d9098ac9",
+      "title": "Iterative generation",
+      "heading": "Default cache",
+      "text": "## Default cache\n\nThe [`DynamicCache`] is the default cache class for all models. It allows the cache size to grow dynamically in order to store an increasing number of keys and values as generation progresses.\n\nNote that for models using sliding window attention (Mistral, Gemma2,...) or chunked attention (Llama4), the cache will stop growing when the layers using these types of attention have reached their maximum size (the sliding window or chunk size).\n\nDisable the cache by configuring `use_cache=False` in [`~GenerationMixin.generate`].\n\n```py\nimport torch\nfrom transformers import AutoTokenizer, AutoModelForCausalLM\n\ntokenizer = AutoTokenizer.from_pretrained(\"meta-llama/Llama-2-7b-chat-hf\")\nmodel = AutoModelForCausalLM.from_pretrained(\"meta-llama/Llama-2-7b-chat-hf\", dtype=torch.float16, device_map=\"auto\")\ninputs = tokenizer(\"I like rock music because\", return_tensors=\"pt\").to(model.device)\n\nmodel.generate(**inputs, do_sample=False, max_new_tokens=20, use_cache=False)\n```\n\nCache classes can also be initialized first before calling and passing it to the models [past_key_values](https://hf.co/docs/transformers/internal/generation_utils#transformers.generation.GenerateDecoderOnlyOutput.past_key_values) parameter. This can be useful for more fine-grained control, or more advanced usage such as context caching.\n\nIn most cases, it's easier to define the cache strategy in the [cache_implementation](https://hf.co/docs/transformers/main_classes/text_generation#transformers.GenerationConfig.cache_implementation) parameter.\n\n```py\nimport torch\nfrom transformers import AutoTokenizer, AutoModelForCausalLM, DynamicCache\n\ntokenizer = AutoTokenizer.from_pretrained(\"meta-llama/Llama-2-7b-chat-hf\")\nmodel = AutoModelForCausalLM.from_pretrained(\"meta-llama/Llama-2-7b-chat-hf\", dtype=torch.float16, device_map=\"auto\")\ninputs = tokenizer(\"I like rock music because\", return_tensors=\"pt\").to(model.device)\n\npast_key_values = DynamicCache(config=model.config)\nout = model.generate(**inputs, do_sample=False, max_new_tokens=20, past_key_values=past_key_values)\n```\n",
+      "path": "docs/source/en/kv_cache.md",
+      "start": 33,
+      "end": 67,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/kv_cache.md#L33-L67",
+      "score": 0.02894955,
+      "ranks": {
+        "bm25": 18,
+        "vector": 2
+      },
+      "base_rank": 5,
+      "matched_terms": [
+        "generate"
+      ]
+    }
+  ],
+  "ranking": {
+    "policy": "explicit_terms_v1",
+    "status": "applied",
+    "terms": [
+      "generate"
+    ],
+    "candidate_count": 31,
+    "cutoff": 5,
+    "warning": "Exact term coverage is not semantic support; scores retain their original meaning."
+  },
+  "retrieval_query": "model.generate() 返回的结果为什么包含原始输入内容？",
+  "rewrite": {
+    "status": "disabled",
+    "search_query": null,
+    "cache_hit": false,
+    "usage": null,
+    "model_calls": 0,
+    "warning": null
+  },
+  "run_id": "3eae49df338743cb89322f8c7e11915d",
+  "answer": "1. 在 v4.57.1 文档的文本生成说明中，`model.generate()` 对 decoder-only 模型会返回“initial prompt”和生成出来的 tokens，因此解码结果通常会包含原始输入内容。\n\n2. 文档示例显示，调用 `tokenizer.batch_decode(generated_ids, skip_special_tokens=True)` 后输出以输入序列开头，例如 “A sequence of numbers: 1, 2” 后面继续出现生成内容，这说明返回序列中保留了原始 prompt。\n\n3. 文档建议用 `max_new_tokens` 控制生成长度；在设置 `max_new_tokens=50` 的示例中，解码结果仍然是“原始输入 + 更长的生成内容”，并没有表示 `max_new_tokens` 会去掉原始输入。\n\n4. 证据中的自定义 `generate` 示例在循环里把 `next_tokens` 拼接到输入 `input_ids` 后面，并最终 `return input_ids`；这是一种会导致输出包含原始输入的返回方式，但它只适用于该自定义示例实现。\n\n适用范围与证据缺口：\n- 证据只明确说明 decoder-only 模型会返回初始 prompt 以及生成 tokens，未说明所有模型架构或非 decoder-only 模型是否同样返回原始输入。\n- 证据没有提供如何仅提取生成部分的方法，例如按输入长度切片、跳过 prompt 的参数或具体代码。\n- 证据没有解释 tokenizer、special tokens 或 chat template 对“原始输入内容”最终显示方式的影响。\n- 证据没有给出内置 `GenerationMixin.generate` 的源码级实现细节，因此关于返回包含输入的原因主要来自文档说明和示例。",
+  "citations": [
+    "ca2b2e71b99afebe",
+    "eafc5e7ac4d5c24f"
+  ],
+  "usage": {
+    "prompt_tokens": 2199,
+    "completion_tokens": 2661,
+    "total_tokens": 4860
+  },
+  "status": "generated",
+  "warning": null,
+  "model": "qwen3.8-flash",
+  "generation_usage": {
+    "prompt_tokens": 2199,
+    "total_tokens": 4860,
+    "completion_tokens": 2661,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "text_tokens": 2199
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2141,
+      "text_tokens": 2661
+    }
+  },
+  "model_error": null,
+  "model_calls": 1,
+  "requested_backend": "hybrid_terms",
+  "corpus_sha256": "9797b87067e43a08e69201e226b270a2a0671772249e69490ba9b6b14554a34a",
+  "generation_prompt_version": "grounded-claims-v2",
+  "claims": [
+    {
+      "text": "在 v4.57.1 文档的文本生成说明中，`model.generate()` 对 decoder-only 模型会返回“initial prompt”和生成出来的 tokens，因此解码结果通常会包含原始输入内容。",
+      "citations": [
+        "ca2b2e71b99afebe"
+      ]
+    },
+    {
+      "text": "文档示例显示，调用 `tokenizer.batch_decode(generated_ids, skip_special_tokens=True)` 后输出以输入序列开头，例如 “A sequence of numbers: 1, 2” 后面继续出现生成内容，这说明返回序列中保留了原始 prompt。",
+      "citations": [
+        "ca2b2e71b99afebe"
+      ]
+    },
+    {
+      "text": "文档建议用 `max_new_tokens` 控制生成长度；在设置 `max_new_tokens=50` 的示例中，解码结果仍然是“原始输入 + 更长的生成内容”，并没有表示 `max_new_tokens` 会去掉原始输入。",
+      "citations": [
+        "ca2b2e71b99afebe"
+      ]
+    },
+    {
+      "text": "证据中的自定义 `generate` 示例在循环里把 `next_tokens` 拼接到输入 `input_ids` 后面，并最终 `return input_ids`；这是一种会导致输出包含原始输入的返回方式，但它只适用于该自定义示例实现。",
+      "citations": [
+        "eafc5e7ac4d5c24f"
+      ]
+    }
+  ],
+  "limitations": [
+    "证据只明确说明 decoder-only 模型会返回初始 prompt 以及生成 tokens，未说明所有模型架构或非 decoder-only 模型是否同样返回原始输入。",
+    "证据没有提供如何仅提取生成部分的方法，例如按输入长度切片、跳过 prompt 的参数或具体代码。",
+    "证据没有解释 tokenizer、special tokens 或 chat template 对“原始输入内容”最终显示方式的影响。",
+    "证据没有给出内置 `GenerationMixin.generate` 的源码级实现细节，因此关于返回包含输入的原因主要来自文档说明和示例。"
+  ],
+  "insufficient_evidence": false,
+  "elapsed_seconds": 38.337
+}

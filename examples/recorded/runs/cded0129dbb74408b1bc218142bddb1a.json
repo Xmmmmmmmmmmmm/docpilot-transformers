@@ -1,0 +1,216 @@
+{
+  "query": "批量处理不同长度的文本时，如何填充和截断？",
+  "expanded_query": "批量处理不同长度的文本时，如何填充和截断？ padding truncation batch batching padding truncation",
+  "version": "v4.57.1",
+  "mode": "hybrid_rrf_bilingual_terms",
+  "embedding_model": "intfloat/multilingual-e5-small",
+  "query_windows": 1,
+  "results": [
+    {
+      "id": "f718a78061478c7f",
+      "title": "Padding and truncation",
+      "heading": "Padding and truncation",
+      "text": "| Truncation                           | Padding                           | Instruction                                                                                 |\n|--------------------------------------|-----------------------------------|---------------------------------------------------------------------------------------------|\n| no truncation                        | no padding                        | `tokenizer(batch_sentences)`                                                           |\n|                                      | padding to max sequence in batch  | `tokenizer(batch_sentences, padding=True)` or                                          |\n|                                      |                                   | `tokenizer(batch_sentences, padding='longest')`                                        |\n|                                      | padding to max model input length | `tokenizer(batch_sentences, padding='max_length')`                                     |\n|                                      | padding to specific length        | `tokenizer(batch_sentences, padding='max_length', max_length=42)`                      |\n|                                      | padding to a multiple of a value  | `tokenizer(batch_sentences, padding=True, pad_to_multiple_of=8)`                        |\n| truncation to max model input length | no padding                        | `tokenizer(batch_sentences, truncation=True)` or                                       |\n|                                      |                                   | `tokenizer(batch_sentences, truncation=STRATEGY)`                                      |\n|                                      | padding to max sequence in batch  | `tokenizer(batch_sentences, padding=True, truncation=True)` or                         |\n|                                      |                                   | `tokenizer(batch_sentences, padding=True, truncation=STRATEGY)`                        |\n|                                      | padding to max model input length | `tokenizer(batch_sentences, padding='max_length', truncation=True)` or                 |\n|                                      |                                   | `tokenizer(batch_sentences, padding='max_length', truncation=STRATEGY)`                |\n|                                      | padding to specific length        | Not possible                                                                                |\n| truncation to specific length        | no padding                        | `tokenizer(batch_sentences, truncation=True, max_length=42)` or                        |\n|                                      |                                   | `tokenizer(batch_sentences, truncation=STRATEGY, max_length=42)`                       |\n|                                      | padding to max sequence in batch  | `tokenizer(batch_sentences, padding=True, truncation=True, max_length=42)` or          |\n|                                      |                                   | `tokenizer(batch_sentences, padding=True, truncation=STRATEGY, max_length=42)`         |\n|                                      | padding to max model input length | Not possible                                                                                |\n|                                      | padding to specific length        | `tokenizer(batch_sentences, padding='max_length', truncation=True, max_length=42)` or  |\n|                                      |                                   | `tokenizer(batch_sentences, padding='max_length', truncation=STRATEGY, max_length=42)` |",
+      "path": "docs/source/en/pad_truncation.md",
+      "start": 50,
+      "end": 71,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": true,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/pad_truncation.md#L50-L71",
+      "score": 0.03067916,
+      "ranks": {
+        "bm25": 1,
+        "vector": 10
+      },
+      "base_rank": 1,
+      "matched_terms": []
+    },
+    {
+      "id": "c7d0dce63bd0ba44",
+      "title": "PreTrainedTokenizerBase._get_padding_truncation_strategies source reference",
+      "heading": "",
+      "text": "    def _get_padding_truncation_strategies(\n        self, padding=False, truncation=None, max_length=None, pad_to_multiple_of=None, verbose=True, **kwargs\n    ):\n        \"\"\"\n        Find the correct padding/truncation strategy\n        \"\"\"\n\n        # Backward compatibility for previous behavior, maybe we should deprecate it:\n        # If you only set max_length, it activates truncation for max_length\n        if max_length is not None and padding is False and truncation is None:\n            if verbose:\n                if not self.deprecation_warnings.get(\"Truncation-not-explicitly-activated\", False):\n                    logger.warning(\n                        \"Truncation was not explicitly activated but `max_length` is provided a specific value, please\"\n                        \" use `truncation=True` to explicitly truncate examples to max length. Defaulting to\"\n                        \" 'longest_first' truncation strategy. If you encode pairs of sequences (GLUE-style) with the\"\n                        \" tokenizer you can select this strategy more precisely by providing a specific strategy to\"\n                        \" `truncation`.\"\n                    )\n                self.deprecation_warnings[\"Truncation-not-explicitly-activated\"] = True\n            truncation = \"longest_first\"\n",
+      "path": "src/transformers/tokenization_utils_base.py",
+      "start": 2750,
+      "end": 2771,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "api_source_reference",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/src/transformers/tokenization_utils_base.py#L2750-L2771",
+      "score": 0.03030303,
+      "ranks": {
+        "bm25": 6,
+        "vector": 6
+      },
+      "base_rank": 2,
+      "matched_terms": []
+    },
+    {
+      "id": "9a0967d4456ca173",
+      "title": "Padding and truncation",
+      "heading": "Padding and truncation",
+      "text": "- `True` or `'longest_first'`: truncate to a maximum length specified by the `max_length` argument or\n    the maximum length accepted by the model if no `max_length` is provided (`max_length=None`). This will\n    truncate token by token, removing a token from the longest sequence in the pair until the proper length is\n    reached.\n- `'only_second'`: truncate to a maximum length specified by the `max_length` argument or the maximum\n    length accepted by the model if no `max_length` is provided (`max_length=None`). This will only truncate\n    the second sentence of a pair if a pair of sequences (or a batch of pairs of sequences) is provided.\n- `'only_first'`: truncate to a maximum length specified by the `max_length` argument or the maximum\n    length accepted by the model if no `max_length` is provided (`max_length=None`). This will only truncate\n    the first sentence of a pair if a pair of sequences (or a batch of pairs of sequences) is provided.\n- `False` or `'do_not_truncate'`: no truncation is applied. This is the default behavior.\n\nThe `max_length` argument controls the length of the padding and truncation. It can be an integer or `None`, in which case it will default to the maximum length the model can accept. If the model has no specific maximum input length, truncation or padding to `max_length` is deactivated.\n\nThe following table summarizes the recommended way to setup padding and truncation. If you use pairs of input sequences in any of the following examples, you can replace `truncation=True` by a `STRATEGY` selected in\n`['only_first', 'only_second', 'longest_first']`, i.e. `truncation='only_second'` or `truncation='longest_first'` to control how both sequences in the pair are truncated as detailed before.\n",
+      "path": "docs/source/en/pad_truncation.md",
+      "start": 33,
+      "end": 49,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/pad_truncation.md#L33-L49",
+      "score": 0.02970951,
+      "ranks": {
+        "bm25": 4,
+        "vector": 11
+      },
+      "base_rank": 3,
+      "matched_terms": []
+    },
+    {
+      "id": "82a0ac0ca998f4a6",
+      "title": "PreTrainedTokenizerBase._get_padding_truncation_strategies source reference",
+      "heading": "",
+      "text": "        # Check that we will truncate to a multiple of pad_to_multiple_of if both are provided\n        if (\n            truncation_strategy != TruncationStrategy.DO_NOT_TRUNCATE\n            and padding_strategy != PaddingStrategy.DO_NOT_PAD\n            and pad_to_multiple_of is not None\n            and max_length is not None\n            and (max_length % pad_to_multiple_of != 0)\n        ):\n            raise ValueError(\n                \"Truncation and padding are both activated but \"\n                f\"truncation length ({max_length}) is not a multiple of pad_to_multiple_of ({pad_to_multiple_of}).\"\n            )\n\n        return padding_strategy, truncation_strategy, max_length, kwargs",
+      "path": "src/transformers/tokenization_utils_base.py",
+      "start": 2840,
+      "end": 2853,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "api_source_reference",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/src/transformers/tokenization_utils_base.py#L2840-L2853",
+      "score": 0.02800627,
+      "ranks": {
+        "bm25": 9,
+        "vector": 14
+      },
+      "base_rank": 4,
+      "matched_terms": []
+    },
+    {
+      "id": "5fbdafbf94a5a43e",
+      "title": "Overview",
+      "heading": "Overview",
+      "text": "| Quantization Method                       | On the fly quantization | CPU             | CUDA GPU | ROCm GPU  | Metal (Apple Silicon)              | Intel GPU       | Torch compile() | Bits         | PEFT Fine Tuning | Serializable with 🤗Transformers | 🤗Transformers Support  | Link to library                             |\n|-------------------------------------------|----------------------|-----------------|----------|-----------|------------------------------------|-----------------|-----------------|--------------|------------------|-----------------------------|-------------------------|---------------------------------------------|\n| [AQLM](./aqlm)                            | 🔴                   | 🟢              |     🟢     | 🔴        | 🔴                                 | 🟢              | 🟢              | 1/2          | 🟢               | 🟢                          | 🟢                      | https://github.com/Vahe1994/AQLM            |\n| [AutoRound](./auto_round)                 | 🔴                   | 🟢               | 🟢          |   🔴        |   🔴                                |   🟢              |   🔴               | 2/3/4/8      |    🔴              |       🟢                      |    🟢                       |      https://github.com/intel/auto-round                                       |\n| [AWQ](./awq)                              | 🔴                   | 🟢              | 🟢        | 🟢        | 🔴                                 | 🟢              | ?               | 4            | 🟢               | 🟢                          | 🟢                      | https://github.com/casper-hansen/AutoAWQ    |\n| [bitsandbytes](./bitsandbytes)            | 🟢                   | 🟢 |     🟢     | 🟡 | 🟡                    | 🟢 | 🟢 | 4/8          | 🟢               | 🟢                          | 🟢                      | https://github.com/bitsandbytes-foundation/bitsandbytes |\n| [compressed-tensors](./compressed_tensors) | 🔴                   | 🟢              |     🟢     | 🟢        | 🔴                                 | 🔴              | 🔴              | 1/8          | 🟢               | 🟢                          | 🟢                      | https://github.com/neuralmagic/compressed-tensors |\n| [EETQ](./eetq)                            | 🟢                   | 🔴              | 🟢        | 🔴        | 🔴                                 | 🔴              | ?               | 8            | 🟢               | 🟢                          | 🟢                      | https://github.com/NetEase-FuXi/EETQ        |\n| [FP-Quant](./fp_quant)                          | 🟢                   | 🔴              | 🟢        | 🔴        | 🔴                                 | 🔴              | 🟢              | 4           | 🔴               | 🟢                          | 🟢                      | https://github.com/IST-DASLab/FP-Quant      |\n| [GGUF / GGML (llama.cpp)](../gguf)        | 🟢                   | 🟢              | 🟢        | 🔴        | 🟢                                 | 🟢              | 🔴              | 1/8          | 🔴               | [See Notes](../gguf)     | [See Notes](../gguf) | https://github.com/ggerganov/llama.cpp      |\n| [GPTQModel](./gptq)                       | 🔴                   | 🟢 | 🟢        | 🟢        | 🟢                                 | 🟢 | 🔴              | 2/3/4/8      | 🟢               | 🟢                          | 🟢                      | https://github.com/ModelCloud/GPTQModel        |\n| [AutoGPTQ](./gptq)                        | 🔴                   | 🔴              | 🟢        | 🟢        | 🔴                                 | 🔴              | 🔴              | 2/3/4/8      | 🟢               | 🟢                          | 🟢                      | https://github.com/AutoGPTQ/AutoGPTQ        |\n| [HIGGS](./higgs)                          | 🟢                   | 🔴              | 🟢        | 🔴        | 🔴                                 | 🔴              | 🟢              | 2/4          | 🔴               | 🟢                          | 🟢                      | https://github.com/HanGuo97/flute           |\n| [HQQ](./hqq)                              | 🟢                   | 🟢              | 🟢        | 🔴        | 🔴                                 | 🟢              | 🟢              | 1/8          | 🟢               | 🔴                          | 🟢                      | https://github.com/mobiusml/hqq/            |\n| [optimum-quanto](./quanto)                | 🟢                   | 🟢              | 🟢        | 🔴        | 🟢                                 | 🟢              | 🟢              | 2/4/8        | 🔴               | 🔴                          | 🟢                      | https://github.com/huggingface/optimum-quanto       |\n| [FBGEMM_FP8](./fbgemm_fp8)                | 🟢                   | 🔴              | 🟢        | 🔴        | 🔴                                 | 🔴              | 🔴              | 8            | 🔴               | 🟢                          | 🟢                      | https://github.com/pytorch/FBGEMM       |\n| [torchao](./torchao)                      | 🟢                   | 🟢               | 🟢        | 🔴        | 🟡 | 🟢              |                 | 4/8          |                  | 🟢🔴                        | 🟢                      | https://github.com/pytorch/ao       |\n| [VPTQ](./vptq)                            | 🔴                   | 🔴              |     🟢     | 🟡        | 🔴                                 | 🔴              | 🟢              | 1/8          | 🔴               | 🟢                          | 🟢                      | https://github.com/microsoft/VPTQ            |\n| [FINEGRAINED_FP8](./finegrained_fp8)      | 🟢                   | 🔴              | 🟢        | 🔴        | 🔴                                 | 🟢              | 🔴              | 8            | 🔴               | 🟢                          | 🟢                      |        |\n| [SpQR](./spqr)                            | 🔴                     |  🔴   | 🟢        | 🔴              |    🔴    | 🔴         |         🟢              | 3            |              🔴                     | 🟢           | 🟢                      | https://github.com/Vahe1994/SpQR/       |\n| [Quark](./quark)                          | 🔴                     | 🟢 | 🟢      | 🟢      | 🟢                   | 🟢       | ?               | 2/4/6/8/9/16 | 🔴                | 🔴                               | 🟢                       | https://quark.docs.amd.com/latest/                      |\n",
+      "path": "docs/source/en/quantization/overview.md",
+      "start": 25,
+      "end": 46,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": true,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/quantization/overview.md#L25-L46",
+      "score": 0.01639344,
+      "ranks": {
+        "vector": 1
+      },
+      "base_rank": 5,
+      "matched_terms": []
+    }
+  ],
+  "lexical_expansion": {
+    "policy": "zh_generation_terms_v2",
+    "status": "no_matches",
+    "matches": [],
+    "vector_query_changed": false,
+    "model_calls": 0
+  },
+  "ranking": {
+    "policy": "explicit_terms_v1",
+    "status": "skipped_no_terms",
+    "terms": [],
+    "candidate_count": 36,
+    "cutoff": 5,
+    "warning": "Exact term coverage is not semantic support; scores retain their original meaning."
+  },
+  "retrieval_query": "批量处理不同长度的文本时，如何填充和截断？",
+  "rewrite": {
+    "status": "disabled",
+    "search_query": null,
+    "cache_hit": false,
+    "usage": null,
+    "model_calls": 0,
+    "warning": null
+  },
+  "run_id": "cded0129dbb74408b1bc218142bddb1a",
+  "answer": "1. 使用 `padding=True` 或 `padding='longest'` 可将批次内所有序列填充至该批次中最长序列的长度。\n\n2. 设置 `padding='max_length'` 会将序列填充至模型允许的最大输入长度；若指定具体数值如 `max_length=42`，则填充至该特定长度。\n\n3. 通过 `pad_to_multiple_of` 参数（例如 `pad_to_multiple_of=8`）可以将序列填充长度为指定数值的倍数。\n\n4. 启用 `truncation=True` 时，默认策略为 `'longest_first'`，即逐个 token 截断最长序列直至达到 `max_length` 或模型最大输入长度。\n\n5. 对于序列对（pair），可使用 `truncation='only_first'` 仅截断第一个序列，或使用 `truncation='only_second'` 仅截断第二个序列。\n\n6. 若同时激活截断和填充且设置了 `max_length`，需确保 `max_length` 是 `pad_to_multiple_of` 的整数倍，否则会抛出 ValueError。\n\n适用范围与证据缺口：\n- 证据未详细说明当模型没有特定最大输入长度时，`truncation=True` 或 `padding='max_length'` 的具体行为细节（仅提及此时被禁用）。\n- 证据主要关注标准 tokenizer 调用，未涵盖多模态或特殊 tokenizer 的特定填充逻辑差异。",
+  "citations": [
+    "f718a78061478c7f",
+    "9a0967d4456ca173",
+    "c7d0dce63bd0ba44",
+    "82a0ac0ca998f4a6"
+  ],
+  "usage": {
+    "prompt_tokens": 3565,
+    "completion_tokens": 585,
+    "total_tokens": 4150
+  },
+  "status": "generated",
+  "warning": null,
+  "model": "qwen3.8-flash",
+  "generation_usage": {
+    "prompt_tokens": 3565,
+    "total_tokens": 4150,
+    "completion_tokens": 585,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "text_tokens": 3565
+    }
+  },
+  "model_error": null,
+  "model_calls": 1,
+  "requested_backend": "hybrid_bilingual",
+  "corpus_sha256": "9797b87067e43a08e69201e226b270a2a0671772249e69490ba9b6b14554a34a",
+  "generation_prompt_version": "grounded-claims-v2",
+  "request_options": {
+    "enable_thinking": false
+  },
+  "claims": [
+    {
+      "text": "使用 `padding=True` 或 `padding='longest'` 可将批次内所有序列填充至该批次中最长序列的长度。",
+      "citations": [
+        "f718a78061478c7f"
+      ]
+    },
+    {
+      "text": "设置 `padding='max_length'` 会将序列填充至模型允许的最大输入长度；若指定具体数值如 `max_length=42`，则填充至该特定长度。",
+      "citations": [
+        "f718a78061478c7f"
+      ]
+    },
+    {
+      "text": "通过 `pad_to_multiple_of` 参数（例如 `pad_to_multiple_of=8`）可以将序列填充长度为指定数值的倍数。",
+      "citations": [
+        "f718a78061478c7f"
+      ]
+    },
+    {
+      "text": "启用 `truncation=True` 时，默认策略为 `'longest_first'`，即逐个 token 截断最长序列直至达到 `max_length` 或模型最大输入长度。",
+      "citations": [
+        "9a0967d4456ca173",
+        "c7d0dce63bd0ba44"
+      ]
+    },
+    {
+      "text": "对于序列对（pair），可使用 `truncation='only_first'` 仅截断第一个序列，或使用 `truncation='only_second'` 仅截断第二个序列。",
+      "citations": [
+        "9a0967d4456ca173"
+      ]
+    },
+    {
+      "text": "若同时激活截断和填充且设置了 `max_length`，需确保 `max_length` 是 `pad_to_multiple_of` 的整数倍，否则会抛出 ValueError。",
+      "citations": [
+        "82a0ac0ca998f4a6"
+      ]
+    }
+  ],
+  "limitations": [
+    "证据未详细说明当模型没有特定最大输入长度时，`truncation=True` 或 `padding='max_length'` 的具体行为细节（仅提及此时被禁用）。",
+    "证据主要关注标准 tokenizer 调用，未涵盖多模态或特殊 tokenizer 的特定填充逻辑差异。"
+  ],
+  "insufficient_evidence": false,
+  "elapsed_seconds": 9.712
+}

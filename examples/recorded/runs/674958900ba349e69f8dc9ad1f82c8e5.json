@@ -1,0 +1,215 @@
+{
+  "query": "怎样只解码模型新生成的回复，不输出前面的提示词？",
+  "expanded_query": "怎样只解码模型新生成的回复，不输出前面的提示词？ decode batch_decode prompt generated reply response",
+  "version": "v4.57.1",
+  "mode": "hybrid_rrf_bilingual_terms",
+  "embedding_model": "intfloat/multilingual-e5-small",
+  "query_windows": 1,
+  "results": [
+    {
+      "id": "3598f4d25bf00863",
+      "title": "Iterative generation",
+      "heading": "Prefill a cache (prefix caching)",
+      "text": "## Prefill a cache (prefix caching)\n\nIn some situations, you may want to fill a [`Cache`] with kv pairs for a certain prefix prompt and reuse it to generate different sequences.\n\nThe example below initializes a [`StaticCache`], and then caches an initial prompt. Now you can generate several sequences from the prefilled prompt.\n\n```py\nimport copy\nimport torch\nfrom transformers import AutoModelForCausalLM, AutoTokenizer, DynamicCache, StaticCache\n\nmodel_id = \"meta-llama/Llama-2-7b-chat-hf\"\nmodel = AutoModelForCausalLM.from_pretrained(model_id, dtype=torch.bfloat16, device_map={\"\": 0})\ntokenizer = AutoTokenizer.from_pretrained(model_id)\n\n# Init StaticCache with big enough max-length (1024 tokens for the below example)\n# You can also init a DynamicCache, if that suits you better\nprompt_cache = StaticCache(config=model.config, max_cache_len=1024)\n\nINITIAL_PROMPT = \"You are a helpful assistant. \"\ninputs_initial_prompt = tokenizer(INITIAL_PROMPT, return_tensors=\"pt\").to(model.device.type)\n# This is the common prompt cached, we need to run forward without grad to be able to copy\nwith torch.no_grad():\n     prompt_cache = model(**inputs_initial_prompt, past_key_values = prompt_cache).past_key_values\n\nprompts = [\"Help me to write a blogpost about travelling.\", \"What is the capital of France?\"]\nresponses = []\nfor prompt in prompts:\n    new_inputs = tokenizer(INITIAL_PROMPT + prompt, return_tensors=\"pt\").to(model.device.type)\n    past_key_values = copy.deepcopy(prompt_cache)\n    outputs = model.generate(**new_inputs, past_key_values=past_key_values,max_new_tokens=20)\n    response = tokenizer.batch_decode(outputs)[0]\n    responses.append(response)\n\nprint(responses)\n```",
+      "path": "docs/source/en/kv_cache.md",
+      "start": 242,
+      "end": 277,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/kv_cache.md#L242-L277",
+      "score": 0.03175403,
+      "ranks": {
+        "bm25": 2,
+        "vector": 4
+      },
+      "base_rank": 1,
+      "matched_terms": []
+    },
+    {
+      "id": "d80f0e1223d9fc86",
+      "title": "Text generation",
+      "heading": "Prompt format",
+      "text": "### Prompt format\n\nSome models and tasks expect a certain input prompt format, and if the format is incorrect, the model returns a suboptimal output. You can learn more about prompting in the [prompt engineering](./tasks/prompting) guide.\n\nFor example, a chat model expects the input as a [chat template](./chat_templating). Your prompt should include a `role` and `content` to indicate who is participating in the conversation. If you try to pass your prompt as a single string, the model doesn't always return the expected output.\n\n```py\nfrom transformers import AutoTokenizer, AutoModelForCausalLM\n\ntokenizer = AutoTokenizer.from_pretrained(\"HuggingFaceH4/zephyr-7b-alpha\")\nmodel = AutoModelForCausalLM.from_pretrained(\n    \"HuggingFaceH4/zephyr-7b-alpha\", device_map=\"auto\", load_in_4bit=True\n)\n```\n\n```py\nprompt = \"\"\"How many cats does it take to change a light bulb? Reply as a pirate.\"\"\"\nmodel_inputs = tokenizer([prompt], return_tensors=\"pt\").to(model.device)\ninput_length = model_inputs.input_ids.shape[1]\ngenerated_ids = model.generate(**model_inputs, max_new_tokens=50)\nprint(tokenizer.batch_decode(generated_ids[:, input_length:], skip_special_tokens=True)[0])\n\"Aye, matey! 'Tis a simple task for a cat with a keen eye and nimble paws. First, the cat will climb up the ladder, carefully avoiding the rickety rungs. Then, with\"\n```\n\n```py\nmessages = [\n    {\n        \"role\": \"system\",\n        \"content\": \"You are a friendly chatbot who always responds in the style of a pirate\",\n    },\n    {\"role\": \"user\", \"content\": \"How many cats does it take to change a light bulb?\"},\n]\nmodel_inputs = tokenizer.apply_chat_template(messages, add_generation_prompt=True, return_tensors=\"pt\").to(model.device)\ninput_length = model_inputs.shape[1]\ngenerated_ids = model.generate(model_inputs, do_sample=True, max_new_tokens=50)\nprint(tokenizer.batch_decode(generated_ids[:, input_length:], skip_special_tokens=True)[0])\n\"Arr, matey! According to me beliefs, 'twas always one cat to hold the ladder and another to climb up it an’ change the light bulb, but if yer looking to save some catnip, maybe yer can\n```\n",
+      "path": "docs/source/en/llm_tutorial.md",
+      "start": 254,
+      "end": 298,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/llm_tutorial.md#L254-L298",
+      "score": 0.0305789,
+      "ranks": {
+        "bm25": 3,
+        "vector": 8
+      },
+      "base_rank": 2,
+      "matched_terms": []
+    },
+    {
+      "id": "71e40a66595083fc",
+      "title": "Iterative generation",
+      "heading": "Cache offloading",
+      "text": "```py\nimport torch\nfrom transformers import AutoTokenizer, AutoModelForCausalLM\n\nckpt = \"microsoft/Phi-3-mini-4k-instruct\"\ntokenizer = AutoTokenizer.from_pretrained(ckpt)\nmodel = AutoModelForCausalLM.from_pretrained(ckpt, dtype=torch.float16, device_map=\"auto\")\ninputs = tokenizer(\"Fun fact: The shortest\", return_tensors=\"pt\").to(model.device)\n\nout = model.generate(**inputs, do_sample=False, max_new_tokens=23, cache_implementation=\"offloaded\")\nprint(tokenizer.batch_decode(out, skip_special_tokens=True)[0])\nFun fact: The shortest war in history was between Britain and Zanzibar on August 27, 1896.\n```\n\nThe example below shows how you can fallback to an offloaded cache if you run out of memory:\n\n```py\nimport torch\nfrom transformers import AutoTokenizer, AutoModelForCausalLM, infer_device\n\ndef resilient_generate(model, *args, **kwargs):\n    oom = False\n    device = infer_device()\n    torch_device_module = getattr(torch, device, torch.cuda)\n    try:\n        return model.generate(*args, **kwargs)\n    except torch.OutOfMemoryError as e:\n        print(e)\n        print(\"retrying with cache_implementation='offloaded'\")\n        oom = True\n    if oom:\n        torch_device_module.empty_cache()\n        kwargs[\"cache_implementation\"] = \"offloaded\"\n        return model.generate(*args, **kwargs)\n\nckpt = \"microsoft/Phi-3-mini-4k-instruct\"\ntokenizer = AutoTokenizer.from_pretrained(ckpt)\nmodel = AutoModelForCausalLM.from_pretrained(ckpt, dtype=torch.float16, device_map=\"auto\")\nprompt = [\"okay \"*1000 + \"Fun fact: The most\"]\ninputs = tokenizer(prompt, return_tensors=\"pt\").to(model.device)\nbeams = { \"num_beams\": 40, \"num_return_sequences\": 20, \"max_new_tokens\": 23, \"early_stopping\": True, }\nout = resilient_generate(model, **inputs, **beams)\nresponses = tokenizer.batch_decode(out[:,-28:], skip_special_tokens=True)\n```\n",
+      "path": "docs/source/en/kv_cache.md",
+      "start": 109,
+      "end": 153,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/kv_cache.md#L109-L153",
+      "score": 0.02995752,
+      "ranks": {
+        "bm25": 11,
+        "vector": 3
+      },
+      "base_rank": 3,
+      "matched_terms": []
+    },
+    {
+      "id": "f4e86d486bc2c4cf",
+      "title": "Generation strategies",
+      "heading": "Self-speculative decoding",
+      "text": "### Self-speculative decoding\n\nEarly exiting uses the earlier hidden states from the language modeling head as inputs, effectively skipping layers to yield a lower quality output. The lower quality output is used as the assistant output and self-speculation is applied to fix the output using the remaining layers. The final generated result from this self-speculative method is the same (or has the same distribution) as the original models generation.\n\nThe assistant model is also part of the target model, so the caches and weights can be shared, resulting in lower memory requirements.\n\nFor a model trained with early exit, pass `assistant_early_exit` to [`~GenerationMixin.generate`].\n\n```py\nfrom transformers import AutoModelForCausalLM, AutoTokenizer\n\nprompt = \"Alice and Bob\"\ncheckpoint = \"facebook/layerskip-llama3.2-1B\"\n\ntokenizer = AutoTokenizer.from_pretrained(checkpoint)\ninputs = tokenizer(prompt, return_tensors=\"pt\")\n\nmodel = AutoModelForCausalLM.from_pretrained(checkpoint)\noutputs = model.generate(**inputs, assistant_early_exit=4, do_sample=False, max_new_tokens=20)\ntokenizer.batch_decode(outputs, skip_special_tokens=True)\n```\n",
+      "path": "docs/source/en/generation_strategies.md",
+      "start": 183,
+      "end": 204,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/generation_strategies.md#L183-L204",
+      "score": 0.02921109,
+      "ranks": {
+        "bm25": 7,
+        "vector": 10
+      },
+      "base_rank": 4,
+      "matched_terms": []
+    },
+    {
+      "id": "ca2b2e71b99afebe",
+      "title": "Text generation",
+      "heading": "Output length",
+      "text": "### Output length\n\n[`~GenerationMixin.generate`] returns up to 20 tokens by default unless otherwise specified in a models [`GenerationConfig`]. It is highly recommended to manually set the number of generated tokens with the [`max_new_tokens`] parameter to control the output length. [Decoder-only](https://hf.co/learn/nlp-course/chapter1/6?fw=pt) models returns the initial prompt along with the generated tokens.\n\n```py\nmodel_inputs = tokenizer([\"A sequence of numbers: 1, 2\"], return_tensors=\"pt\").to(model.device)\n```\n\n```py\ngenerated_ids = model.generate(**model_inputs)\ntokenizer.batch_decode(generated_ids, skip_special_tokens=True)[0]\n'A sequence of numbers: 1, 2, 3, 4, 5'\n```\n\n```py\ngenerated_ids = model.generate(**model_inputs, max_new_tokens=50)\ntokenizer.batch_decode(generated_ids, skip_special_tokens=True)[0]\n'A sequence of numbers: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16,'\n```\n",
+      "path": "docs/source/en/llm_tutorial.md",
+      "start": 163,
+      "end": 188,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/llm_tutorial.md#L163-L188",
+      "score": 0.02895833,
+      "ranks": {
+        "bm25": 4,
+        "vector": 15
+      },
+      "base_rank": 5,
+      "matched_terms": []
+    }
+  ],
+  "lexical_expansion": {
+    "policy": "zh_generation_terms_v2",
+    "status": "applied",
+    "matches": [
+      {
+        "term": "解码",
+        "english": "decode batch_decode"
+      },
+      {
+        "term": "提示词",
+        "english": "prompt"
+      },
+      {
+        "term": "新生成",
+        "english": "generated"
+      },
+      {
+        "term": "回复",
+        "english": "reply response"
+      }
+    ],
+    "vector_query_changed": false,
+    "model_calls": 0
+  },
+  "ranking": {
+    "policy": "explicit_terms_v1",
+    "status": "skipped_no_terms",
+    "terms": [],
+    "candidate_count": 31,
+    "cutoff": 5,
+    "warning": "Exact term coverage is not semantic support; scores retain their original meaning."
+  },
+  "retrieval_query": "怎样只解码模型新生成的回复，不输出前面的提示词？",
+  "rewrite": {
+    "status": "disabled",
+    "search_query": null,
+    "cache_hit": false,
+    "usage": null,
+    "model_calls": 0,
+    "warning": null
+  },
+  "run_id": "674958900ba349e69f8dc9ad1f82c8e5",
+  "answer": "1. 证据中说明 decoder-only 模型的 `generate` 会返回初始 prompt 与新生成 tokens，因此只解码新回复时需要在返回的 token 序列上按输入长度切片。\n\n2. 对普通 prompt 输入，可以先记录 `input_length = model_inputs.input_ids.shape[1]`，再对 `generated_ids[:, input_length:]` 调用 `tokenizer.batch_decode(..., skip_special_tokens=True)` 来只解码新生成部分。\n\n3. 使用 chat template 时，示例也是先记录 `input_length = model_inputs.shape[1]`，然后解码 `generated_ids[:, input_length:]`，同样可避开前面的模板提示词。\n\n适用范围与证据缺口：\n- 证据主要支持文本生成中 decoder-only 因果模型的输出切片方式，未覆盖所有任务或所有模型是否都会返回 prompt。\n- 证据未验证 `past_key_values` / prefix cache 示例中是否也应使用同一 `input_length` 切片；该类示例只展示了直接解码完整输出。",
+  "citations": [
+    "ca2b2e71b99afebe",
+    "d80f0e1223d9fc86"
+  ],
+  "usage": {
+    "prompt_tokens": 2656,
+    "completion_tokens": 1251,
+    "total_tokens": 3907
+  },
+  "status": "generated",
+  "warning": null,
+  "model": "qwen3.8-flash",
+  "generation_usage": {
+    "prompt_tokens": 2656,
+    "total_tokens": 3907,
+    "completion_tokens": 1251,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "text_tokens": 2656
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 874,
+      "text_tokens": 1251
+    }
+  },
+  "model_error": null,
+  "model_calls": 1,
+  "requested_backend": "hybrid_bilingual",
+  "corpus_sha256": "9797b87067e43a08e69201e226b270a2a0671772249e69490ba9b6b14554a34a",
+  "generation_prompt_version": "grounded-claims-v2",
+  "claims": [
+    {
+      "text": "证据中说明 decoder-only 模型的 `generate` 会返回初始 prompt 与新生成 tokens，因此只解码新回复时需要在返回的 token 序列上按输入长度切片。",
+      "citations": [
+        "ca2b2e71b99afebe",
+        "d80f0e1223d9fc86"
+      ]
+    },
+    {
+      "text": "对普通 prompt 输入，可以先记录 `input_length = model_inputs.input_ids.shape[1]`，再对 `generated_ids[:, input_length:]` 调用 `tokenizer.batch_decode(..., skip_special_tokens=True)` 来只解码新生成部分。",
+      "citations": [
+        "d80f0e1223d9fc86"
+      ]
+    },
+    {
+      "text": "使用 chat template 时，示例也是先记录 `input_length = model_inputs.shape[1]`，然后解码 `generated_ids[:, input_length:]`，同样可避开前面的模板提示词。",
+      "citations": [
+        "d80f0e1223d9fc86"
+      ]
+    }
+  ],
+  "limitations": [
+    "证据主要支持文本生成中 decoder-only 因果模型的输出切片方式，未覆盖所有任务或所有模型是否都会返回 prompt。",
+    "证据未验证 `past_key_values` / prefix cache 示例中是否也应使用同一 `input_length` 切片；该类示例只展示了直接解码完整输出。"
+  ],
+  "insufficient_evidence": false,
+  "elapsed_seconds": 19.364
+}

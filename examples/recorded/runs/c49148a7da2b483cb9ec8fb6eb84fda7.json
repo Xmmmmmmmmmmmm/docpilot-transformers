@@ -1,0 +1,202 @@
+{
+  "query": "把模型和 tokenizer 保存到本地后，怎样确认离线重新加载需要的文件已经准备好？",
+  "expanded_query": "把模型和 tokenizer 保存到本地后，怎样确认离线重新加载需要的文件已经准备好？ save_pretrained from_pretrained load offline",
+  "version": "v4.57.1",
+  "mode": "hybrid_rrf_bilingual_terms",
+  "embedding_model": "intfloat/multilingual-e5-small",
+  "query_windows": 1,
+  "results": [
+    {
+      "id": "87dbe47ca7bbd5be",
+      "title": "Text generation",
+      "heading": "Saving",
+      "text": "### Saving\n\nCreate an instance of [`GenerationConfig`] and specify the decoding parameters you want.\n\n```py\nfrom transformers import AutoModelForCausalLM, GenerationConfig\n\nmodel = AutoModelForCausalLM.from_pretrained(\"my_account/my_model\")\ngeneration_config = GenerationConfig(\n    max_new_tokens=50, do_sample=True, top_k=50, eos_token_id=model.config.eos_token_id\n)\n```\n\nUse [`~GenerationConfig.save_pretrained`] to save a specific generation configuration and set the `push_to_hub` parameter to `True` to upload it to the Hub.\n\n```py\ngeneration_config.save_pretrained(\"my_account/my_model\", push_to_hub=True)\n```\n\nLeave the `config_file_name` parameter empty. This parameter should be used when storing multiple generation configurations in a single directory. It gives you a way to specify which generation configuration to load. You can create different configurations for different generative tasks (creative text generation with sampling, summarization with beam search) for use with a single model.\n\n```py\nfrom transformers import AutoModelForSeq2SeqLM, AutoTokenizer, GenerationConfig\n\ntokenizer = AutoTokenizer.from_pretrained(\"google-t5/t5-small\")\nmodel = AutoModelForSeq2SeqLM.from_pretrained(\"google-t5/t5-small\")\n\ntranslation_generation_config = GenerationConfig(\n    num_beams=4,\n    early_stopping=True,\n    decoder_start_token_id=0,\n    eos_token_id=model.config.eos_token_id,\n    pad_token=model.config.pad_token_id,\n)\n\ntranslation_generation_config.save_pretrained(\"/tmp\", config_file_name=\"translation_generation_config.json\", push_to_hub=True)\n\ngeneration_config = GenerationConfig.from_pretrained(\"/tmp\", config_file_name=\"translation_generation_config.json\")\ninputs = tokenizer(\"translate English to French: Configuration files are easy to use!\", return_tensors=\"pt\")\noutputs = model.generate(**inputs, generation_config=generation_config)\nprint(tokenizer.batch_decode(outputs, skip_special_tokens=True))\n```\n",
+      "path": "docs/source/en/llm_tutorial.md",
+      "start": 103,
+      "end": 145,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/llm_tutorial.md#L103-L145",
+      "score": 0.03105441,
+      "ranks": {
+        "bm25": 2,
+        "vector": 7
+      },
+      "base_rank": 1,
+      "matched_terms": [
+        "tokenizer"
+      ]
+    },
+    {
+      "id": "b4bbc0ff98e2d915",
+      "title": "Tokenizers",
+      "heading": "Create a tiktoken tokenizer",
+      "text": "### Create a tiktoken tokenizer\n\nThe tiktoken `tokenizer.model` file contains no information about additional tokens or pattern strings. If these are important, convert the tokenizer to `tokenizer.json` (the appropriate format for [`PreTrainedTokenizerFast`]).\n\nGenerate the tiktoken `tokenizer.model` file with the [tiktoken.get_encoding](https://github.com/openai/tiktoken/blob/63527649963def8c759b0f91f2eb69a40934e468/tiktoken/registry.py#L63) function, and convert it to `tokenizer.json` with [convert_tiktoken_to_fast](https://github.com/huggingface/transformers/blob/99e0ab6ed888136ea4877c6d8ab03690a1478363/src/transformers/integrations/tiktoken.py#L8).\n\n```py\nfrom transformers.integrations.tiktoken import convert_tiktoken_to_fast\nfrom tiktoken import get_encoding\n\n# Load your custom encoding or the one provided by OpenAI\nencoding = get_encoding(\"gpt2\")\nconvert_tiktoken_to_fast(encoding, \"config/save/dir\")\n```\n\nThe resulting `tokenizer.json` file is saved to the specified directory and loaded with [`~PreTrainedTokenizerFast.from_pretrained`].\n\n```py\ntokenizer = PreTrainedTokenizerFast.from_pretrained(\"config/save/dir\")\n```\n",
+      "path": "docs/source/en/fast_tokenizers.md",
+      "start": 204,
+      "end": 224,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/fast_tokenizers.md#L204-L224",
+      "score": 0.02932363,
+      "ranks": {
+        "bm25": 13,
+        "vector": 4
+      },
+      "base_rank": 2,
+      "matched_terms": [
+        "tokenizer"
+      ]
+    },
+    {
+      "id": "86b7bc21251aac8f",
+      "title": "Tokenizers",
+      "heading": "Tokenizer classes",
+      "text": "## Tokenizer classes\n\nAll tokenizers inherit from a [`PreTrainedTokenizerBase`] class that provides common methods for all tokenizers like [`~PreTrainedTokenizerBase.from_pretrained`] and [`~PreTrainedTokenizerBase.batch_decode`]. There are two main tokenizer classes that build on top of the base class.\n\n- [`PreTrainedTokenizer`] is a Python implementation, for example [`LlamaTokenizer`].\n- [`PreTrainedTokenizerFast`] is a fast Rust-based implementation from the [Tokenizers](https://hf.co/docs/tokenizers/index) library, for example [`LlamaTokenizerFast`].\n\nThere are two ways you can load a tokenizer, with [`AutoTokenizer`] or a model-specific tokenizer.\n\nThe [AutoClass](./model_doc/auto) API is a fast and easy way to load a tokenizer without needing to know whether a Python or Rust-based implementation is available. By default, [`AutoTokenizer`] tries to load a fast tokenizer if it's available, otherwise, it loads the Python implementation.\n\nUse [`~PreTrainedTokenizer.from_pretrained`] to load a tokenizer.\n\n```py\nfrom transformers import AutoTokenizer\n\ntokenizer = AutoTokenizer.from_pretrained(\"google/gemma-2-2b\")\ntokenizer(\"We are very happy to show you the 🤗 Transformers library.\", return_tensors=\"pt\")\n{'input_ids': tensor([[     2,   1734,    708,   1508,   4915,    577,   1500,    692,    573,\n         156808, 128149,   9581, 235265]]),\n 'attention_mask': tensor([[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]])\n}\n```\n\nLoad your own tokenizer by passing its vocabulary file to [`~AutoTokenizer.from_pretrained`].\n\n```py\nfrom transformers import AutoTokenizer\n\ntokenizer = AutoTokenizer.from_pretrained(\"./model_directory/my_vocab_file.txt\")\n```\n\nEach pretrained model is associated with a tokenizer and the specific vocabulary it was trained on. A tokenizer can be loaded directly from the model-specific class.\n\n> [!TIP]\n> Refer to a models API documentation to check whether a fast tokenizer is supported.\n\n```py\nfrom transformers import GemmaTokenizer\n\ntokenizer = GemmaTokenizer.from_pretrained(\"google/gemma-2-2b\")\ntokenizer(\"We are very happy to show you the 🤗 Transformers library.\", return_tensors=\"pt\")\n```\n\nTo load a fast tokenizer, use the fast implementation class.\n",
+      "path": "docs/source/en/fast_tokenizers.md",
+      "start": 43,
+      "end": 94,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/fast_tokenizers.md#L43-L94",
+      "score": 0.02791239,
+      "ranks": {
+        "bm25": 7,
+        "vector": 17
+      },
+      "base_rank": 5,
+      "matched_terms": [
+        "tokenizer"
+      ]
+    },
+    {
+      "id": "6b3fdecea93efc39",
+      "title": "Tokenizers",
+      "heading": "Fast tokenizers",
+      "text": "## Fast tokenizers\n\n<Youtube id=\"3umI3tm27Vw\"/>\n\n[`PreTrainedTokenizerFast`] or *fast tokenizers* are Rust-based tokenizers from the [Tokenizers](https://hf.co/docs/tokenizers) library. It is significantly faster at batched tokenization and provides additional alignment methods compared to the Python-based tokenizers.\n\n[`AutoTokenizer`] automatically loads a fast tokenizer if it's supported. Otherwise, you need to explicitly load the fast tokenizer.\n\nThis section will show you how to train a fast tokenizer and reuse it in Transformers.\n\nTo train a Byte-Pair Encoding (BPE) tokenizer, create a [`~tokenizers.Tokenizer`] and [`~tokenizers.trainers.BpeTrainer`] class and define the unknown token and special tokens.\n\n```py\nfrom tokenizers import Tokenizer\nfrom tokenizers.models import BPE\nfrom tokenizers.trainers import BpeTrainer\n\ntokenizer = Tokenizer(BPE(unk_token=\"[UNK]\"))\ntrainer = BpeTrainer(special_tokens=[\"[UNK]\", \"[CLS]\", \"[SEP]\", \"[PAD]\", \"[MASK]\"])\n```\n\nSplit the tokens on [`~tokenizers.pre_tokenizers.Whitespace`] to create tokens that don't overlap with each other.\n\n```py\nfrom tokenizers.pre_tokenizers import Whitespace\n\ntokenizer.pre_tokenizer = Whitespace()\n```\n\nCall [`~tokenizers.Tokenizer.train`] on the text files and trainer to start training.\n\n```py\nfiles = [...]\ntokenizer.train(files, trainer)\n```\n\nUse [`~tokenizers.Tokenizer.save`] to save the tokenizers configuration and vocabulary to a JSON file.\n\n```py\ntokenizer.save(\"tokenizer.json\")\n```\n\nNow you can load and reuse the tokenizer object in Transformers by passing it to the `tokenizer_object` parameter in [`PreTrainedTokenizerFast`].\n\n```py\nfrom transformers import PreTrainedTokenizerFast\n\nfast_tokenizer = PreTrainedTokenizerFast(tokenizer_object=tokenizer)\n```\n\nTo load a saved tokenizer from its JSON file, pass the file path to the `tokenizer_file` parameter in [`PreTrainedTokenizerFast`].\n\n```py\nfrom transformers import PreTrainedTokenizerFast\n\nfast_tokenizer = PreTrainedTokenizerFast(tokenizer_file=\"tokenizer.json\")\n```\n",
+      "path": "docs/source/en/fast_tokenizers.md",
+      "start": 132,
+      "end": 189,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/fast_tokenizers.md#L132-L189",
+      "score": 0.02765152,
+      "ranks": {
+        "bm25": 20,
+        "vector": 6
+      },
+      "base_rank": 6,
+      "matched_terms": [
+        "tokenizer"
+      ]
+    },
+    {
+      "id": "92164620fbddb55a",
+      "title": "Tokenizers",
+      "heading": "Tokenizers",
+      "text": "# Tokenizers\n\nTokenizers convert text into an array of numbers known as tensors, the inputs to a text model. There are several tokenizer algorithms, but they all share the same purpose. Split text into smaller words or subwords (tokens) according to some rules, and convert them into numbers (input ids). A Transformers tokenizer also returns an attention mask to indicate which tokens should be attended to.\n\n> [!TIP]\n> Learn about the most popular tokenization algorithms on the [Summary of the tokenizers](./tokenizer_summary) doc.\n\nCall [`~PreTrainedTokenizer.from_pretrained`] to load a tokenizer and its configuration from the Hugging Face [Hub](https://hf.co) or a local directory. The pretrained tokenizer is saved in a [tokenizer.model](https://huggingface.co/google/gemma-2-2b/blob/main/tokenizer.model) file with all its associated vocabulary files.\n\nPass a string of text to the tokenizer to return the input ids and attention mask, and set the framework tensor type to return with the `return_tensors` parameter.\n\n```py\nfrom transformers import AutoTokenizer\n\ntokenizer = AutoTokenizer.from_pretrained(\"google/gemma-2-2b\")\ntokenizer(\"We are very happy to show you the 🤗 Transformers library\", return_tensors=\"pt\")\n{'input_ids': tensor([[     2,   1734,    708,   1508,   4915,    577,   1500,    692,    573,\n         156808, 128149,   9581, 235265]]),\n 'attention_mask': tensor([[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]])\n}\n```\n\nWhichever tokenizer you use, make sure the tokenizer vocabulary is the same as the pretrained models tokenizer vocabulary. This is especially important if you're using a custom tokenizer with a different vocabulary from the pretrained models tokenizer.\n\nThis guide provides a brief overview of the tokenizer classes and how to preprocess text with it.\n",
+      "path": "docs/source/en/fast_tokenizers.md",
+      "start": 17,
+      "end": 42,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/fast_tokenizers.md#L17-L42",
+      "score": 0.02650053,
+      "ranks": {
+        "bm25": 17,
+        "vector": 14
+      },
+      "base_rank": 7,
+      "matched_terms": [
+        "tokenizer"
+      ]
+    }
+  ],
+  "lexical_expansion": {
+    "policy": "zh_generation_terms_v2",
+    "status": "no_matches",
+    "matches": [],
+    "vector_query_changed": false,
+    "model_calls": 0
+  },
+  "ranking": {
+    "policy": "explicit_terms_v1",
+    "status": "applied",
+    "terms": [
+      "tokenizer"
+    ],
+    "candidate_count": 33,
+    "cutoff": 5,
+    "warning": "Exact term coverage is not semantic support; scores retain their original meaning."
+  },
+  "retrieval_query": "把模型和 tokenizer 保存到本地后，怎样确认离线重新加载需要的文件已经准备好？",
+  "rewrite": {
+    "status": "disabled",
+    "search_query": null,
+    "cache_hit": false,
+    "usage": null,
+    "model_calls": 0,
+    "warning": null
+  },
+  "run_id": "c49148a7da2b483cb9ec8fb6eb84fda7",
+  "answer": "1. 证据未提供保存模型和 tokenizer 到本地后，用于确认离线重新加载所需文件是否准备就绪的具体检查方法或命令。\n\n适用范围与证据缺口：\n- 提供的证据片段主要涵盖 GenerationConfig 的保存、tiktoken 转换、Tokenizer 类定义及 Fast Tokenizer 的训练与加载，均未涉及验证本地保存文件完整性或列表的检查步骤。",
+  "citations": [
+    "87dbe47ca7bbd5be",
+    "b4bbc0ff98e2d915",
+    "86b7bc21251aac8f",
+    "6b3fdecea93efc39",
+    "92164620fbddb55a"
+  ],
+  "usage": {
+    "prompt_tokens": 3011,
+    "completion_tokens": 167,
+    "total_tokens": 3178
+  },
+  "status": "insufficient_evidence",
+  "warning": null,
+  "model": "qwen3.8-flash",
+  "generation_usage": {
+    "prompt_tokens": 3011,
+    "total_tokens": 3178,
+    "completion_tokens": 167,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "text_tokens": 3011
+    }
+  },
+  "model_error": null,
+  "model_calls": 1,
+  "requested_backend": "hybrid_bilingual",
+  "corpus_sha256": "9797b87067e43a08e69201e226b270a2a0671772249e69490ba9b6b14554a34a",
+  "generation_prompt_version": "grounded-claims-v2",
+  "request_options": {
+    "enable_thinking": false
+  },
+  "claims": [
+    {
+      "text": "证据未提供保存模型和 tokenizer 到本地后，用于确认离线重新加载所需文件是否准备就绪的具体检查方法或命令。",
+      "citations": [
+        "87dbe47ca7bbd5be",
+        "b4bbc0ff98e2d915",
+        "86b7bc21251aac8f",
+        "6b3fdecea93efc39",
+        "92164620fbddb55a"
+      ]
+    }
+  ],
+  "limitations": [
+    "提供的证据片段主要涵盖 GenerationConfig 的保存、tiktoken 转换、Tokenizer 类定义及 Fast Tokenizer 的训练与加载，均未涉及验证本地保存文件完整性或列表的检查步骤。"
+  ],
+  "insufficient_evidence": true,
+  "elapsed_seconds": 4.546
+}

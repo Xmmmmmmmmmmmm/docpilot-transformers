@@ -1,0 +1,179 @@
+{
+  "query": "怎样只解码模型新生成的回复，不输出前面的提示词？",
+  "expanded_query": "怎样只解码模型新生成的回复，不输出前面的提示词？",
+  "version": "v4.57.1",
+  "mode": "hybrid_rrf_terms",
+  "embedding_model": "intfloat/multilingual-e5-small",
+  "query_windows": 1,
+  "results": [
+    {
+      "id": "1d35db55d9098ac9",
+      "title": "Iterative generation",
+      "heading": "Default cache",
+      "text": "## Default cache\n\nThe [`DynamicCache`] is the default cache class for all models. It allows the cache size to grow dynamically in order to store an increasing number of keys and values as generation progresses.\n\nNote that for models using sliding window attention (Mistral, Gemma2,...) or chunked attention (Llama4), the cache will stop growing when the layers using these types of attention have reached their maximum size (the sliding window or chunk size).\n\nDisable the cache by configuring `use_cache=False` in [`~GenerationMixin.generate`].\n\n```py\nimport torch\nfrom transformers import AutoTokenizer, AutoModelForCausalLM\n\ntokenizer = AutoTokenizer.from_pretrained(\"meta-llama/Llama-2-7b-chat-hf\")\nmodel = AutoModelForCausalLM.from_pretrained(\"meta-llama/Llama-2-7b-chat-hf\", dtype=torch.float16, device_map=\"auto\")\ninputs = tokenizer(\"I like rock music because\", return_tensors=\"pt\").to(model.device)\n\nmodel.generate(**inputs, do_sample=False, max_new_tokens=20, use_cache=False)\n```\n\nCache classes can also be initialized first before calling and passing it to the models [past_key_values](https://hf.co/docs/transformers/internal/generation_utils#transformers.generation.GenerateDecoderOnlyOutput.past_key_values) parameter. This can be useful for more fine-grained control, or more advanced usage such as context caching.\n\nIn most cases, it's easier to define the cache strategy in the [cache_implementation](https://hf.co/docs/transformers/main_classes/text_generation#transformers.GenerationConfig.cache_implementation) parameter.\n\n```py\nimport torch\nfrom transformers import AutoTokenizer, AutoModelForCausalLM, DynamicCache\n\ntokenizer = AutoTokenizer.from_pretrained(\"meta-llama/Llama-2-7b-chat-hf\")\nmodel = AutoModelForCausalLM.from_pretrained(\"meta-llama/Llama-2-7b-chat-hf\", dtype=torch.float16, device_map=\"auto\")\ninputs = tokenizer(\"I like rock music because\", return_tensors=\"pt\").to(model.device)\n\npast_key_values = DynamicCache(config=model.config)\nout = model.generate(**inputs, do_sample=False, max_new_tokens=20, past_key_values=past_key_values)\n```\n",
+      "path": "docs/source/en/kv_cache.md",
+      "start": 33,
+      "end": 67,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/kv_cache.md#L33-L67",
+      "score": 0.01639344,
+      "ranks": {
+        "vector": 1
+      },
+      "base_rank": 1,
+      "matched_terms": []
+    },
+    {
+      "id": "5fbdafbf94a5a43e",
+      "title": "Overview",
+      "heading": "Overview",
+      "text": "| Quantization Method                       | On the fly quantization | CPU             | CUDA GPU | ROCm GPU  | Metal (Apple Silicon)              | Intel GPU       | Torch compile() | Bits         | PEFT Fine Tuning | Serializable with 🤗Transformers | 🤗Transformers Support  | Link to library                             |\n|-------------------------------------------|----------------------|-----------------|----------|-----------|------------------------------------|-----------------|-----------------|--------------|------------------|-----------------------------|-------------------------|---------------------------------------------|\n| [AQLM](./aqlm)                            | 🔴                   | 🟢              |     🟢     | 🔴        | 🔴                                 | 🟢              | 🟢              | 1/2          | 🟢               | 🟢                          | 🟢                      | https://github.com/Vahe1994/AQLM            |\n| [AutoRound](./auto_round)                 | 🔴                   | 🟢               | 🟢          |   🔴        |   🔴                                |   🟢              |   🔴               | 2/3/4/8      |    🔴              |       🟢                      |    🟢                       |      https://github.com/intel/auto-round                                       |\n| [AWQ](./awq)                              | 🔴                   | 🟢              | 🟢        | 🟢        | 🔴                                 | 🟢              | ?               | 4            | 🟢               | 🟢                          | 🟢                      | https://github.com/casper-hansen/AutoAWQ    |\n| [bitsandbytes](./bitsandbytes)            | 🟢                   | 🟢 |     🟢     | 🟡 | 🟡                    | 🟢 | 🟢 | 4/8          | 🟢               | 🟢                          | 🟢                      | https://github.com/bitsandbytes-foundation/bitsandbytes |\n| [compressed-tensors](./compressed_tensors) | 🔴                   | 🟢              |     🟢     | 🟢        | 🔴                                 | 🔴              | 🔴              | 1/8          | 🟢               | 🟢                          | 🟢                      | https://github.com/neuralmagic/compressed-tensors |\n| [EETQ](./eetq)                            | 🟢                   | 🔴              | 🟢        | 🔴        | 🔴                                 | 🔴              | ?               | 8            | 🟢               | 🟢                          | 🟢                      | https://github.com/NetEase-FuXi/EETQ        |\n| [FP-Quant](./fp_quant)                          | 🟢                   | 🔴              | 🟢        | 🔴        | 🔴                                 | 🔴              | 🟢              | 4           | 🔴               | 🟢                          | 🟢                      | https://github.com/IST-DASLab/FP-Quant      |\n| [GGUF / GGML (llama.cpp)](../gguf)        | 🟢                   | 🟢              | 🟢        | 🔴        | 🟢                                 | 🟢              | 🔴              | 1/8          | 🔴               | [See Notes](../gguf)     | [See Notes](../gguf) | https://github.com/ggerganov/llama.cpp      |\n| [GPTQModel](./gptq)                       | 🔴                   | 🟢 | 🟢        | 🟢        | 🟢                                 | 🟢 | 🔴              | 2/3/4/8      | 🟢               | 🟢                          | 🟢                      | https://github.com/ModelCloud/GPTQModel        |\n| [AutoGPTQ](./gptq)                        | 🔴                   | 🔴              | 🟢        | 🟢        | 🔴                                 | 🔴              | 🔴              | 2/3/4/8      | 🟢               | 🟢                          | 🟢                      | https://github.com/AutoGPTQ/AutoGPTQ        |\n| [HIGGS](./higgs)                          | 🟢                   | 🔴              | 🟢        | 🔴        | 🔴                                 | 🔴              | 🟢              | 2/4          | 🔴               | 🟢                          | 🟢                      | https://github.com/HanGuo97/flute           |\n| [HQQ](./hqq)                              | 🟢                   | 🟢              | 🟢        | 🔴        | 🔴                                 | 🟢              | 🟢              | 1/8          | 🟢               | 🔴                          | 🟢                      | https://github.com/mobiusml/hqq/            |\n| [optimum-quanto](./quanto)                | 🟢                   | 🟢              | 🟢        | 🔴        | 🟢                                 | 🟢              | 🟢              | 2/4/8        | 🔴               | 🔴                          | 🟢                      | https://github.com/huggingface/optimum-quanto       |\n| [FBGEMM_FP8](./fbgemm_fp8)                | 🟢                   | 🔴              | 🟢        | 🔴        | 🔴                                 | 🔴              | 🔴              | 8            | 🔴               | 🟢                          | 🟢                      | https://github.com/pytorch/FBGEMM       |\n| [torchao](./torchao)                      | 🟢                   | 🟢               | 🟢        | 🔴        | 🟡 | 🟢              |                 | 4/8          |                  | 🟢🔴                        | 🟢                      | https://github.com/pytorch/ao       |\n| [VPTQ](./vptq)                            | 🔴                   | 🔴              |     🟢     | 🟡        | 🔴                                 | 🔴              | 🟢              | 1/8          | 🔴               | 🟢                          | 🟢                      | https://github.com/microsoft/VPTQ            |\n| [FINEGRAINED_FP8](./finegrained_fp8)      | 🟢                   | 🔴              | 🟢        | 🔴        | 🔴                                 | 🟢              | 🔴              | 8            | 🔴               | 🟢                          | 🟢                      |        |\n| [SpQR](./spqr)                            | 🔴                     |  🔴   | 🟢        | 🔴              |    🔴    | 🔴         |         🟢              | 3            |              🔴                     | 🟢           | 🟢                      | https://github.com/Vahe1994/SpQR/       |\n| [Quark](./quark)                          | 🔴                     | 🟢 | 🟢      | 🟢      | 🟢                   | 🟢       | ?               | 2/4/6/8/9/16 | 🔴                | 🔴                               | 🟢                       | https://quark.docs.amd.com/latest/                      |\n",
+      "path": "docs/source/en/quantization/overview.md",
+      "start": 25,
+      "end": 46,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": true,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/quantization/overview.md#L25-L46",
+      "score": 0.01612903,
+      "ranks": {
+        "vector": 2
+      },
+      "base_rank": 2,
+      "matched_terms": []
+    },
+    {
+      "id": "71e40a66595083fc",
+      "title": "Iterative generation",
+      "heading": "Cache offloading",
+      "text": "```py\nimport torch\nfrom transformers import AutoTokenizer, AutoModelForCausalLM\n\nckpt = \"microsoft/Phi-3-mini-4k-instruct\"\ntokenizer = AutoTokenizer.from_pretrained(ckpt)\nmodel = AutoModelForCausalLM.from_pretrained(ckpt, dtype=torch.float16, device_map=\"auto\")\ninputs = tokenizer(\"Fun fact: The shortest\", return_tensors=\"pt\").to(model.device)\n\nout = model.generate(**inputs, do_sample=False, max_new_tokens=23, cache_implementation=\"offloaded\")\nprint(tokenizer.batch_decode(out, skip_special_tokens=True)[0])\nFun fact: The shortest war in history was between Britain and Zanzibar on August 27, 1896.\n```\n\nThe example below shows how you can fallback to an offloaded cache if you run out of memory:\n\n```py\nimport torch\nfrom transformers import AutoTokenizer, AutoModelForCausalLM, infer_device\n\ndef resilient_generate(model, *args, **kwargs):\n    oom = False\n    device = infer_device()\n    torch_device_module = getattr(torch, device, torch.cuda)\n    try:\n        return model.generate(*args, **kwargs)\n    except torch.OutOfMemoryError as e:\n        print(e)\n        print(\"retrying with cache_implementation='offloaded'\")\n        oom = True\n    if oom:\n        torch_device_module.empty_cache()\n        kwargs[\"cache_implementation\"] = \"offloaded\"\n        return model.generate(*args, **kwargs)\n\nckpt = \"microsoft/Phi-3-mini-4k-instruct\"\ntokenizer = AutoTokenizer.from_pretrained(ckpt)\nmodel = AutoModelForCausalLM.from_pretrained(ckpt, dtype=torch.float16, device_map=\"auto\")\nprompt = [\"okay \"*1000 + \"Fun fact: The most\"]\ninputs = tokenizer(prompt, return_tensors=\"pt\").to(model.device)\nbeams = { \"num_beams\": 40, \"num_return_sequences\": 20, \"max_new_tokens\": 23, \"early_stopping\": True, }\nout = resilient_generate(model, **inputs, **beams)\nresponses = tokenizer.batch_decode(out[:,-28:], skip_special_tokens=True)\n```\n",
+      "path": "docs/source/en/kv_cache.md",
+      "start": 109,
+      "end": 153,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/kv_cache.md#L109-L153",
+      "score": 0.01587302,
+      "ranks": {
+        "vector": 3
+      },
+      "base_rank": 3,
+      "matched_terms": []
+    },
+    {
+      "id": "3598f4d25bf00863",
+      "title": "Iterative generation",
+      "heading": "Prefill a cache (prefix caching)",
+      "text": "## Prefill a cache (prefix caching)\n\nIn some situations, you may want to fill a [`Cache`] with kv pairs for a certain prefix prompt and reuse it to generate different sequences.\n\nThe example below initializes a [`StaticCache`], and then caches an initial prompt. Now you can generate several sequences from the prefilled prompt.\n\n```py\nimport copy\nimport torch\nfrom transformers import AutoModelForCausalLM, AutoTokenizer, DynamicCache, StaticCache\n\nmodel_id = \"meta-llama/Llama-2-7b-chat-hf\"\nmodel = AutoModelForCausalLM.from_pretrained(model_id, dtype=torch.bfloat16, device_map={\"\": 0})\ntokenizer = AutoTokenizer.from_pretrained(model_id)\n\n# Init StaticCache with big enough max-length (1024 tokens for the below example)\n# You can also init a DynamicCache, if that suits you better\nprompt_cache = StaticCache(config=model.config, max_cache_len=1024)\n\nINITIAL_PROMPT = \"You are a helpful assistant. \"\ninputs_initial_prompt = tokenizer(INITIAL_PROMPT, return_tensors=\"pt\").to(model.device.type)\n# This is the common prompt cached, we need to run forward without grad to be able to copy\nwith torch.no_grad():\n     prompt_cache = model(**inputs_initial_prompt, past_key_values = prompt_cache).past_key_values\n\nprompts = [\"Help me to write a blogpost about travelling.\", \"What is the capital of France?\"]\nresponses = []\nfor prompt in prompts:\n    new_inputs = tokenizer(INITIAL_PROMPT + prompt, return_tensors=\"pt\").to(model.device.type)\n    past_key_values = copy.deepcopy(prompt_cache)\n    outputs = model.generate(**new_inputs, past_key_values=past_key_values,max_new_tokens=20)\n    response = tokenizer.batch_decode(outputs)[0]\n    responses.append(response)\n\nprint(responses)\n```",
+      "path": "docs/source/en/kv_cache.md",
+      "start": 242,
+      "end": 277,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/kv_cache.md#L242-L277",
+      "score": 0.015625,
+      "ranks": {
+        "vector": 4
+      },
+      "base_rank": 4,
+      "matched_terms": []
+    },
+    {
+      "id": "c1ce40bc38c78df3",
+      "title": "Caching",
+      "heading": "Cache position",
+      "text": "## Cache position\n\nThe cache position tracks where to insert new tokens in the attention cache. It represents the *absolute* position of each token in the context, independent of padding or batch structure. Suppose you already cached `N` tokens and are now processing `K` new tokens. The cache position for the new tokens will range from `N` to `N + K - 1`. In other words, you're processing tokens at positions - `[N, N + 1, N + 2, ..., N + K - 1]`.\n\nCache position is used internally for two purposes:\n\n1. Selecting new tokens to process in the input sequence and ensuring only tokens that haven't been cached yet are passed to the model's `forward`.\n2. Storing key/value pairs at the correct positions in the cache. This is especially important for fixed-size caches, that pre-allocates a specific cache length.\n\nThe generation loop usually takes care of the cache position, but if you're writing a custom generation method, it is important that cache positions are accurate since they are used to write and read key/value states into fixed slots.\n\n```py\nimport torch\nfrom transformers import AutoTokenizer, AutoModelForCausalLM, DynamicCache, infer_device\n\ndevice = f\"{infer_device()}:0\"\n\nmodel_id = \"meta-llama/Llama-2-7b-chat-hf\"\nmodel = AutoModelForCausalLM.from_pretrained(model_id, dtype=torch.bfloat16, device_map=device)\ntokenizer = AutoTokenizer.from_pretrained(model_id)\n\nmessages = [{\"role\": \"user\", \"content\": \"You are a helpful assistant.\"}]\ninputs = tokenizer.apply_chat_template(messages, add_generation_prompt=True, return_tensors=\"pt\", return_dict=True).to(model.device)\ngenerated_ids = model.generate(**inputs, use_cache=True, max_new_tokens=10)\n\n```\n",
+      "path": "docs/source/en/cache_explanation.md",
+      "start": 133,
+      "end": 159,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/cache_explanation.md#L133-L159",
+      "score": 0.01538462,
+      "ranks": {
+        "vector": 5
+      },
+      "base_rank": 5,
+      "matched_terms": []
+    }
+  ],
+  "ranking": {
+    "policy": "explicit_terms_v1",
+    "status": "skipped_no_terms",
+    "terms": [],
+    "candidate_count": 20,
+    "cutoff": 5,
+    "warning": "Exact term coverage is not semantic support; scores retain their original meaning."
+  },
+  "retrieval_query": "怎样只解码模型新生成的回复，不输出前面的提示词？",
+  "rewrite": {
+    "status": "disabled",
+    "search_query": null,
+    "cache_hit": false,
+    "usage": null,
+    "model_calls": 0,
+    "warning": null
+  },
+  "run_id": "19db442d29eb4a598391be0d32a8b30c",
+  "answer": "1. 片段3示例在得到 `out` 后没有直接解码整个 `out`，而是先切片再解码：`responses = tokenizer.batch_decode(out[:,-28:], skip_special_tokens=True)`，即只解码输出张量末尾28个 token 列。\n\n2. 该示例中的 `28` 是代码里给定的固定切片长度；片段未说明它如何由提示词长度、`max_new_tokens` 或其他信息得到，也未证明它一定等于“新生成回复”的 token 数，因此不能推广为通用切片长度。\n\n适用范围与证据缺口：\n- 证据没有给出根据提示词 token 长度自动截取新生成 token 的通用写法，例如类似 `generated_ids[:, input_length:]` 的代码。\n- 证据没有明确说明 `model.generate` 返回值是否必然包含完整提示词，以及批处理/padding 场景下应如何确定切片起点。\n- 片段3中的 `skip_special_tokens=True` 只说明跳过特殊 token，并不等同于只排除提示词。",
+  "citations": [
+    "71e40a66595083fc"
+  ],
+  "usage": {
+    "prompt_tokens": 4105,
+    "completion_tokens": 3000,
+    "total_tokens": 7105
+  },
+  "status": "insufficient_evidence",
+  "warning": null,
+  "model": "qwen3.8-flash",
+  "generation_usage": {
+    "prompt_tokens": 4105,
+    "total_tokens": 7105,
+    "completion_tokens": 3000,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "text_tokens": 4105
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2669,
+      "text_tokens": 3000
+    }
+  },
+  "model_error": null,
+  "model_calls": 1,
+  "requested_backend": "hybrid_terms",
+  "corpus_sha256": "9797b87067e43a08e69201e226b270a2a0671772249e69490ba9b6b14554a34a",
+  "generation_prompt_version": "grounded-claims-v2",
+  "claims": [
+    {
+      "text": "片段3示例在得到 `out` 后没有直接解码整个 `out`，而是先切片再解码：`responses = tokenizer.batch_decode(out[:,-28:], skip_special_tokens=True)`，即只解码输出张量末尾28个 token 列。",
+      "citations": [
+        "71e40a66595083fc"
+      ]
+    },
+    {
+      "text": "该示例中的 `28` 是代码里给定的固定切片长度；片段未说明它如何由提示词长度、`max_new_tokens` 或其他信息得到，也未证明它一定等于“新生成回复”的 token 数，因此不能推广为通用切片长度。",
+      "citations": [
+        "71e40a66595083fc"
+      ]
+    }
+  ],
+  "limitations": [
+    "证据没有给出根据提示词 token 长度自动截取新生成 token 的通用写法，例如类似 `generated_ids[:, input_length:]` 的代码。",
+    "证据没有明确说明 `model.generate` 返回值是否必然包含完整提示词，以及批处理/padding 场景下应如何确定切片起点。",
+    "片段3中的 `skip_special_tokens=True` 只说明跳过特殊 token，并不等同于只排除提示词。"
+  ],
+  "insufficient_evidence": true,
+  "elapsed_seconds": 29.55
+}

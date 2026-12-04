@@ -1,0 +1,51 @@
+{
+  "protocol": "docpilot-quality-v1",
+  "protocol_sha256": "f51f6658d2e787aff9b18fdb2d9e5a1f5f716193a3cbc36e812de20d8787c81f",
+  "cases_sha256": "0b0085d39b198fc6164ec447058805bcc1e8e9c584553f6cd0eb5ba4aee07e13",
+  "split": "development",
+  "variants": [
+    "evidence"
+  ],
+  "case_ids": [
+    "user-03"
+  ],
+  "model": "qwen3.8-flash",
+  "backend": "hybrid_bilingual",
+  "max_model_calls": 3,
+  "worst_case_calls": 3,
+  "per_agent_calls": 3,
+  "max_output_tokens_per_request": 1800,
+  "api_calls": 3,
+  "review_type": "assistant_assisted_not_independent",
+  "status": "stopped_after_failure",
+  "rows": [
+    {
+      "case_id": "user-03",
+      "variant": "evidence",
+      "run_id": "c6228ecff2c943a1a5de212ccd7b491e",
+      "run_sha256": "d861f272126172f1b60ddba3f84e903fa21e29b7976577bd73c441dbdc138f9a",
+      "status": "agent_failed",
+      "model_calls": 3,
+      "usage": {
+        "prompt_tokens": 26420,
+        "completion_tokens": 2851,
+        "total_tokens": 29271
+      },
+      "semantic_review": "pending"
+    }
+  ],
+  "request_options": {
+    "enable_thinking": false
+  },
+  "endpoint_sha256": "5891aed827c4e67b2d7c0c73ea819327ce3f2b6ef72213cd79669486a26b1ead",
+  "code_sha256": {
+    "docpilot/agent.py": "3a416d8897a257e56e73a7a6055cd110292918d4f766a5846b12c2b47f2a216c",
+    "docpilot/evidence_agent.py": "fdcaf557a7a4e6f96b3c87ad0647cffcf0f64fb365fd7aa1fdbc3b0cc69762f0",
+    "docpilot/evidence_ledger.py": "3aebf21482c5daf05a2cd6901d6ac974aa6dba8b6b3ad8083e3c566a6167876f",
+    "docpilot/answering.py": "4fe9282c2475310005413c7de01aa900a03da7b5f3863d46a9da756ef3664a41",
+    "docpilot/service.py": "5e5384275951e27abc763dd498da3916982c19a1563a787bc4b21781c5aaf1b3",
+    "docpilot/agent_tools.py": "8d1ff719c099fa5280b212cf23135eeef6c165047dd7b2a9422977f42c229de8",
+    "docpilot/llm.py": "4be933b72b352fb4746e8d4056c5e1a1bb1d53eb5233058bdde76c9ebd88f87e"
+  },
+  "batch_path": "runs/quality_batch_5d0b46d250404f91b288eb563419d734.json"
+}

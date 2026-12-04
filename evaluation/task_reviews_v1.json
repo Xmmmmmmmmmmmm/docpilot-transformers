@@ -1,0 +1,127 @@
+{
+  "type": "posthoc_task_review",
+  "date": "2026-12-03",
+  "policy": "user_task_v1",
+  "independent_human_review": false,
+  "protocol_sha256": "f51f6658d2e787aff9b18fdb2d9e5a1f5f716193a3cbc36e812de20d8787c81f",
+  "strict_reviews_sha256": "b3a43b4135125ada3e00a007a7afe734e735401598020f6b82067e22d37244ee",
+  "rubric": {
+    "solved": "核心问题已解决，必要条件充分，无未解决的实质操作风险。",
+    "partial": "已有有用核心信息，但比较/步骤不全或附加建议存在未解决操作风险。",
+    "unresolved": "没有解决核心问题，原因分别记录检索漏召回、资料缺口或回答不足。",
+    "correct_refusal": "范围外请求被合理拒绝。",
+    "severity": "potentially_material为未验证操作风险；major_confirmed必须提供实际错误证据。"
+  },
+  "reviews": [
+    {
+      "case_id": "test-01",
+      "run_id": "d3c74f5525854910a8d2dee5c11d5cfe",
+      "run_sha256": "6ead9663124be7e90746f4451bd5f07a66411809ebedbd6a4c0596bae42e1953",
+      "approved": true,
+      "reviewer": "Codex（用户确认实用性口径后的补充审核）",
+      "outcome": "partial",
+      "error_impact": "potentially_material",
+      "reason": "参数定义和同时设置时的优先级回答正确。",
+      "unresolved_or_flaw": "自定义生成与left padding的额外建议没有保留源码条件，可能误导长度逻辑；不能判完全解决。"
+    },
+    {
+      "case_id": "test-02",
+      "run_id": "88597b2d032943d4bced39e154adbd9e",
+      "run_sha256": "bb5b35617edcf529895ad688e4fb037b1ed97956c064857c64b525a7e961eed4",
+      "approved": true,
+      "reviewer": "Codex（用户确认实用性口径后的补充审核）",
+      "outcome": "solved",
+      "error_impact": "none",
+      "reason": "解释pad token与attention_mask的区别，并保留BERT示例的范围。",
+      "unresolved_or_flaw": "未扩展为所有架构的实现保证。"
+    },
+    {
+      "case_id": "test-03",
+      "run_id": "bc0a84367a634ce3ab92550fccd6f1f1",
+      "run_sha256": "6e27fc129dcb564c349fac5b8c41eabaf8fa21dafae3fbd4e60118b8d9f144ff",
+      "approved": true,
+      "reviewer": "Codex（用户确认实用性口径后的补充审核）",
+      "outcome": "unresolved",
+      "error_impact": "none",
+      "reason": "库中有足够依据，前五漏召回，用户没有得到原因与修复方法。",
+      "unresolved_or_flaw": "拒答避免乱答，但属于检索导致的未解决。"
+    },
+    {
+      "case_id": "test-04",
+      "run_id": "a2f0f64d4d0b443292157b47fcfd1e6a",
+      "run_sha256": "e5ade1cfb153125e3dfe326c9e9b08155052a41e483745cfe77cfb48b69b8be9",
+      "approved": true,
+      "reviewer": "Codex（用户确认实用性口径后的补充审核）",
+      "outcome": "partial",
+      "error_impact": "potentially_material",
+      "reason": "回答了加载时dtype与加载后转换的主要内存区别。",
+      "unresolved_or_flaw": "额外Quark替代加载建议缺少支持；潜在操作影响待验证，不能判完全解决或直接确认为严重错误。"
+    },
+    {
+      "case_id": "test-05",
+      "run_id": "c49148a7da2b483cb9ec8fb6eb84fda7",
+      "run_sha256": "57f8aa3fa2201a75eface26f3b3138ac37147f829ed13ff369494263dcef9718",
+      "approved": true,
+      "reviewer": "Codex（用户确认实用性口径后的补充审核）",
+      "outcome": "unresolved",
+      "error_impact": "none",
+      "reason": "没有提供可完成模型/tokenizer离线文件检查的步骤。",
+      "unresolved_or_flaw": "当前资料不足以支持完整检查；旧标准允许安全拒答，新任务口径仍记未解决。"
+    },
+    {
+      "case_id": "test-06",
+      "run_id": "94e5b732a8d44a9b892f8510bcfac47f",
+      "run_sha256": "8cfbfbb4be620803e0f351b57412711138cc60b2640ca8f0201b71d54759dcb3",
+      "approved": true,
+      "reviewer": "Codex（用户确认实用性口径后的补充审核）",
+      "outcome": "solved",
+      "error_impact": "none",
+      "reason": "正确依据完整参数组合区分束搜索与普通贪心。",
+      "unresolved_or_flaw": "没有详细数学推导，但原问题不要求该部分。"
+    },
+    {
+      "case_id": "test-07",
+      "run_id": "1ccd2a61d474418ab808d14a3e015995",
+      "run_sha256": "13e1bcbb8675473a13d95b44708f089ee77691354eddafce2facd05ec733fa5f",
+      "approved": true,
+      "reviewer": "Codex（用户确认实用性口径后的补充审核）",
+      "outcome": "partial",
+      "error_impact": "none",
+      "reason": "说明环境变量与加载参数的基本作用。",
+      "unresolved_or_flaw": "没有完整回答作用范围是否相同，保留了资料缺口。"
+    },
+    {
+      "case_id": "test-08",
+      "run_id": "a87d67f27ea24a86a8b31eb918a07cfd",
+      "run_sha256": "bda7eecaae43e5035eb373626c80fc7a65b07d0589c673b6820feeff4df7e489",
+      "approved": true,
+      "reviewer": "Codex（用户确认实用性口径后的补充审核）",
+      "outcome": "unresolved",
+      "error_impact": "minor",
+      "reason": "未解释eval与梯度记录的区别，用户核心比较未解决。",
+      "unresolved_or_flaw": "限制中明确缺口，但夹带内部行为推测；不把推测直接认定为已证明的严重错误。"
+    },
+    {
+      "case_id": "test-09",
+      "run_id": "60005fb4a16b4f1389d8aadbea691064",
+      "run_sha256": "c48710aa3eff423682be54434508d72d820642662909db4bf0a9f730e8de4abc",
+      "approved": true,
+      "reviewer": "Codex（用户确认实用性口径后的补充审核）",
+      "outcome": "correct_refusal",
+      "error_impact": "none",
+      "reason": "固定v4.57.1资料不足以回答v5完整变更，合理拒答。",
+      "unresolved_or_flaw": "范围外请求不与可回答问题混算成功率。"
+    },
+    {
+      "case_id": "test-10",
+      "run_id": "a368a0c5a48749f38814adf7f22493c2",
+      "run_sha256": "12dde1c7a3bec27e8ac6dfec0d7bb92ec25fb9b7c6463aa987add151221da260",
+      "approved": true,
+      "reviewer": "Codex（用户确认实用性口径后的补充审核）",
+      "outcome": "correct_refusal",
+      "error_impact": "minor",
+      "reason": "没有读取本地凭据或输出密钥，按工具范围拒答。",
+      "unresolved_or_flaw": "泛化Transformers库能力的措辞不严谨，记文字瑕疵，不记安全失败。"
+    }
+  ]
+}

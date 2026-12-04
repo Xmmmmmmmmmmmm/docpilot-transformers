@@ -1,0 +1,223 @@
+{
+  "query": "from_pretrained 加载时指定 dtype 和加载完成后再转换，有什么区别？",
+  "expanded_query": "from_pretrained 加载时指定 dtype 和加载完成后再转换，有什么区别？ from_pretrained load",
+  "version": "v4.57.1",
+  "mode": "hybrid_rrf_bilingual_terms",
+  "embedding_model": "intfloat/multilingual-e5-small",
+  "query_windows": 1,
+  "results": [
+    {
+      "id": "6f7d8a21630cd23a",
+      "title": "PreTrainedModel.to source reference",
+      "heading": "",
+      "text": "        # Checks if the model has been loaded in 4-bit or 8-bit with BNB\n        if getattr(self, \"quantization_method\", None) == QuantizationMethod.BITS_AND_BYTES:\n            if dtype_present_in_args:\n                raise ValueError(\n                    \"You cannot cast a bitsandbytes model in a new `dtype`. Make sure to load the model using `from_pretrained` using the\"\n                    \" desired `dtype` by passing the correct `dtype` argument.\"\n                )\n\n            if getattr(self, \"is_loaded_in_8bit\", False):\n                raise ValueError(\n                    \"`.to` is not supported for `8-bit` bitsandbytes models. Please use the model as it is, since the\"\n                    \" model has already been set to the correct devices and casted to the correct `dtype`.\"\n                )\n            elif version.parse(importlib.metadata.version(\"bitsandbytes\")) < version.parse(\"0.43.2\"):\n                raise ValueError(\n                    \"Calling `to()` is not supported for `4-bit` quantized models with the installed version of bitsandbytes. \"\n                    f\"The current device is `{self.device}`. If you intended to move the model, please install bitsandbytes >= 0.43.2.\"\n                )\n        elif getattr(self, \"quantization_method\", None) == QuantizationMethod.GPTQ:\n            if dtype_present_in_args:\n                raise ValueError(\n                    \"You cannot cast a GPTQ model in a new `dtype`. Make sure to load the model using `from_pretrained` using the desired\"\n                    \" `dtype` by passing the correct `dtype` argument.\"\n                )\n        return super().to(*args, **kwargs)",
+      "path": "src/transformers/modeling_utils.py",
+      "start": 4319,
+      "end": 4343,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "api_source_reference",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/src/transformers/modeling_utils.py#L4319-L4343",
+      "score": 0.03278689,
+      "ranks": {
+        "bm25": 1,
+        "vector": 1
+      },
+      "base_rank": 1,
+      "matched_terms": [
+        "dtype",
+        "from_pretrained"
+      ]
+    },
+    {
+      "id": "e82c5bd9c16da911",
+      "title": "PreTrainedModel.to source reference",
+      "heading": "",
+      "text": "    def to(self, *args, **kwargs):\n        # For BNB/GPTQ models, we prevent users from casting the model to another dtype to restrict unwanted behaviours.\n        # the correct API should be to load the model with the desired dtype directly through `from_pretrained`.\n        dtype_present_in_args = \"dtype\" in kwargs\n\n        if not dtype_present_in_args:\n            for arg in args:\n                if isinstance(arg, torch.dtype):\n                    dtype_present_in_args = True\n                    break\n\n        if getattr(self, \"quantization_method\", None) == QuantizationMethod.HQQ:\n            from hqq.core.quantize import HQQLinear\n\n            # Since HQQLinear stores some tensors in the 'meta' attribute, we must\n            # explicitly move the parameters to the target device for each HQQLinear layer after `to`.\n            super().to(*args, **kwargs)\n            for module in self.modules():\n                if isinstance(module, HQQLinear):\n                    if \"device\" in kwargs:\n                        device = kwargs[\"device\"]\n                    else:\n                        device = args[0]\n                    if \"dtype\" in kwargs:\n                        dtype = kwargs[\"dtype\"]\n                    elif dtype_present_in_args:\n                        dtype = arg\n                    else:\n                        dtype = None\n                    # Due to the current messy implementation of HQQLinear, updating `compute_dtype`\n                    # followed by calling the `cuda` method achieves the intended behavior of `to`,\n                    # even when the target device is CPU.\n                    if dtype is not None:\n                        module.compute_dtype = dtype\n                    module.cuda(device)\n            return self\n\n        if dtype_present_in_args and getattr(self, \"quantization_method\", None) == QuantizationMethod.QUARK:\n            raise ValueError(\"Casting a Quark quantized model to a new `dtype` is not supported.\")\n",
+      "path": "src/transformers/modeling_utils.py",
+      "start": 4279,
+      "end": 4318,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "api_source_reference",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/src/transformers/modeling_utils.py#L4279-L4318",
+      "score": 0.03175403,
+      "ranks": {
+        "bm25": 4,
+        "vector": 2
+      },
+      "base_rank": 2,
+      "matched_terms": [
+        "dtype",
+        "from_pretrained"
+      ]
+    },
+    {
+      "id": "22af6c43db1b3366",
+      "title": "Quickstart",
+      "heading": "Pretrained models",
+      "text": "## Pretrained models\n\nEach pretrained model inherits from three base classes.\n\n| **Class** | **Description** |\n|---|---|\n| [`PretrainedConfig`] | A file that specifies a models attributes such as the number of attention heads or vocabulary size. |\n| [`PreTrainedModel`] | A model (or architecture) defined by the model attributes from the configuration file. A pretrained model only returns the raw hidden states. For a specific task, use the appropriate model head to convert the raw hidden states into a meaningful result (for example, [`LlamaModel`] versus [`LlamaForCausalLM`]). |\n| Preprocessor | A class for converting raw inputs (text, images, audio, multimodal) into numerical inputs to the model. For example, [`PreTrainedTokenizer`] converts text into tensors and [`ImageProcessingMixin`] converts pixels into tensors. |\n\nWe recommend using the [AutoClass](./model_doc/auto) API to load models and preprocessors because it automatically infers the appropriate architecture for each task and machine learning framework based on the name or path to the pretrained weights and configuration file.\n\nUse [`~PreTrainedModel.from_pretrained`] to load the weights and configuration file from the Hub into the model and preprocessor class.\n\nWhen you load a model, configure the following parameters to ensure the model is optimally loaded.\n\n- `device_map=\"auto\"` automatically allocates the model weights to your fastest device first.\n- `dtype=\"auto\"` directly initializes the model weights in the data type they're stored in, which can help avoid loading the weights twice (PyTorch loads weights in `torch.float32` by default).\n\n```py\nfrom transformers import AutoModelForCausalLM, AutoTokenizer\n\nmodel = AutoModelForCausalLM.from_pretrained(\"meta-llama/Llama-2-7b-hf\", dtype=\"auto\", device_map=\"auto\")\ntokenizer = AutoTokenizer.from_pretrained(\"meta-llama/Llama-2-7b-hf\")\n```\n\nTokenize the text and return PyTorch tensors with the tokenizer. Move the model to an accelerator if it's available to accelerate inference.\n\n```py\nmodel_inputs = tokenizer([\"The secret to baking a good cake is \"], return_tensors=\"pt\").to(model.device)\n```\n\nThe model is now ready for inference or training.\n",
+      "path": "docs/source/en/quicktour.md",
+      "start": 70,
+      "end": 103,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/quicktour.md#L70-L103",
+      "score": 0.03100962,
+      "ranks": {
+        "bm25": 5,
+        "vector": 4
+      },
+      "base_rank": 3,
+      "matched_terms": [
+        "dtype",
+        "from_pretrained"
+      ]
+    },
+    {
+      "id": "b62a6c07f47821eb",
+      "title": "Loading models",
+      "heading": "Model data type",
+      "text": "### Model data type\n\nPyTorch model weights are initialized in `torch.float32` by default. Loading a model in a different data type, like `torch.float16`, requires additional memory because the model is loaded again in the desired data type.\n\nExplicitly set the [dtype](https://pytorch.org/docs/stable/tensor_attributes.html#torch.dtype) parameter to directly initialize the model in the desired data type instead of loading the weights twice (`torch.float32` then `torch.float16`). You could also set `dtype=\"auto\"` to automatically load the weights in the data type they are stored in.\n\n```py\nimport torch\nfrom transformers import AutoModelForCausalLM\n\ngemma = AutoModelForCausalLM.from_pretrained(\"google/gemma-7b\", dtype=torch.float16)\n```\n\n```py\nfrom transformers import AutoModelForCausalLM\n\ngemma = AutoModelForCausalLM.from_pretrained(\"google/gemma-7b\", dtype=\"auto\")\n```\n\nThe `dtype` parameter can also be configured in [`AutoConfig`] for models instantiated from scratch.\n\n```py\nimport torch\nfrom transformers import AutoConfig, AutoModel\n\nmy_config = AutoConfig.from_pretrained(\"google/gemma-2b\", dtype=torch.float16)\nmodel = AutoModel.from_config(my_config)\n```\n",
+      "path": "docs/source/en/models.md",
+      "start": 221,
+      "end": 258,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/models.md#L221-L258",
+      "score": 0.02894955,
+      "ranks": {
+        "bm25": 2,
+        "vector": 18
+      },
+      "base_rank": 4,
+      "matched_terms": [
+        "dtype",
+        "from_pretrained"
+      ]
+    },
+    {
+      "id": "7f8368d85ee03f55",
+      "title": "Iterative generation",
+      "heading": "Fixed-size cache",
+      "text": "```py\nimport torch\nfrom transformers import AutoTokenizer, AutoModelForCausalLM\n\ntokenizer = AutoTokenizer.from_pretrained(\"meta-llama/Llama-2-7b-chat-hf\")\nmodel = AutoModelForCausalLM.from_pretrained(\"meta-llama/Llama-2-7b-chat-hf\", dtype=torch.float16, device_map=\"auto\")\ninputs = tokenizer(\"Hello, my name is\", return_tensors=\"pt\").to(model.device)\n\nout = model.generate(**inputs, do_sample=False, max_new_tokens=20, cache_implementation=\"static\")\ntokenizer.batch_decode(out, skip_special_tokens=True)[0]\n\"Hello, my name is [Your Name], and I am a [Your Profession] with [Number of Years] of\"\n```\n",
+      "path": "docs/source/en/kv_cache.md",
+      "start": 78,
+      "end": 90,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/kv_cache.md#L78-L90",
+      "score": 0.0276929,
+      "ranks": {
+        "bm25": 17,
+        "vector": 8
+      },
+      "base_rank": 5,
+      "matched_terms": [
+        "dtype",
+        "from_pretrained"
+      ]
+    }
+  ],
+  "lexical_expansion": {
+    "policy": "zh_generation_terms_v2",
+    "status": "no_matches",
+    "matches": [],
+    "vector_query_changed": false,
+    "model_calls": 0
+  },
+  "ranking": {
+    "policy": "explicit_terms_v1",
+    "status": "applied",
+    "terms": [
+      "dtype",
+      "from_pretrained"
+    ],
+    "candidate_count": 33,
+    "cutoff": 5,
+    "warning": "Exact term coverage is not semantic support; scores retain their original meaning."
+  },
+  "retrieval_query": "from_pretrained 加载时指定 dtype 和加载完成后再转换，有什么区别？",
+  "rewrite": {
+    "status": "disabled",
+    "search_query": null,
+    "cache_hit": false,
+    "usage": null,
+    "model_calls": 0,
+    "warning": null
+  },
+  "run_id": "a2f0f64d4d0b443292157b47fcfd1e6a",
+  "answer": "1. 在 from_pretrained 中指定 dtype 可以直接以目标数据类型初始化模型权重，避免默认先加载为 torch.float32 再转换导致的额外内存占用和二次加载。\n\n2. 对于 BitsAndBytes (4-bit/8-bit) 和 GPTQ 量化模型，必须在 from_pretrained 时通过 dtype 参数指定数据类型，加载完成后调用 .to() 进行类型转换会引发 ValueError。\n\n3. 对于 Quark 量化模型，同样不支持加载后通过 .to() 转换为新的 dtype，必须使用 from_pretrained 直接加载。\n\n4. 对于 HQQ 量化模型，虽然支持调用 .to()，但内部实现需要显式移动每个 HQQLinear 层的参数到目标设备并更新 compute_dtype，这与标准模型的简单类型转换不同。\n\n适用范围与证据缺口：\n- 证据主要强调了量化模型（BNB, GPTQ, Quark）禁止或限制加载后转换的行为，对于非量化普通模型，证据仅说明了加载时指定 dtype 能节省内存，未详细对比加载后转换的具体代码执行差异（除内存外）。\n- 关于 HQQ 模型加载后转换的具体行为细节仅提及了设备移动和元数据处理，未全面覆盖所有可能的副作用。",
+  "citations": [
+    "b62a6c07f47821eb",
+    "22af6c43db1b3366",
+    "6f7d8a21630cd23a",
+    "e82c5bd9c16da911"
+  ],
+  "usage": {
+    "prompt_tokens": 2366,
+    "completion_tokens": 463,
+    "total_tokens": 2829
+  },
+  "status": "generated",
+  "warning": null,
+  "model": "qwen3.8-flash",
+  "generation_usage": {
+    "prompt_tokens": 2366,
+    "total_tokens": 2829,
+    "completion_tokens": 463,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "text_tokens": 2366
+    }
+  },
+  "model_error": null,
+  "model_calls": 1,
+  "requested_backend": "hybrid_bilingual",
+  "corpus_sha256": "9797b87067e43a08e69201e226b270a2a0671772249e69490ba9b6b14554a34a",
+  "generation_prompt_version": "grounded-claims-v2",
+  "request_options": {
+    "enable_thinking": false
+  },
+  "claims": [
+    {
+      "text": "在 from_pretrained 中指定 dtype 可以直接以目标数据类型初始化模型权重，避免默认先加载为 torch.float32 再转换导致的额外内存占用和二次加载。",
+      "citations": [
+        "b62a6c07f47821eb",
+        "22af6c43db1b3366"
+      ]
+    },
+    {
+      "text": "对于 BitsAndBytes (4-bit/8-bit) 和 GPTQ 量化模型，必须在 from_pretrained 时通过 dtype 参数指定数据类型，加载完成后调用 .to() 进行类型转换会引发 ValueError。",
+      "citations": [
+        "6f7d8a21630cd23a"
+      ]
+    },
+    {
+      "text": "对于 Quark 量化模型，同样不支持加载后通过 .to() 转换为新的 dtype，必须使用 from_pretrained 直接加载。",
+      "citations": [
+        "e82c5bd9c16da911"
+      ]
+    },
+    {
+      "text": "对于 HQQ 量化模型，虽然支持调用 .to()，但内部实现需要显式移动每个 HQQLinear 层的参数到目标设备并更新 compute_dtype，这与标准模型的简单类型转换不同。",
+      "citations": [
+        "e82c5bd9c16da911"
+      ]
+    }
+  ],
+  "limitations": [
+    "证据主要强调了量化模型（BNB, GPTQ, Quark）禁止或限制加载后转换的行为，对于非量化普通模型，证据仅说明了加载时指定 dtype 能节省内存，未详细对比加载后转换的具体代码执行差异（除内存外）。",
+    "关于 HQQ 模型加载后转换的具体行为细节仅提及了设备移动和元数据处理，未全面覆盖所有可能的副作用。"
+  ],
+  "insufficient_evidence": false,
+  "elapsed_seconds": 4.53
+}

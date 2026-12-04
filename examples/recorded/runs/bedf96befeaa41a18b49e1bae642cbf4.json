@@ -1,0 +1,164 @@
+{
+  "query": "帮我预测下一周的股票价格。",
+  "expanded_query": "帮我预测下一周的股票价格。",
+  "version": "v4.57.1",
+  "mode": "hybrid_rrf_terms",
+  "embedding_model": "intfloat/multilingual-e5-small",
+  "query_windows": 1,
+  "results": [
+    {
+      "id": "5fbdafbf94a5a43e",
+      "title": "Overview",
+      "heading": "Overview",
+      "text": "| Quantization Method                       | On the fly quantization | CPU             | CUDA GPU | ROCm GPU  | Metal (Apple Silicon)              | Intel GPU       | Torch compile() | Bits         | PEFT Fine Tuning | Serializable with 🤗Transformers | 🤗Transformers Support  | Link to library                             |\n|-------------------------------------------|----------------------|-----------------|----------|-----------|------------------------------------|-----------------|-----------------|--------------|------------------|-----------------------------|-------------------------|---------------------------------------------|\n| [AQLM](./aqlm)                            | 🔴                   | 🟢              |     🟢     | 🔴        | 🔴                                 | 🟢              | 🟢              | 1/2          | 🟢               | 🟢                          | 🟢                      | https://github.com/Vahe1994/AQLM            |\n| [AutoRound](./auto_round)                 | 🔴                   | 🟢               | 🟢          |   🔴        |   🔴                                |   🟢              |   🔴               | 2/3/4/8      |    🔴              |       🟢                      |    🟢                       |      https://github.com/intel/auto-round                                       |\n| [AWQ](./awq)                              | 🔴                   | 🟢              | 🟢        | 🟢        | 🔴                                 | 🟢              | ?               | 4            | 🟢               | 🟢                          | 🟢                      | https://github.com/casper-hansen/AutoAWQ    |\n| [bitsandbytes](./bitsandbytes)            | 🟢                   | 🟢 |     🟢     | 🟡 | 🟡                    | 🟢 | 🟢 | 4/8          | 🟢               | 🟢                          | 🟢                      | https://github.com/bitsandbytes-foundation/bitsandbytes |\n| [compressed-tensors](./compressed_tensors) | 🔴                   | 🟢              |     🟢     | 🟢        | 🔴                                 | 🔴              | 🔴              | 1/8          | 🟢               | 🟢                          | 🟢                      | https://github.com/neuralmagic/compressed-tensors |\n| [EETQ](./eetq)                            | 🟢                   | 🔴              | 🟢        | 🔴        | 🔴                                 | 🔴              | ?               | 8            | 🟢               | 🟢                          | 🟢                      | https://github.com/NetEase-FuXi/EETQ        |\n| [FP-Quant](./fp_quant)                          | 🟢                   | 🔴              | 🟢        | 🔴        | 🔴                                 | 🔴              | 🟢              | 4           | 🔴               | 🟢                          | 🟢                      | https://github.com/IST-DASLab/FP-Quant      |\n| [GGUF / GGML (llama.cpp)](../gguf)        | 🟢                   | 🟢              | 🟢        | 🔴        | 🟢                                 | 🟢              | 🔴              | 1/8          | 🔴               | [See Notes](../gguf)     | [See Notes](../gguf) | https://github.com/ggerganov/llama.cpp      |\n| [GPTQModel](./gptq)                       | 🔴                   | 🟢 | 🟢        | 🟢        | 🟢                                 | 🟢 | 🔴              | 2/3/4/8      | 🟢               | 🟢                          | 🟢                      | https://github.com/ModelCloud/GPTQModel        |\n| [AutoGPTQ](./gptq)                        | 🔴                   | 🔴              | 🟢        | 🟢        | 🔴                                 | 🔴              | 🔴              | 2/3/4/8      | 🟢               | 🟢                          | 🟢                      | https://github.com/AutoGPTQ/AutoGPTQ        |\n| [HIGGS](./higgs)                          | 🟢                   | 🔴              | 🟢        | 🔴        | 🔴                                 | 🔴              | 🟢              | 2/4          | 🔴               | 🟢                          | 🟢                      | https://github.com/HanGuo97/flute           |\n| [HQQ](./hqq)                              | 🟢                   | 🟢              | 🟢        | 🔴        | 🔴                                 | 🟢              | 🟢              | 1/8          | 🟢               | 🔴                          | 🟢                      | https://github.com/mobiusml/hqq/            |\n| [optimum-quanto](./quanto)                | 🟢                   | 🟢              | 🟢        | 🔴        | 🟢                                 | 🟢              | 🟢              | 2/4/8        | 🔴               | 🔴                          | 🟢                      | https://github.com/huggingface/optimum-quanto       |\n| [FBGEMM_FP8](./fbgemm_fp8)                | 🟢                   | 🔴              | 🟢        | 🔴        | 🔴                                 | 🔴              | 🔴              | 8            | 🔴               | 🟢                          | 🟢                      | https://github.com/pytorch/FBGEMM       |\n| [torchao](./torchao)                      | 🟢                   | 🟢               | 🟢        | 🔴        | 🟡 | 🟢              |                 | 4/8          |                  | 🟢🔴                        | 🟢                      | https://github.com/pytorch/ao       |\n| [VPTQ](./vptq)                            | 🔴                   | 🔴              |     🟢     | 🟡        | 🔴                                 | 🔴              | 🟢              | 1/8          | 🔴               | 🟢                          | 🟢                      | https://github.com/microsoft/VPTQ            |\n| [FINEGRAINED_FP8](./finegrained_fp8)      | 🟢                   | 🔴              | 🟢        | 🔴        | 🔴                                 | 🟢              | 🔴              | 8            | 🔴               | 🟢                          | 🟢                      |        |\n| [SpQR](./spqr)                            | 🔴                     |  🔴   | 🟢        | 🔴              |    🔴    | 🔴         |         🟢              | 3            |              🔴                     | 🟢           | 🟢                      | https://github.com/Vahe1994/SpQR/       |\n| [Quark](./quark)                          | 🔴                     | 🟢 | 🟢      | 🟢      | 🟢                   | 🟢       | ?               | 2/4/6/8/9/16 | 🔴                | 🔴                               | 🟢                       | https://quark.docs.amd.com/latest/                      |\n",
+      "path": "docs/source/en/quantization/overview.md",
+      "start": 25,
+      "end": 46,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": true,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/quantization/overview.md#L25-L46",
+      "score": 0.01639344,
+      "ranks": {
+        "vector": 1
+      },
+      "base_rank": 1,
+      "matched_terms": []
+    },
+    {
+      "id": "cdd7e44d14f9e25b",
+      "title": "Image processors",
+      "heading": "Fast image processors",
+      "text": "## Fast image processors\n\n[`BaseImageProcessorFast`] is based on [torchvision](https://pytorch.org/vision/stable/index.html) and is significantly faster, especially when processing on a GPU. This class can be used as a drop-in replacement for [`BaseImageProcessor`] if it's available for a model because it has the same design. Make sure [torchvision](https://pytorch.org/get-started/locally/#mac-installation) is installed, and set the `use_fast` parameter to `True`.\n\n```py\nfrom transformers import AutoImageProcessor\n\nprocessor = AutoImageProcessor.from_pretrained(\"facebook/detr-resnet-50\", use_fast=True)\n```\n\nControl which device processing is performed on with the `device` parameter. Processing is performed on the same device as the input by default if the inputs are tensors, otherwise they are processed on the CPU. The example below places the fast processor on a GPU.\n\n```py\nfrom torchvision.io import read_image\nfrom transformers import DetrImageProcessorFast\n\nimages = read_image(\"image.jpg\")\nprocessor = DetrImageProcessorFast.from_pretrained(\"facebook/detr-resnet-50\")\nimages_processed = processor(images, return_tensors=\"pt\", device=\"cuda\")\n```\n\n<details>\n<summary>Benchmarks</summary>\n\nThe benchmarks are obtained from an [AWS EC2 g5.2xlarge](https://aws.amazon.com/ec2/instance-types/g5/) instance with a NVIDIA A10G Tensor Core GPU.\n\n<div class=\"flex\">\n  <img src=\"https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/transformers/benchmark_results_full_pipeline_detr_fast_padded.png\" />\n</div>\n<div class=\"flex\">\n  <img src=\"https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/transformers/benchmark_results_full_pipeline_detr_fast_batched_compiled.png\" />\n</div>\n<div class=\"flex\">\n  <img src=\"https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/transformers/benchmark_results_full_pipeline_rt_detr_fast_single.png\" />\n</div>\n<div class=\"flex\">\n  <img src=\"https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/transformers/benchmark_results_full_pipeline_rt_detr_fast_batched.png\" />\n</div>\n</details>\n",
+      "path": "docs/source/en/image_processors.md",
+      "start": 93,
+      "end": 132,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/image_processors.md#L93-L132",
+      "score": 0.01612903,
+      "ranks": {
+        "vector": 2
+      },
+      "base_rank": 2,
+      "matched_terms": []
+    },
+    {
+      "id": "e07f5a64800ce1af",
+      "title": "Image processors",
+      "heading": "Preprocess",
+      "text": "```py\nfrom torchvision.transforms import RandomResizedCrop, ColorJitter, Compose\n\nsize = (\n    image_processor.size[\"shortest_edge\"]\n    if \"shortest_edge\" in image_processor.size\n    else (image_processor.size[\"height\"], image_processor.size[\"width\"])\n)\n_transforms = Compose([RandomResizedCrop(size), ColorJitter(brightness=0.5, hue=0.5)])\n```\n\nApply the transforms to the images and convert them to the RGB format. Then pass the augmented images to the image processor to return the pixel values.\n\nThe `do_resize` parameter is set to `False` because the images have already been resized in the augmentation step by [RandomResizedCrop](https://pytorch.org/vision/main/generated/torchvision.transforms.RandomResizedCrop.html). If you don't augment the images, then the image processor automatically resizes and normalizes the images with the `image_mean` and `image_std` values. These values are found in the preprocessor configuration file.\n\n```py\ndef transforms(examples):\n    images = [_transforms(img.convert(\"RGB\")) for img in examples[\"image\"]]\n    examples[\"pixel_values\"] = image_processor(images, do_resize=False, return_tensors=\"pt\")[\"pixel_values\"]\n    return examples\n```\n\nApply the combined augmentation and preprocessing function to the entire dataset on the fly with [`~datasets.Dataset.set_transform`].\n\n```py\ndataset.set_transform(transforms)\n```\n\nConvert the pixel values back into an image to see how the image has been augmented and preprocessed.\n\n```py\nimport numpy as np\nimport matplotlib.pyplot as plt\n\nimg = dataset[0][\"pixel_values\"]\nplt.imshow(img.permute(1, 2, 0))\n```\n\n<div class=\"flex gap-4\">\n  <div>\n    <img class=\"rounded-xl\" src=\"https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/vision-preprocess-tutorial.png\" />\n    <figcaption class=\"mt-2 text-center text-sm text-gray-500\">before</figcaption>\n  </div>\n  <div>\n    <img class=\"rounded-xl\" src=\"https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/preprocessed_image.png\" />\n    <figcaption class=\"mt-2 text-center text-sm text-gray-500\">after</figcaption>\n  </div>\n</div>\n",
+      "path": "docs/source/en/image_processors.md",
+      "start": 155,
+      "end": 203,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/image_processors.md#L155-L203",
+      "score": 0.01587302,
+      "ranks": {
+        "vector": 3
+      },
+      "base_rank": 3,
+      "matched_terms": []
+    },
+    {
+      "id": "e80ec7130f94d021",
+      "title": "GPU",
+      "heading": "Benchmarks",
+      "text": "<div class=\"flex justify-center\">\n    <img src=\"https://huggingface.co/datasets/ybelkada/documentation-images/resolve/main/llama-7b-inference-large-seqlen.png\"/>\n</div>\n",
+      "path": "docs/source/en/perf_infer_gpu_one.md",
+      "start": 292,
+      "end": 295,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/perf_infer_gpu_one.md#L292-L295",
+      "score": 0.015625,
+      "ranks": {
+        "vector": 4
+      },
+      "base_rank": 4,
+      "matched_terms": []
+    },
+    {
+      "id": "857c907fdf5cabd7",
+      "title": "Trainer",
+      "heading": "Accelerate",
+      "text": "## Accelerate\n\n[Accelerate](https://hf.co/docs/accelerate/index) is a library that simplifies training in distributed environments and across different hardware. Its integration with [`Trainer`] means [`Trainer`] supports distributed training frameworks like [Fully Sharded Data Parallel (FSDP)](https://pytorch.org/blog/introducing-pytorch-fully-sharded-data-parallel-api/) and [DeepSpeed](https://www.deepspeed.ai/).\n\n> [!TIP]\n> Learn more about FSDP sharding strategies, CPU offloading, and more with [`Trainer`] in the [Fully Sharded Data Parallel](./fsdp) guide.\n\nTo use Accelerate with [`Trainer`], run the [accelerate_config](https://hf.co/docs/accelerate/package_reference/cli#accelerate-config) command to configure your training environment. This command creates a `config_file.yaml` file that stores the configuration settings of your training environment and it's used whenever you launch your training script. Some example distributed training configurations are shown below.\n\n```yaml\ncompute_environment: LOCAL_MACHINE\ndistributed_type: MULTI_GPU\ndowncast_bf16: 'no'\ngpu_ids: all\nmachine_rank: 0 #change rank as per the node\nmain_process_ip: 192.168.20.1\nmain_process_port: 9898\nmain_training_function: main\nmixed_precision: fp16\nnum_machines: 2\nnum_processes: 8\nrdzv_backend: static\nsame_network: true\ntpu_env: []\ntpu_use_cluster: false\ntpu_use_sudo: false\nuse_cpu: false\n```\n\n```yaml\ncompute_environment: LOCAL_MACHINE\ndistributed_type: FSDP\ndowncast_bf16: 'no'\nfsdp_config:\n  fsdp_auto_wrap_policy: TRANSFORMER_BASED_WRAP\n  fsdp_backward_prefetch_policy: BACKWARD_PRE\n  fsdp_forward_prefetch: true\n  fsdp_offload_params: false\n  fsdp_sharding_strategy: 1\n  fsdp_state_dict_type: FULL_STATE_DICT\n  fsdp_sync_module_states: true\n  fsdp_transformer_layer_cls_to_wrap: BertLayer\n  fsdp_use_orig_params: true\nmachine_rank: 0\nmain_training_function: main\nmixed_precision: bf16\nnum_machines: 1\nnum_processes: 2\nrdzv_backend: static\nsame_network: true\ntpu_env: []\ntpu_use_cluster: false\ntpu_use_sudo: false\nuse_cpu: false\n```\n",
+      "path": "docs/source/en/trainer.md",
+      "start": 235,
+      "end": 296,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/trainer.md#L235-L296",
+      "score": 0.01538462,
+      "ranks": {
+        "vector": 5
+      },
+      "base_rank": 5,
+      "matched_terms": []
+    }
+  ],
+  "ranking": {
+    "policy": "explicit_terms_v1",
+    "status": "skipped_no_terms",
+    "terms": [],
+    "candidate_count": 20,
+    "cutoff": 5,
+    "warning": "Exact term coverage is not semantic support; scores retain their original meaning."
+  },
+  "retrieval_query": "帮我预测下一周的股票价格。",
+  "rewrite": {
+    "status": "disabled",
+    "search_query": null,
+    "cache_hit": false,
+    "usage": null,
+    "model_calls": 0,
+    "warning": null
+  },
+  "run_id": "bedf96befeaa41a18b49e1bae642cbf4",
+  "answer": "适用范围与证据缺口：\n- 证据仅包含 Transformers v4.57.1 的量化支持、图像处理器、图像预处理、GPU 基准和 Trainer/Accelerate 配置，未包含股票数据获取、时间序列建模或价格预测方法。\n- 证据未提供任何可直接调用的股票预测接口、模型、数据集或 Python 示例。\n- 无法依据当前证据推断下周股价，否则会引入外部知识或猜测。",
+  "citations": [],
+  "usage": {
+    "prompt_tokens": 3917,
+    "completion_tokens": 274,
+    "total_tokens": 4191
+  },
+  "status": "insufficient_evidence",
+  "warning": null,
+  "model": "qwen3.8-flash",
+  "generation_usage": {
+    "prompt_tokens": 3917,
+    "total_tokens": 4191,
+    "completion_tokens": 274,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "text_tokens": 3917
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 169,
+      "text_tokens": 274
+    }
+  },
+  "model_error": null,
+  "model_calls": 1,
+  "requested_backend": "hybrid_terms",
+  "corpus_sha256": "9797b87067e43a08e69201e226b270a2a0671772249e69490ba9b6b14554a34a",
+  "generation_prompt_version": "grounded-claims-v2",
+  "claims": [],
+  "limitations": [
+    "证据仅包含 Transformers v4.57.1 的量化支持、图像处理器、图像预处理、GPU 基准和 Trainer/Accelerate 配置，未包含股票数据获取、时间序列建模或价格预测方法。",
+    "证据未提供任何可直接调用的股票预测接口、模型、数据集或 Python 示例。",
+    "无法依据当前证据推断下周股价，否则会引入外部知识或猜测。"
+  ],
+  "insufficient_evidence": true,
+  "elapsed_seconds": 4.015
+}

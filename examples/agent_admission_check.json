@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-01",
+  "type": "offline_evidence_admission_check",
+  "source_budget_policy": "whole_fragments_v2",
+  "model_api_calls": 0,
+  "not_answer_quality": true,
+  "rows": [
+    {
+      "case_id": "user-03",
+      "source_ids": [
+        "955e40266061ca8a",
+        "029bc4766a96dbbd",
+        "be1bc349e3c2b81d",
+        "ce7f21a1f08a6e9e",
+        "1d35db55d9098ac9"
+      ],
+      "source_chars": 14048,
+      "source_exclusions": [],
+      "long_api_admitted": true
+    },
+    {
+      "case_id": "user-04",
+      "source_ids": [
+        "a96b38bc4c0c4623",
+        "eafc5e7ac4d5c24f",
+        "4c786d9d945864f5",
+        "87dbe47ca7bbd5be",
+        "5fbdafbf94a5a43e"
+      ],
+      "source_chars": 13484,
+      "source_exclusions": [],
+      "long_api_admitted": false
+    }
+  ]
+}

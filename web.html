@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DocPilot · Transformers 中文文档助手</title>
+<style>body{font:16px/1.7 system-ui,sans-serif;max-width:960px;margin:40px auto;padding:0 24px;background:#f5f7fb;color:#182238}textarea{box-sizing:border-box;width:100%;padding:14px;font:inherit;border:1px solid #bcc8db;border-radius:10px}button{padding:10px 20px;background:#235ddd;color:white;border:0;border-radius:8px;cursor:pointer;margin:12px 0}button:disabled{opacity:.5}article{background:white;border:1px solid #dce3ef;border-radius:10px;padding:18px;margin:16px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere}small{color:#52627a}a{color:#235ddd}label{margin-left:18px}.claim{border-top:1px solid #e6ebf3;padding:12px 0}.claim:first-of-type{border-top:0}.claim-text{white-space:pre-wrap;overflow-wrap:anywhere;margin:0}.citations a{margin-right:10px;font-size:14px}.source:target{outline:3px solid #91b4ff}.limitations{background:#fff7e8;padding:12px;border-radius:8px}#answer pre{font:inherit}.run-link{font-size:14px}</style>
+<h1>DocPilot</h1><p>Transformers 中文文档助手 · 固定快照 v4.57.1</p>
+<p><a href="/review">进入证据审核与评测</a></p>
+<p>输入中文问题，查看官方原文与来源。英文查询改写首次最多调用一次模型，生成回答另调用一次；默认只在本地检索。</p>
+<textarea id="query" rows="3">批量处理不同长度的文本时，如何填充和截断？</textarea>
+<label for="backend">检索方式：</label><select id="backend"><option value="bm25">关键词检索</option><option value="vector">多语言向量检索（本地 CPU）</option><option value="hybrid">融合检索（关键词＋向量）</option><option value="hybrid_terms">融合检索＋英文词覆盖排序（实验）</option><option value="hybrid_bilingual">中文术语增强融合检索</option></select>
+<button id="submit">查找依据</button><label><input type="checkbox" id="generate">调用模型生成中文回答</label>
+<label><input type="checkbox" id="rewrite">用模型改写英文检索词</label>
+<label><input type="checkbox" id="agent">有界Agent问答（最多3次千问请求）</label>
+<label for="agent-policy">Agent流程：</label><select id="agent-policy" disabled><option value="native">原生工具调用（基线）</option><option value="evidence">证据清单与缺口路由（实验）</option></select>
+<div id="status" role="status" aria-live="polite"></div><div id="answer"></div><div id="results"></div>
+<script src="/web.js"></script></html>

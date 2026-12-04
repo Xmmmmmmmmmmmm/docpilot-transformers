@@ -1,0 +1,21 @@
+name: Reproducible issue
+description: Report a retrieval, citation or runtime issue without sharing credentials.
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Question and observed behavior
+      description: Include a non-private question, retrieval backend and expected behavior. Never include API keys.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction and source evidence
+      description: Version, command, sanitized error code and relevant official source lines. State whether this was a saved replay or a live request.
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: OS and Python version

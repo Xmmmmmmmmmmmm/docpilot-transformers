@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-01",
+  "type": "live_provider_cross_process_recovery",
+  "run_id": "7c2d96864599412f9e9f1db1f30c5762",
+  "max_model_calls": 3,
+  "query": "请先调用 search_docs 工具检索 padding truncation max_length，核对后用中文说明批量文本如何填充到批内最长并设置截断。首次检索不算这次工具核对。",
+  "status": "passed",
+  "phases": [
+    {
+      "phase": "start",
+      "pid": 19012,
+      "wall_seconds": 2.716,
+      "status": "agent_paused",
+      "model_calls": 1,
+      "counters": {
+        "model_calls": 1,
+        "searches": 2,
+        "reads": 0,
+        "tool_rejections": 0
+      },
+      "usage": {
+        "prompt_tokens": 3199,
+        "completion_tokens": 28,
+        "total_tokens": 3227
+      }
+    },
+    {
+      "phase": "resume",
+      "pid": 62856,
+      "wall_seconds": 5.449,
+      "status": "generated",
+      "model_calls": 2,
+      "counters": {
+        "model_calls": 2,
+        "searches": 2,
+        "reads": 0,
+        "tool_rejections": 0
+      },
+      "usage": {
+        "prompt_tokens": 8744,
+        "completion_tokens": 463,
+        "total_tokens": 9207
+      }
+    },
+    {
+      "phase": "repeat_completed",
+      "pid": 58364,
+      "wall_seconds": 1.432,
+      "status": "generated",
+      "model_calls": 2,
+      "counters": {
+        "model_calls": 2,
+        "searches": 2,
+        "reads": 0,
+        "tool_rejections": 0
+      },
+      "usage": {
+        "prompt_tokens": 8744,
+        "completion_tokens": 463,
+        "total_tokens": 9207
+      }
+    }
+  ],
+  "automatic_retry": false,
+  "completed_resume_no_new_calls": true,
+  "cumulative_model_calls": 2,
+  "usage": {
+    "prompt_tokens": 8744,
+    "completion_tokens": 463,
+    "total_tokens": 9207
+  },
+  "search_count_preserved": true,
+  "different_processes": true,
+  "final_run_sha256": "e8c674de10b2a3af0e49fde2d776dc93ac77b5e150801ed37841e6b2e03fffa0"
+}

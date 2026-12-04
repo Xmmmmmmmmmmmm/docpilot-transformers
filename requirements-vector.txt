@@ -1,0 +1,4 @@
+# CPU-only embedding inference; no PyTorch, GPU or paid API required.
+numpy==2.3.5
+onnxruntime==1.23.2
+tokenizers==0.22.1

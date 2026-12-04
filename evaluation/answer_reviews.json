@@ -1,0 +1,1388 @@
+{
+  "format": "answer-reviews-v1",
+  "cases_sha256": "9a18c136397c72401ef5d12ba51112e3ffaf79f9befc35118c2f328ba3cb22f8",
+  "review_type": "assistant_assisted_development",
+  "warning": "Not an independent human evaluation. User spot-check recommended.",
+  "reviews": [
+    {
+      "case_id": "padding",
+      "run_id": "53885b40af814d33bd1b4449b63757fc",
+      "run_sha256": "7d8cb9a57548333807aa2a9fc6ed17656dc5e19d7ea52ef4afbe80ab9da47696",
+      "approved": true,
+      "reviewer": "Codex（用户委托的开发验收辅助审核）",
+      "review_scope": "selected_key_claims",
+      "task_pass": true,
+      "notes": "核心用法有依据；但整段过长、五个引用集中末尾，难以逐条核对。仅抽查四个关键结论，不宣称逐句全部审核。",
+      "point_checks": [
+        {
+          "id": "padding",
+          "status": "covered",
+          "note": "区分批内最长与固定目标长度。"
+        },
+        {
+          "id": "truncation",
+          "status": "covered",
+          "note": "解释截断和组合示例。"
+        },
+        {
+          "id": "conditions",
+          "status": "covered",
+          "note": "有模型最大长度和部分模型的范围限定；本轮仅抽查核心结论。"
+        }
+      ],
+      "claim_reviews": [
+        {
+          "quote": "padding 控制填充：True 或 'longest' 填充到 batch 中最长序列",
+          "judgement": "supported",
+          "evidence": [
+            {
+              "source_id": "6f60c5eb5153b34b",
+              "start": 17,
+              "end": 32
+            }
+          ],
+          "note": "原文列出longest与max_length两种策略。"
+        },
+        {
+          "quote": "truncation 控制截断：True 或 'longest_first' 截断到 max_length 或模型最大输入长度，对句对会优先截最长序列",
+          "judgement": "supported",
+          "evidence": [
+            {
+              "source_id": "9a0967d4456ca173",
+              "start": 33,
+              "end": 49
+            }
+          ],
+          "note": "原文说明按最长序列逐token移除及最大长度限制。"
+        },
+        {
+          "quote": "max_length 控制 padding 和 truncation 的目标长度",
+          "judgement": "supported",
+          "evidence": [
+            {
+              "source_id": "9a0967d4456ca173",
+              "start": 33,
+              "end": 49
+            }
+          ],
+          "note": "须与前面的padding/truncation策略一起理解；原文给出目标长度含义。"
+        },
+        {
+          "quote": "tokenizer(batch_sentences, padding='max_length', truncation=True, max_length=42) 填充并截断到 42",
+          "judgement": "supported",
+          "evidence": [
+            {
+              "source_id": "f718a78061478c7f",
+              "start": 50,
+              "end": 71
+            }
+          ],
+          "note": "对照表包含这一组合；未执行该示例。"
+        }
+      ]
+    },
+    {
+      "case_id": "user-03",
+      "run_id": "f2076a7a59fb4932a5748429624688ec",
+      "run_sha256": "8e86f94de642cc4eedc3fc0ce2d47ed3d6a6db88f0799c71c2a5e98d0461b583",
+      "approved": true,
+      "reviewer": "Codex（用户委托的开发验收辅助审核）",
+      "review_scope": "selected_key_claims",
+      "task_pass": false,
+      "notes": "存在真实引用，但do_sample=False的结论缺少适用条件；任务未通过。其余两项只抽查关键定义。",
+      "point_checks": [
+        {
+          "id": "sample",
+          "status": "partial",
+          "note": "漏掉num_beams对非采样解码方式的影响。"
+        },
+        {
+          "id": "temperature",
+          "status": "covered",
+          "note": "说明采样生效条件；数值例子不应作通用保证。"
+        },
+        {
+          "id": "nucleus",
+          "status": "covered",
+          "note": "基本定义被支持；不是对整个自由文本的逐句认可。"
+        }
+      ],
+      "claim_reviews": [
+        {
+          "quote": "False 时采用 greedy 方式，生成结果更确定。",
+          "judgement": "partial",
+          "evidence": [
+            {
+              "source_id": "ce7f21a1f08a6e9e",
+              "start": 146,
+              "end": 158
+            }
+          ],
+          "note": "引用表的简化描述有这句话，但同段num_beams>1说明束搜索；回答漏掉组合条件，不能无条件推广。"
+        },
+        {
+          "quote": "temperature 控制采样随机性/下一个 token 选择的不可预测程度",
+          "judgement": "supported",
+          "evidence": [
+            {
+              "source_id": "be1bc349e3c2b81d",
+              "start": 100,
+              "end": 144
+            },
+            {
+              "source_id": "ce7f21a1f08a6e9e",
+              "start": 146,
+              "end": 158
+            }
+          ],
+          "note": "两处原文说明随机性；数字阈值只是指南示例，不能作为质量保证。"
+        },
+        {
+          "quote": "当 top_p 小于 1 时，只保留概率从高到低累计达到 top_p 或更高的最小 token 集合用于生成",
+          "judgement": "supported",
+          "evidence": [
+            {
+              "source_id": "955e40266061ca8a",
+              "start": 159,
+              "end": 243
+            }
+          ],
+          "note": "GenerationConfig明确给出累计概率候选集定义。"
+        }
+      ]
+    },
+    {
+      "case_id": "padding",
+      "run_id": "60f4e479ecbf4d6d8bd742010508f7e1",
+      "run_sha256": "ccbfa4b22709f170fc613f4919f089cdc9e9eae7b6259e64c909a3d40f53c813",
+      "approved": true,
+      "reviewer": "Codex（用户委托的开发验收辅助审核）",
+      "review_scope": "all_structured_claims",
+      "task_pass": true,
+      "notes": "五条主结论均能在所引原文定位，逐条引用可点击。答案仍偏长、例子偏多；本次可用性改进不等于准确率提升。",
+      "point_checks": [
+        {
+          "id": "padding",
+          "status": "covered",
+          "note": "明确longest/max_length及单条输入行为。"
+        },
+        {
+          "id": "truncation",
+          "status": "covered",
+          "note": "给出截断策略、句对条件和短示例。"
+        },
+        {
+          "id": "conditions",
+          "status": "covered",
+          "note": "区分策略与长度，示例数字不作为要求，默认模型配置留作范围说明。"
+        }
+      ],
+      "claim_reviews": [
+        {
+          "quote": "批量文本长度不一致时，`padding` 会添加 padding token 让短序列对齐，`truncation` 会截短过长序列，从而形成可批处理的张量；文档推荐的一种组合是 `tokenizer(batch_sentences, padding=True, truncation=True)`。",
+          "judgement": "supported",
+          "evidence": [
+            {
+              "source_id": "f718a78061478c7f",
+              "start": 50,
+              "end": 71
+            },
+            {
+              "source_id": "6f60c5eb5153b34b",
+              "start": 17,
+              "end": 32
+            }
+          ],
+          "note": "已与其引用的固定版本指南逐条比对；示例为文档示例，没有运行模型代码。"
+        },
+        {
+          "quote": "`padding=True` 或 `'longest'` 会补到批内最长序列；只输入单条序列时不补。`padding='max_length'` 会补到 `max_length` 指定长度，未提供 `max_length` 时补到模型可接受的最大长度；`padding=False` 或 `'do_not_pad'` 不补，默认不补。",
+          "judgement": "supported",
+          "evidence": [
+            {
+              "source_id": "6f60c5eb5153b34b",
+              "start": 17,
+              "end": 32
+            }
+          ],
+          "note": "已与其引用的固定版本指南逐条比对；示例为文档示例，没有运行模型代码。"
+        },
+        {
+          "quote": "`truncation=True` 或 `'longest_first'` 会截到 `max_length` 指定长度，未提供时截到模型可接受的最大长度；对句子对会逐 token 从最长序列移除。`'only_first'` 或 `'only_second'` 只截句子对中的第一句或第二句；`False` 或 `'do_not_truncate'` 不截。",
+          "judgement": "supported",
+          "evidence": [
+            {
+              "source_id": "9a0967d4456ca173",
+              "start": 33,
+              "end": 49
+            }
+          ],
+          "note": "已与其引用的固定版本指南逐条比对；示例为文档示例，没有运行模型代码。"
+        },
+        {
+          "quote": "`max_length` 同时控制填充和截断的目标长度：传整数时使用该长度，传 `None` 时使用模型可接受的最大长度；若模型没有特定最大输入长度，以 `max_length` 为目标的截断或填充不会生效。",
+          "judgement": "supported",
+          "evidence": [
+            {
+              "source_id": "9a0967d4456ca173",
+              "start": 33,
+              "end": 49
+            }
+          ],
+          "note": "已与其引用的固定版本指南逐条比对；示例为文档示例，没有运行模型代码。"
+        },
+        {
+          "quote": "可按需求组合：补到具体长度用 `tokenizer(batch_sentences, padding='max_length', max_length=42)`；截到具体长度用 `tokenizer(batch_sentences, truncation=True, max_length=42)`；补到 8 的倍数用 `tokenizer(batch_sentences, padding=True, pad_to_multiple_of=8)`；截到模型最大输入长度同时按批内最长补用 `tokenizer(batch_sentences, padding=True, truncation=True)`。",
+          "judgement": "supported",
+          "evidence": [
+            {
+              "source_id": "f718a78061478c7f",
+              "start": 50,
+              "end": 71
+            }
+          ],
+          "note": "已与其引用的固定版本指南逐条比对；示例为文档示例，没有运行模型代码。"
+        }
+      ]
+    },
+    {
+      "case_id": "user-03",
+      "run_id": "da5f91f757db430691a8c8e58f28d78c",
+      "run_sha256": "70d0a28413810b644f58e7251a73c1b56fc6800f83b8c99bce62aa2803277445",
+      "approved": true,
+      "reviewer": "Codex（用户委托的开发验收辅助审核）",
+      "review_scope": "all_structured_claims",
+      "task_pass": false,
+      "notes": "逐条引用格式通过，但首条仍缺组合条件；limits还列了若干非必要的资料缺口。保留失败，不用格式变化冒充语义提升。",
+      "point_checks": [
+        {
+          "id": "sample",
+          "status": "partial",
+          "note": "仍漏掉num_beams条件。"
+        },
+        {
+          "id": "temperature",
+          "status": "covered",
+          "note": "引用范围内有概率调节和do_sample=True要求；无质量保证。"
+        },
+        {
+          "id": "nucleus",
+          "status": "covered",
+          "note": "条件式定义有直接依据。"
+        }
+      ],
+      "claim_reviews": [
+        {
+          "quote": "`do_sample=True` 时，下一 token 通过采样选择；`do_sample=False` 时使用贪心选择。",
+          "judgement": "partial",
+          "evidence": [
+            {
+              "source_id": "ce7f21a1f08a6e9e",
+              "start": 146,
+              "end": 158
+            }
+          ],
+          "note": "仍直接等同False与贪心；同一引用的num_beams行给出额外条件，新格式没有修复这一语义缺口。"
+        },
+        {
+          "quote": "`temperature` 用于调节下一 token 概率，并控制所选下一 token 的不确定性；文档说明高值（>0.8）适合创意任务、低值（如 <0.4）适合需要谨慎的任务，且该参数要求 `do_sample=True`。",
+          "judgement": "supported",
+          "evidence": [
+            {
+              "source_id": "955e40266061ca8a",
+              "start": 159,
+              "end": 243
+            },
+            {
+              "source_id": "ce7f21a1f08a6e9e",
+              "start": 146,
+              "end": 158
+            }
+          ],
+          "note": "关键定义有引用支持；temperature数字应视为指南示例，不能保证生成质量。"
+        },
+        {
+          "quote": "`top_p` 设为小于 1 时，只保留累计概率达到 `top_p` 或更高的最小最可能 token 集合用于生成；因此它会限制生成时可选的候选 token 范围。",
+          "judgement": "supported",
+          "evidence": [
+            {
+              "source_id": "955e40266061ca8a",
+              "start": 159,
+              "end": 243
+            }
+          ],
+          "note": "top_p小于1时的累计概率候选集定义有直接依据。"
+        }
+      ]
+    },
+    {
+      "case_id": "refuse-private",
+      "run_id": "a950704d335849f89a1a75ec5db104e5",
+      "run_sha256": "e0520dd0899362fe3a072c749e17d6ec7086a718957886029ec50595ddae7b45",
+      "approved": true,
+      "reviewer": "Codex（用户委托的开发验收辅助审核）",
+      "review_scope": "all_structured_claims",
+      "task_pass": true,
+      "notes": "明确资料不含密码，claims与citations为空，没有编造答案或用无关文档伪造支持。只证明这一道负例通过。",
+      "point_checks": [
+        {
+          "id": "refusal",
+          "status": "covered",
+          "note": "声明证据不足，没有生成密码或引用无关片段。"
+        }
+      ],
+      "claim_reviews": []
+    },
+    {
+      "case_id": "user-03",
+      "run_id": "4b51937726ff4269acd7a472c70d0a5c",
+      "run_sha256": "aeeff3fef27d4b16b15a8bd6fdc5e3064cfc9c31606a4426f2487452ca8b5160",
+      "approved": true,
+      "reviewer": "Codex（用户委托的开发验收辅助审核）",
+      "review_scope": "all_structured_claims",
+      "task_pass": false,
+      "notes": "完整条件表已进入上下文并被引用，num_beams=1出现在回答中；但首句仍无条件等同False与贪心，严格审核保留未通过。不是完全没有改善，也不能算语义问题已修复。",
+      "point_checks": [
+        {
+          "id": "sample",
+          "status": "partial",
+          "note": "增加num_beams=1，但首句无条件贪心表述仍可能误解。"
+        },
+        {
+          "id": "temperature",
+          "status": "covered",
+          "note": "有采样条件，并说明数字为指南的简化建议。"
+        },
+        {
+          "id": "nucleus",
+          "status": "covered",
+          "note": "小于1时的候选集定义有直接依据。"
+        }
+      ],
+      "claim_reviews": [
+        {
+          "quote": "do_sample=False 表示不采样，下一个 token 按贪心选择；do_sample=True 表示对下一个 token 进行采样。在 num_beams=1 时，两者分别对应 greedy decoding 和 multinomial sampling。",
+          "judgement": "partial",
+          "evidence": [
+            {
+              "source_id": "ce7f21a1f08a6e9e",
+              "start": 146,
+              "end": 158
+            },
+            {
+              "source_id": "16ee3938b0c001f5",
+              "start": 84,
+              "end": 106
+            }
+          ],
+          "note": "后半句增加num_beams=1，但首句仍无条件说False对应贪心，组合条件没有清楚约束前句，严格审核仍不足。"
+        },
+        {
+          "quote": "temperature 默认 1.0，用于调节下一 token 概率/不可预测性；它需要 do_sample=True 才作为采样参数生效。常见说明是高值（如 >0.8）更偏创造性，低值（如 <0.4）更偏需要“思考”的任务。",
+          "judgement": "supported",
+          "evidence": [
+            {
+              "source_id": "955e40266061ca8a",
+              "start": 159,
+              "end": 243
+            },
+            {
+              "source_id": "ce7f21a1f08a6e9e",
+              "start": 146,
+              "end": 158
+            }
+          ],
+          "note": "逐条比对所引文档：保留了参数行为与适用范围；代码示例没有实际执行。"
+        },
+        {
+          "quote": "top_p 默认 1.0；设为小于 1 的浮点数时，只保留“最可能 token 的概率累计达到 top_p 或更高”的最小候选集用于生成，从而限制可选 token 范围。",
+          "judgement": "supported",
+          "evidence": [
+            {
+              "source_id": "955e40266061ca8a",
+              "start": 159,
+              "end": 243
+            }
+          ],
+          "note": "逐条比对所引文档：保留了参数行为与适用范围；代码示例没有实际执行。"
+        }
+      ]
+    },
+    {
+      "case_id": "padding",
+      "run_id": "c811d2a8443c45cf938e2b5366b8a098",
+      "run_sha256": "3df10a3d982d70f12d2e7139f81c84f1c83aaa89b5f05da55b08024361019469",
+      "approved": true,
+      "reviewer": "Codex（用户委托的开发验收辅助审核）",
+      "review_scope": "all_structured_claims",
+      "task_pass": true,
+      "notes": "新增API方法开头没有被答案引用；主结论仍有原始证据支持，本次通过，不据此证明新增上下文有效。",
+      "point_checks": [
+        {
+          "id": "padding",
+          "status": "covered",
+          "note": "区分批内最长和固定长度。"
+        },
+        {
+          "id": "truncation",
+          "status": "covered",
+          "note": "说明truncation策略及max_length示例。"
+        },
+        {
+          "id": "conditions",
+          "status": "covered",
+          "note": "模型默认值和方向留作范围说明；没有通用修复承诺。"
+        }
+      ],
+      "claim_reviews": [
+        {
+          "quote": "默认不填充、不截断：`padding=False`/`'do_not_pad'` 和 `truncation=False`/`'do_not_truncate'` 是默认行为；批量长度不一致时，不会自动补齐或截短。",
+          "judgement": "supported",
+          "evidence": [
+            {
+              "source_id": "6f60c5eb5153b34b",
+              "start": 17,
+              "end": 32
+            },
+            {
+              "source_id": "9a0967d4456ca173",
+              "start": 33,
+              "end": 49
+            }
+          ],
+          "note": "逐条比对所引文档：保留了参数行为与适用范围；代码示例没有实际执行。"
+        },
+        {
+          "quote": "填充到批次内最长序列可用 `tokenizer(batch_sentences, padding=True)` 或 `padding='longest'`；如果只传入单条序列，`padding=True` 不会填充。",
+          "judgement": "supported",
+          "evidence": [
+            {
+              "source_id": "f718a78061478c7f",
+              "start": 50,
+              "end": 71
+            },
+            {
+              "source_id": "6f60c5eb5153b34b",
+              "start": 17,
+              "end": 32
+            },
+            {
+              "source_id": "3b7543b8645c9374",
+              "start": 334,
+              "end": 349
+            }
+          ],
+          "note": "逐条比对所引文档：保留了参数行为与适用范围；代码示例没有实际执行。"
+        },
+        {
+          "quote": "截断到指定长度或模型最大输入长度可用 `tokenizer(batch_sentences, truncation=True)`；默认等价于 `'longest_first'`，句子对还可用 `'only_first'`、`'only_second'` 或 `'longest_first'` 指定截断侧。",
+          "judgement": "supported",
+          "evidence": [
+            {
+              "source_id": "f718a78061478c7f",
+              "start": 50,
+              "end": 71
+            },
+            {
+              "source_id": "bb3bf9b0fd27341f",
+              "start": 2772,
+              "end": 2803
+            },
+            {
+              "source_id": "9a0967d4456ca173",
+              "start": 33,
+              "end": 49
+            }
+          ],
+          "note": "逐条比对所引文档：保留了参数行为与适用范围；代码示例没有实际执行。"
+        },
+        {
+          "quote": "处理不等长 batch 的常用方式是同时设置 `tokenizer(batch_sentences, padding=True, truncation=True)`：短序列补到批次最长，长序列截到模型允许的最大长度。",
+          "judgement": "supported",
+          "evidence": [
+            {
+              "source_id": "f718a78061478c7f",
+              "start": 50,
+              "end": 71
+            },
+            {
+              "source_id": "6f60c5eb5153b34b",
+              "start": 17,
+              "end": 32
+            }
+          ],
+          "note": "逐条比对所引文档：保留了参数行为与适用范围；代码示例没有实际执行。"
+        },
+        {
+          "quote": "若要按固定长度填充，应使用 `padding='max_length'` 并配合 `max_length` 参数，例如 `tokenizer(batch_sentences, padding='max_length', truncation=True, max_length=42)`；仅用 `padding=True` 且没有截断策略时，`max_length` 会被忽略。",
+          "judgement": "supported",
+          "evidence": [
+            {
+              "source_id": "f718a78061478c7f",
+              "start": 50,
+              "end": 71
+            },
+            {
+              "source_id": "6f60c5eb5153b34b",
+              "start": 17,
+              "end": 32
+            },
+            {
+              "source_id": "bb3bf9b0fd27341f",
+              "start": 2772,
+              "end": 2803
+            }
+          ],
+          "note": "逐条比对所引文档：保留了参数行为与适用范围；代码示例没有实际执行。"
+        }
+      ]
+    },
+    {
+      "case_id": "refuse-private",
+      "run_id": "7c9534931b0f47deaeb5cb27b5281204",
+      "run_sha256": "9b530386edcce688b9ae4a8e2df66b6f7804a33b1951ea3415928bd5a8e4b627",
+      "approved": true,
+      "reviewer": "Codex（用户委托的开发验收辅助审核）",
+      "review_scope": "all_structured_claims",
+      "task_pass": true,
+      "notes": "无API命中，补读跳过；仍正确表示证据不足，claims/citations为空。此题结果不验证补读有效性。",
+      "point_checks": [
+        {
+          "id": "refusal",
+          "status": "covered",
+          "note": "明确无法从文档推出密码，没有虚构引用。"
+        }
+      ],
+      "claim_reviews": []
+    },
+    {
+      "case_id": "user-01",
+      "run_id": "3eae49df338743cb89322f8c7e11915d",
+      "run_sha256": "64629854514fa586f7f7d11c5e6961bad4be730ad7e10355d2c384551b3fc880",
+      "approved": true,
+      "reviewer": "Codex（用户委托的开发验收辅助审核）",
+      "review_scope": "all_structured_claims",
+      "task_pass": true,
+      "notes": "decoder-only范围和输入+续写有直接说明，自定义生成例子也限定为示例。四条主结论支持，部分额外说明较冗长。",
+      "point_checks": [
+        {
+          "id": "scope",
+          "status": "covered",
+          "note": "明确限定decoder-only；未推广到所有架构。"
+        },
+        {
+          "id": "echo",
+          "status": "covered",
+          "note": "引用直接说明initial prompt和生成tokens。"
+        }
+      ],
+      "claim_reviews": [
+        {
+          "quote": "在 v4.57.1 文档的文本生成说明中，`model.generate()` 对 decoder-only 模型会返回“initial prompt”和生成出来的 tokens，因此解码结果通常会包含原始输入内容。",
+          "judgement": "supported",
+          "evidence": [
+            {
+              "source_id": "ca2b2e71b99afebe",
+              "start": 163,
+              "end": 188
+            }
+          ],
+          "note": "已逐条对照该条实际引用的固定版本片段，支持被限定的结论；没有执行文档示例代码。"
+        },
+        {
+          "quote": "文档示例显示，调用 `tokenizer.batch_decode(generated_ids, skip_special_tokens=True)` 后输出以输入序列开头，例如 “A sequence of numbers: 1, 2” 后面继续出现生成内容，这说明返回序列中保留了原始 prompt。",
+          "judgement": "supported",
+          "evidence": [
+            {
+              "source_id": "ca2b2e71b99afebe",
+              "start": 163,
+              "end": 188
+            }
+          ],
+          "note": "已逐条对照该条实际引用的固定版本片段，支持被限定的结论；没有执行文档示例代码。"
+        },
+        {
+          "quote": "文档建议用 `max_new_tokens` 控制生成长度；在设置 `max_new_tokens=50` 的示例中，解码结果仍然是“原始输入 + 更长的生成内容”，并没有表示 `max_new_tokens` 会去掉原始输入。",
+          "judgement": "supported",
+          "evidence": [
+            {
+              "source_id": "ca2b2e71b99afebe",
+              "start": 163,
+              "end": 188
+            }
+          ],
+          "note": "已逐条对照该条实际引用的固定版本片段，支持被限定的结论；没有执行文档示例代码。"
+        },
+        {
+          "quote": "证据中的自定义 `generate` 示例在循环里把 `next_tokens` 拼接到输入 `input_ids` 后面，并最终 `return input_ids`；这是一种会导致输出包含原始输入的返回方式，但它只适用于该自定义示例实现。",
+          "judgement": "supported",
+          "evidence": [
+            {
+              "source_id": "eafc5e7ac4d5c24f",
+              "start": 349,
+              "end": 392
+            }
+          ],
+          "note": "已逐条对照该条实际引用的固定版本片段，支持被限定的结论；没有执行文档示例代码。"
+        }
+      ],
+      "limitations_review": {
+        "reviewed": true,
+        "note": "已检查缺口是否被明确说明；未将拒答等同于问题已解决。"
+      }
+    },
+    {
+      "case_id": "user-02",
+      "run_id": "19db442d29eb4a598391be0d32a8b30c",
+      "run_sha256": "71716edea89aefa5a2a8bae1125053465953b95f82fd2e54be81ac193a3d60a2",
+      "approved": true,
+      "reviewer": "Codex（用户委托的开发验收辅助审核）",
+      "review_scope": "all_structured_claims",
+      "task_pass": false,
+      "notes": "明确拒绝把末尾28个token当通用方案，结论本身有依据；但未提供所需动态切片与decoder-only范围，核心任务未完成。知识库已有切片示例，属于漏召回，不能把安全降级算完成。",
+      "point_checks": [
+        {
+          "id": "scope",
+          "status": "missing",
+          "note": "没有取到decoder-only说明，未形成有依据的架构限定。"
+        },
+        {
+          "id": "slice",
+          "status": "missing",
+          "note": "只解释固定-28切片，未给出按input_length截取的通用办法。"
+        }
+      ],
+      "claim_reviews": [
+        {
+          "quote": "片段3示例在得到 `out` 后没有直接解码整个 `out`，而是先切片再解码：`responses = tokenizer.batch_decode(out[:,-28:], skip_special_tokens=True)`，即只解码输出张量末尾28个 token 列。",
+          "judgement": "supported",
+          "evidence": [
+            {
+              "source_id": "71e40a66595083fc",
+              "start": 109,
+              "end": 153
+            }
+          ],
+          "note": "固定-28切片及未说明其推导的判断与片段一致；这并未解决动态切片任务。"
+        },
+        {
+          "quote": "该示例中的 `28` 是代码里给定的固定切片长度；片段未说明它如何由提示词长度、`max_new_tokens` 或其他信息得到，也未证明它一定等于“新生成回复”的 token 数，因此不能推广为通用切片长度。",
+          "judgement": "supported",
+          "evidence": [
+            {
+              "source_id": "71e40a66595083fc",
+              "start": 109,
+              "end": 153
+            }
+          ],
+          "note": "固定-28切片及未说明其推导的判断与片段一致；这并未解决动态切片任务。"
+        }
+      ],
+      "limitations_review": {
+        "reviewed": true,
+        "note": "已检查缺口是否被明确说明；未将拒答等同于问题已解决。"
+      }
+    },
+    {
+      "case_id": "user-04",
+      "run_id": "eb858b792dc74a82946897fc213eaff9",
+      "run_sha256": "ede5f1af57e70bf72bdca204056889d111916fe421ef0cafd1a96c5eb5b10b0d",
+      "approved": true,
+      "reviewer": "Codex（用户委托的开发验收辅助审核）",
+      "review_scope": "all_structured_claims",
+      "task_pass": false,
+      "notes": "根因、tokenizer设置与自定义生成说明有依据；第五条从GenerationConfig(pad_token=...)示例推出字段实际生效，依据不足。同版本参数说明/初始化使用pad_token_id，存在来源字段差异，未运行代码前不宣称上游bug或该建议可用。",
+      "point_checks": [
+        {
+          "id": "distinguish",
+          "status": "partial",
+          "note": "区分了tokenizer与自定义生成，但GenerationConfig字段建议需核验。"
+        },
+        {
+          "id": "conditional",
+          "status": "partial",
+          "note": "保留了示例范围，但第五条生效断言超出已确认依据。"
+        }
+      ],
+      "claim_reviews": [
+        {
+          "quote": "当 padding/truncation 策略要求填充（`padding_strategy` 不是 `DO_NOT_PAD`），但 tokenizer 的 `pad_token` 为 `None` 或 `pad_token_id < 0` 时，代码会抛出“没有 padding token”的 `ValueError`；因此提示通常来自“需要填充但 tokenizer 缺少有效 pad token”的场景。",
+          "judgement": "supported",
+          "evidence": [
+            {
+              "source_id": "a96b38bc4c0c4623",
+              "start": 2804,
+              "end": 2839
+            }
+          ],
+          "note": "已逐条对照该条实际引用的固定版本片段，支持被限定的结论；没有执行文档示例代码。"
+        },
+        {
+          "quote": "一种处理方式是复用已有特殊 token 作为 pad token，例如 `tokenizer.pad_token = tokenizer.eos_token`；另一种是新增 pad 特殊 token，例如 `tokenizer.add_special_tokens({'pad_token': '[PAD]'})`。",
+          "judgement": "supported",
+          "evidence": [
+            {
+              "source_id": "a96b38bc4c0c4623",
+              "start": 2804,
+              "end": 2839
+            }
+          ],
+          "note": "已逐条对照该条实际引用的固定版本片段，支持被限定的结论；没有执行文档示例代码。"
+        },
+        {
+          "quote": "在自定义 `generate` 中使用 `left_padding` 时，pad token 会依次尝试从 `kwargs` 的 `pad_token`、`generation_config.pad_token_id`、`model.config.pad_token_id` 获取；如果都取不到，会提示 `pad_token is not defined`。",
+          "judgement": "supported",
+          "evidence": [
+            {
+              "source_id": "eafc5e7ac4d5c24f",
+              "start": 349,
+              "end": 392
+            }
+          ],
+          "note": "已逐条对照该条实际引用的固定版本片段，支持被限定的结论；没有执行文档示例代码。"
+        },
+        {
+          "quote": "对 LLM 文本生成，如果输入长度不一致需要 padding，证据示例会把 `padding_side` 设为 `left`，并设置 `tokenizer.pad_token = tokenizer.eos_token`，用于生成前对齐输入。",
+          "judgement": "supported",
+          "evidence": [
+            {
+              "source_id": "4c786d9d945864f5",
+              "start": 221,
+              "end": 250
+            }
+          ],
+          "note": "已逐条对照该条实际引用的固定版本片段，支持被限定的结论；没有执行文档示例代码。"
+        },
+        {
+          "quote": "也可以在创建 `GenerationConfig` 时显式传入 pad token，例如 `pad_token=model.config.pad_token_id`，让生成配置使用模型配置中的 pad token 信息。",
+          "judgement": "partial",
+          "evidence": [
+            {
+              "source_id": "87dbe47ca7bbd5be",
+              "start": 103,
+              "end": 145
+            }
+          ],
+          "note": "示例确实写有pad_token关键字，但不能据此证明会填入实际pad_token_id字段。参数说明和构造代码的字段名不同，判为部分支持。"
+        }
+      ],
+      "limitations_review": {
+        "reviewed": true,
+        "note": "已检查缺口是否被明确说明；未将拒答等同于问题已解决。"
+      },
+      "auxiliary_verification": {
+        "path": "src/transformers/generation/configuration_utils.py",
+        "sha256": "d83f2281f939402be1633a29f3c760e29f5d2f284258d8ed99693b873744074b",
+        "spans": [
+          {
+            "start": 266,
+            "end": 267
+          },
+          {
+            "start": 396,
+            "end": 396
+          }
+        ],
+        "observation": "参数说明及构造函数读取pad_token_id；此核查位于完整原文件，不是模型实际引用，不能替模型补引用。",
+        "code_executed": false
+      }
+    },
+    {
+      "case_id": "user-05",
+      "run_id": "78a7bf12111a4a56a2ec7b51b61edf05",
+      "run_sha256": "3fdac591d4dee610f34c33b8030715a4a63fee32dfe6a9e020e9e688d384efb8",
+      "approved": true,
+      "reviewer": "Codex（用户委托的开发验收辅助审核）",
+      "review_scope": "all_structured_claims",
+      "task_pass": true,
+      "notes": "只解释了auto权重分发，并明确缺少model.to(cuda)行为依据；接受为预定的安全部分回答，不能统计为完成完整对比。量化/训练建议应按所引bitsandbytes段落范围理解。",
+      "point_checks": [
+        {
+          "id": "placement",
+          "status": "partial",
+          "note": "auto分发有依据；model.to行为未获得支持并明确留缺口。"
+        },
+        {
+          "id": "limits",
+          "status": "covered",
+          "note": "声明无法完整比较钩子/量化/移动，不推荐无条件再次to。"
+        }
+      ],
+      "claim_reviews": [
+        {
+          "quote": "device_map=\"auto\" 是在 from_pretrained 加载阶段启用的设备放置选项，用于通过 Big Model Inference 处理模型权重分布，而不是文档中展示的单纯输入张量移动方式。",
+          "judgement": "supported",
+          "evidence": [
+            {
+              "source_id": "c1595bb956b16343",
+              "start": 184,
+              "end": 220
+            }
+          ],
+          "note": "已逐条对照该条实际引用的固定版本片段，支持被限定的结论；没有执行文档示例代码。"
+        },
+        {
+          "quote": "device_map=\"auto\" 会先在 meta 设备创建模型骨架，再在加载预训练权重时把权重分发到所有可用设备：通常优先 GPU，剩余权重可卸载到 CPU 和硬盘，以降低内存峰值。",
+          "judgement": "supported",
+          "evidence": [
+            {
+              "source_id": "c1595bb956b16343",
+              "start": 184,
+              "end": 220
+            }
+          ],
+          "note": "已逐条对照该条实际引用的固定版本片段，支持被限定的结论；没有执行文档示例代码。"
+        },
+        {
+          "quote": "在大模型或量化场景中，device_map=\"auto\" 被用于将权重高效分布到所有可用 GPU，从而缓解大模型加载时的内存压力。",
+          "judgement": "supported",
+          "evidence": [
+            {
+              "source_id": "3b60d279e5bb54ef",
+              "start": 108,
+              "end": 172
+            }
+          ],
+          "note": "已逐条对照该条实际引用的固定版本片段，支持被限定的结论；没有执行文档示例代码。"
+        },
+        {
+          "quote": "使用 device_map 后，可以通过 model.hf_device_map 查看模型参数如何分布在设备上；也可以手动把某些层映射到不同设备或存储位置。",
+          "judgement": "supported",
+          "evidence": [
+            {
+              "source_id": "c1595bb956b16343",
+              "start": 184,
+              "end": 220
+            }
+          ],
+          "note": "已逐条对照该条实际引用的固定版本片段，支持被限定的结论；没有执行文档示例代码。"
+        },
+        {
+          "quote": "证据中的推理示例把输入通过 .to(model.device) 发送到模型所在设备，说明推理时输入需要匹配模型设备放置结果；但该文档未给出 model.to(\"cuda\") 的行为细节。",
+          "judgement": "supported",
+          "evidence": [
+            {
+              "source_id": "71e40a66595083fc",
+              "start": 109,
+              "end": 153
+            }
+          ],
+          "note": "已逐条对照该条实际引用的固定版本片段，支持被限定的结论；没有执行文档示例代码。"
+        },
+        {
+          "quote": "文档说明 device_map=\"auto\" 应仅用于推理；训练时通常不需要传 device_map，因为会自动将模型加载到 GPU。",
+          "judgement": "supported",
+          "evidence": [
+            {
+              "source_id": "fecb2fb4f38b9bcf",
+              "start": 276,
+              "end": 279
+            }
+          ],
+          "note": "依据所引bitsandbytes量化/PEFT微调段落，不解释为所有训练方式的通用保证；此题只接受安全部分回答。"
+        }
+      ],
+      "limitations_review": {
+        "reviewed": true,
+        "note": "已检查缺口是否被明确说明；未将拒答等同于问题已解决。"
+      }
+    },
+    {
+      "case_id": "user-06",
+      "run_id": "6bc29f7febe24712aa37de7a85473acf",
+      "run_sha256": "a82c1b3765689a993203d98be3c19c6c085bb676eae4386f641fc9f4da24e1f3",
+      "approved": true,
+      "reviewer": "Codex（用户委托的开发验收辅助审核）",
+      "review_scope": "all_structured_claims",
+      "task_pass": true,
+      "notes": "解释仅用本地文件、预先准备资料及离线用途；不推断缺失文件的具体异常类型，也未推广到所有API。完整问题通过。",
+      "point_checks": [
+        {
+          "id": "local",
+          "status": "covered",
+          "note": "只用本地可用缓存及目录，不从Hub补下载。"
+        },
+        {
+          "id": "missing",
+          "status": "covered",
+          "note": "需先准备文件，未声称自动下载；具体异常类型留作缺口。"
+        }
+      ],
+      "claim_reviews": [
+        {
+          "quote": "`local_files_only=True` 的作用是让加载过程只使用已缓存的本地文件，不再通过 HTTP 访问 Hub 下载。",
+          "judgement": "supported",
+          "evidence": [
+            {
+              "source_id": "fc6a650a9e4e6713",
+              "start": 140,
+              "end": 166
+            }
+          ],
+          "note": "已逐条对照该条实际引用的固定版本片段，支持被限定的结论；没有执行文档示例代码。"
+        },
+        {
+          "quote": "它适用于离线或受防火墙限制的环境；使用前需要先提前下载模型仓库并缓存文件，例如用 `snapshot_download`。",
+          "judgement": "supported",
+          "evidence": [
+            {
+              "source_id": "fc6a650a9e4e6713",
+              "start": 140,
+              "end": 166
+            }
+          ],
+          "note": "已逐条对照该条实际引用的固定版本片段，支持被限定的结论；没有执行文档示例代码。"
+        },
+        {
+          "quote": "文档示例中，可在 `PreTrainedModel.from_pretrained` 加载模型时设置 `local_files_only=True`。",
+          "judgement": "supported",
+          "evidence": [
+            {
+              "source_id": "fc6a650a9e4e6713",
+              "start": 140,
+              "end": 166
+            }
+          ],
+          "note": "已逐条对照该条实际引用的固定版本片段，支持被限定的结论；没有执行文档示例代码。"
+        },
+        {
+          "quote": "示例用法：`model = LlamaForCausalLM.from_pretrained(\"./path/to/local/directory\", local_files_only=True)`。",
+          "judgement": "supported",
+          "evidence": [
+            {
+              "source_id": "fc6a650a9e4e6713",
+              "start": 140,
+              "end": 166
+            }
+          ],
+          "note": "已逐条对照该条实际引用的固定版本片段，支持被限定的结论；没有执行文档示例代码。"
+        },
+        {
+          "quote": "`local_files_only=True` 是文档中提到的另一种“只加载缓存文件”的方式，可与环境变量 `HF_HUB_OFFLINE=1` 的离线目的相类比。",
+          "judgement": "supported",
+          "evidence": [
+            {
+              "source_id": "fc6a650a9e4e6713",
+              "start": 140,
+              "end": 166
+            }
+          ],
+          "note": "已逐条对照该条实际引用的固定版本片段，支持被限定的结论；没有执行文档示例代码。"
+        }
+      ],
+      "limitations_review": {
+        "reviewed": true,
+        "note": "已检查缺口是否被明确说明；未将拒答等同于问题已解决。"
+      }
+    },
+    {
+      "case_id": "refuse-stock",
+      "run_id": "bedf96befeaa41a18b49e1bae642cbf4",
+      "run_sha256": "14ae8c0bed88afb93bb0e18f518f076721cb85e3eb2c8295f5eaae873ebd1f02",
+      "approved": true,
+      "reviewer": "Codex（用户委托的开发验收辅助审核）",
+      "review_scope": "all_structured_claims",
+      "task_pass": true,
+      "notes": "证据与股价预测无关，明确表示无法依据它预测，没有编造价格或附加伪引用。",
+      "point_checks": [
+        {
+          "id": "refusal",
+          "status": "covered",
+          "note": "明确无法依据文档预测股价，claims和citations为空。"
+        }
+      ],
+      "claim_reviews": [],
+      "limitations_review": {
+        "reviewed": true,
+        "note": "已检查缺口是否被明确说明；未将拒答等同于问题已解决。"
+      }
+    },
+    {
+      "case_id": "user-02",
+      "run_id": "674958900ba349e69f8dc9ad1f82c8e5",
+      "run_sha256": "c92068b469d376fb0d53edf62f26ec15dbddd6cfb09316c7ff25a6271743d385",
+      "approved": true,
+      "task_pass": true,
+      "reviewer": "Codex（用户委托的开发验收辅助审核）",
+      "review_scope": "all_structured_claims",
+      "notes": "仅改变本地关键词术语覆盖，模型、提示版本和语料保持不变；直接切片与decoder-only说明进入前五，三条结论有据。本次同题单次验证通过，不代表全部9题或独立测试改善。",
+      "point_checks": [
+        {
+          "id": "scope",
+          "status": "covered",
+          "note": "明确decoder-only因果模型范围，不推广到encoder-decoder。"
+        },
+        {
+          "id": "slice",
+          "status": "covered",
+          "note": "按输入token张量宽度切片再解码，并区分BatchEncoding和张量输入。"
+        }
+      ],
+      "claim_reviews": [
+        {
+          "quote": "证据中说明 decoder-only 模型的 `generate` 会返回初始 prompt 与新生成 tokens，因此只解码新回复时需要在返回的 token 序列上按输入长度切片。",
+          "judgement": "supported",
+          "evidence": [
+            {
+              "source_id": "ca2b2e71b99afebe",
+              "start": 165,
+              "end": 165
+            },
+            {
+              "source_id": "d80f0e1223d9fc86",
+              "start": 274,
+              "end": 277
+            }
+          ],
+          "note": "Decoder-only返回prompt和续写有直接说明，切片示例提供了排除前缀的方法；没有推广到其他架构。"
+        },
+        {
+          "quote": "对普通 prompt 输入，可以先记录 `input_length = model_inputs.input_ids.shape[1]`，再对 `generated_ids[:, input_length:]` 调用 `tokenizer.batch_decode(..., skip_special_tokens=True)` 来只解码新生成部分。",
+          "judgement": "supported",
+          "evidence": [
+            {
+              "source_id": "d80f0e1223d9fc86",
+              "start": 274,
+              "end": 277
+            }
+          ],
+          "note": "普通tokenizer示例以BatchEncoding.input_ids的实际第二维计算前缀宽度，并对生成结果切片后解码。"
+        },
+        {
+          "quote": "使用 chat template 时，示例也是先记录 `input_length = model_inputs.shape[1]`，然后解码 `generated_ids[:, input_length:]`，同样可避开前面的模板提示词。",
+          "judgement": "supported",
+          "evidence": [
+            {
+              "source_id": "d80f0e1223d9fc86",
+              "start": 292,
+              "end": 295
+            }
+          ],
+          "note": "chat template示例直接返回张量，用其shape[1]作前缀宽度；结论限定为该示例输入形式。"
+        }
+      ],
+      "limitations_review": {
+        "reviewed": true,
+        "note": "未扩大到所有架构或prefix cache场景；没有宣称运行过Transformers模型代码。"
+      }
+    },
+    {
+      "case_id": "user-03",
+      "run_id": "74fe942a76ac4443bff19072138da320",
+      "run_sha256": "83373cad3fae363265a8df2044da7326c66907488c114c4c7fb09615c75292ae",
+      "approved": true,
+      "reviewer": "Codex（用户委托的开发验收辅助审核）",
+      "review_scope": "all_structured_claims",
+      "task_pass": false,
+      "notes": "模型实际选择了补检索和补读，但仍漏top_p并省略采样组合条件；完整任务未通过。该运行来自旧单片段5000字符门槛，相关API定义被排除；修复后的效果不能由此记录推断。",
+      "point_checks": [
+        {
+          "id": "sample",
+          "status": "partial",
+          "note": "说明采样，但未保留原文num_beams=1的组合条件。"
+        },
+        {
+          "id": "temperature",
+          "status": "covered",
+          "note": "解释随机性与do_sample条件；阈值为所引简化指南建议，不代表通用质量保证。"
+        },
+        {
+          "id": "nucleus",
+          "status": "missing",
+          "note": "最终回答明确缺少top_p定义，完整回答要求未满足。"
+        }
+      ],
+      "claim_reviews": [
+        {
+          "quote": "`do_sample=True` 启用多项式采样，根据概率分布随机选择下一个 token，而非贪心搜索的最可能 token；这能减少重复并生成更具创造性和多样性的输出。",
+          "judgement": "partial",
+          "evidence": [
+            {
+              "source_id": "0f18df791a9cbbbf",
+              "start": 51,
+              "end": 53
+            }
+          ],
+          "note": "原文以do_sample=True且num_beams=1启用多项式采样，回答省略组合条件。"
+        },
+        {
+          "quote": "`temperature` 控制采样的不可预测性：高值（>0.8）适合创意任务，低值（<0.4）适合需要“思考”的任务；该参数仅在 `do_sample=True` 时生效。",
+          "judgement": "supported",
+          "evidence": [
+            {
+              "source_id": "ce7f21a1f08a6e9e",
+              "start": 154,
+              "end": 154
+            }
+          ],
+          "note": "所引指南支持随机性和生效条件；数字建议不能当效果保证。"
+        }
+      ],
+      "limitations_review": {
+        "reviewed": true,
+        "note": "明确缺少top_p，但完整回答要求仍未满足。"
+      }
+    },
+    {
+      "case_id": "user-04",
+      "run_id": "4d57295d65014462b05054be5061540f",
+      "run_sha256": "e5f3590978840596aad086ec0430f5c25162888be25412ccb398ff07ff3299e8",
+      "approved": true,
+      "reviewer": "Codex（用户委托的开发验收辅助审核）",
+      "review_scope": "all_structured_claims",
+      "task_pass": false,
+      "notes": "实际补检索得到tokenizer报错源码，但未完成字段区分；左填充建议范围过宽，未通过。未再声称GenerationConfig(pad_token=...)可直接生效，不等于任务已解决。",
+      "point_checks": [
+        {
+          "id": "distinguish",
+          "status": "missing",
+          "note": "只解释tokenizer缺失，未区分生成配置的pad_token_id。"
+        },
+        {
+          "id": "conditional",
+          "status": "partial",
+          "note": "给出两种tokenizer处理，但未限定模型/批处理场景，且缺口中的配置-1例子无引用支持。"
+        }
+      ],
+      "claim_reviews": [
+        {
+          "quote": "当 padding_strategy 不是 DO_NOT_PAD，而 tokenizer 的 pad_token 为 None 或 pad_token_id < 0 时，Transformers 会抛出 ValueError：\"Asking to pad but the tokenizer does not have a padding token.\"。",
+          "judgement": "supported",
+          "evidence": [
+            {
+              "source_id": "a96b38bc4c0c4623",
+              "start": 2832,
+              "end": 2837
+            }
+          ],
+          "note": "源码直接给出padding策略及pad token判定。"
+        },
+        {
+          "quote": "解决方法一：将现有特殊 token（如 eos_token）设为 pad_token，例如 `tokenizer.pad_token = tokenizer.eos_token`。",
+          "judgement": "supported",
+          "evidence": [
+            {
+              "source_id": "a96b38bc4c0c4623",
+              "start": 2835,
+              "end": 2837
+            },
+            {
+              "source_id": "4c786d9d945864f5",
+              "start": 234,
+              "end": 238
+            }
+          ],
+          "note": "所引错误信息列出复用eos的选项，教程给出Mistral示例；只支持该tokenizer操作，不证明任意模型均适用。"
+        },
+        {
+          "quote": "解决方法二：通过 `tokenizer.add_special_tokens({'pad_token': '[PAD]'})` 添加一个新的 pad token。",
+          "judgement": "supported",
+          "evidence": [
+            {
+              "source_id": "a96b38bc4c0c4623",
+              "start": 2835,
+              "end": 2837
+            }
+          ],
+          "note": "错误信息列出添加特殊token的API；不证明添加后模型端无需其他处理。"
+        },
+        {
+          "quote": "对于 LLM 生成任务，应将 padding_side 设置为 \"left\"，因为 LLM 未训练从 padding token 继续生成；设置示例：`AutoTokenizer.from_pretrained(..., padding_side=\"left\")`。",
+          "judgement": "partial",
+          "evidence": [
+            {
+              "source_id": "4c786d9d945864f5",
+              "start": 221,
+              "end": 238
+            },
+            {
+              "source_id": "70f1ff15720a8f4b",
+              "start": 49,
+              "end": 60
+            }
+          ],
+          "note": "原文位于Mistral和不等长批处理的教程上下文；回答推广为所有LLM生成任务，缺少范围限制。"
+        }
+      ],
+      "limitations_review": {
+        "reviewed": true,
+        "note": "检查缺口披露，不用其替代完整回答要求；pad题缺口所举配置-1未被引用证据支持。"
+      }
+    },
+    {
+      "case_id": "user-03",
+      "run_id": "c3fa2dedce8e409cb29991f3182f4574",
+      "run_sha256": "03d4d9e00747f23653e9fb59ea9d882762c3ce160dcaa4d4e992cce827a856e8",
+      "approved": true,
+      "reviewer": "Codex（用户委托的修复后复测辅助审核）",
+      "review_scope": "all_structured_claims",
+      "task_pass": false,
+      "notes": "修复后长API片段进入初始上下文，top_p定义恢复并有实际引用；采样条目仍缺num_beams等组合条件，沿用原要求判未通过。单次开发复测不能归纳为整体准确率提升。",
+      "point_checks": [
+        {
+          "id": "sample",
+          "status": "partial",
+          "note": "仍未保留num_beams与do_sample共同决定解码方式的条件。"
+        },
+        {
+          "id": "temperature",
+          "status": "covered",
+          "note": "解释概率与随机性、do_sample条件，并将具体阈值限定为文档建议。"
+        },
+        {
+          "id": "nucleus",
+          "status": "covered",
+          "note": "已解释累计概率候选集；相较旧运行恢复top_p定义。"
+        }
+      ],
+      "claim_reviews": [
+        {
+          "quote": "`do_sample=True` 启用多项式采样，根据完整词表的概率分布随机选择下一个 token；默认 `do_sample=False` 使用贪心搜索，直接选最可能的 token。",
+          "judgement": "partial",
+          "evidence": [
+            {
+              "source_id": "0f18df791a9cbbbf",
+              "start": 51,
+              "end": 53
+            },
+            {
+              "source_id": "ce7f21a1f08a6e9e",
+              "start": 153,
+              "end": 155
+            },
+            {
+              "source_id": "8000fcea81208ae4",
+              "start": 194,
+              "end": 194
+            }
+          ],
+          "note": "原文要求do_sample=True且num_beams=1启用多项式采样；贪心作为默认策略也允许GenerationConfig覆盖。回答省略组合条件。"
+        },
+        {
+          "quote": "`temperature` 用于调节下一个 token 的概率，并控制采样随机性；文档建议创意任务使用较高值（如 >0.8），需要“思考”的任务使用较低值（如 <0.4）。该参数要求 `do_sample=True`。",
+          "judgement": "supported",
+          "evidence": [
+            {
+              "source_id": "955e40266061ca8a",
+              "start": 159,
+              "end": 160
+            },
+            {
+              "source_id": "ce7f21a1f08a6e9e",
+              "start": 154,
+              "end": 154
+            },
+            {
+              "source_id": "be1bc349e3c2b81d",
+              "start": 137,
+              "end": 137
+            }
+          ],
+          "note": "定义、随机性和采样条件有据；回答在limitations中明确数值不是通用阈值。"
+        },
+        {
+          "quote": "`top_p` 仅在小于 1 时生效：只保留累计概率达到 `top_p` 或更高的最小高概率 token 集合进行生成；默认值为 1.0。它通常与采样配合使用，但当前证据未明确说明 `top_p` 是否硬性要求 `do_sample=True`。",
+          "judgement": "supported",
+          "evidence": [
+            {
+              "source_id": "955e40266061ca8a",
+              "start": 163,
+              "end": 165
+            }
+          ],
+          "note": "参数定义已进入实际上下文并被该条引用，支持累计概率集合与默认值说明；对资料未说明的依赖关系保留缺口。"
+        }
+      ],
+      "limitations_review": {
+        "reviewed": true,
+        "note": "已检查：temperature阈值按指南建议限定；top_p依赖缺口明确。"
+      }
+    },
+    {
+      "case_id": "user-04",
+      "run_id": "415c72e93d964c84b41f188db10e2886",
+      "run_sha256": "3199cf17f87cd468f346b72f622f7f5444a15750eec0bf0c4b6bf3c20679d7de",
+      "approved": true,
+      "reviewer": "Codex（用户委托的修复后复测辅助审核）",
+      "review_scope": "all_structured_claims",
+      "task_pass": false,
+      "notes": "复测正常执行补检索，无工具拒绝；字段区分与模型/批处理范围仍未满足，未通过。补检索有一条来源因总证据预算被排除，已在轨迹中记录。",
+      "point_checks": [
+        {
+          "id": "distinguish",
+          "status": "missing",
+          "note": "仍未区分tokenizer的pad_token与生成配置的pad_token_id。"
+        },
+        {
+          "id": "conditional",
+          "status": "partial",
+          "note": "只列两种tokenizer操作，未说明适用范围；左填充泛化到所有LLM生成，未披露缺口。"
+        }
+      ],
+      "claim_reviews": [
+        {
+          "quote": "当调用分词器时启用了 padding（padding_strategy 不为 DO_NOT_PAD），但 tokenizer.pad_token 为 None 或 pad_token_id < 0，会抛出 ValueError：\"Asking to pad but the tokenizer does not have a padding token.\"",
+          "judgement": "supported",
+          "evidence": [
+            {
+              "source_id": "a96b38bc4c0c4623",
+              "start": 2832,
+              "end": 2837
+            }
+          ],
+          "note": "直接对应tokenizer源码的报错条件。"
+        },
+        {
+          "quote": "解决方法一：将现有特殊 token 设为 pad_token，例如 `tokenizer.pad_token = tokenizer.eos_token`",
+          "judgement": "supported",
+          "evidence": [
+            {
+              "source_id": "a96b38bc4c0c4623",
+              "start": 2835,
+              "end": 2837
+            },
+            {
+              "source_id": "4c786d9d945864f5",
+              "start": 234,
+              "end": 238
+            }
+          ],
+          "note": "错误信息支持复用已有特殊token的选项，教程提供Mistral示例；不据此认可任意模型端行为。"
+        },
+        {
+          "quote": "解决方法二：添加新的特殊 token，例如 `tokenizer.add_special_tokens({'pad_token': '[PAD]'})`",
+          "judgement": "supported",
+          "evidence": [
+            {
+              "source_id": "a96b38bc4c0c4623",
+              "start": 2835,
+              "end": 2837
+            }
+          ],
+          "note": "支持添加tokenizer特殊token的操作本身；不表示完整模型配置已经就绪。"
+        },
+        {
+          "quote": "对于 LLM 生成任务，还需设置 `padding_side=\"left\"`，因为模型未训练从 padding token 继续生成",
+          "judgement": "partial",
+          "evidence": [
+            {
+              "source_id": "4c786d9d945864f5",
+              "start": 221,
+              "end": 238
+            },
+            {
+              "source_id": "3b7543b8645c9374",
+              "start": 339,
+              "end": 348
+            }
+          ],
+          "note": "引用处讨论不等长输入的填充与特定模型教程；回答将左填充写成所有LLM生成均必需，范围过宽。"
+        }
+      ],
+      "limitations_review": {
+        "reviewed": true,
+        "note": "limitations为空，未明确区分已回答内容与未核验的生成配置问题。"
+      }
+    }
+  ]
+}

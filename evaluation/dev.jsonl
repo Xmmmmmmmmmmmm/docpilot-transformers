@@ -1,0 +1,8 @@
+{"id":"dev-01","query":"不同长度的文本如何填充和截断？","expected_file":"pad_truncation.md"}
+{"id":"dev-02","query":"padding truncation max_length","expected_file":"pad_truncation.md"}
+{"id":"dev-03","query":"如何使用聊天模板？apply_chat_template","expected_file":"chat_templating.md"}
+{"id":"dev-04","query":"如何安装 Transformers？","expected_file":"installation.md"}
+{"id":"dev-05","query":"如何离线加载缓存模型？","expected_file":"installation.md"}
+{"id":"dev-06","query":"如何使用自动类 AutoModel from_pretrained 加载模型？","expected_file":"models.md"}
+{"id":"dev-07","query":"BPE WordPiece SentencePiece tokenization","expected_file":"tokenizer_summary.md"}
+{"id":"dev-08","query":"pipeline batching inference","expected_file":"pipeline_tutorial.md"}

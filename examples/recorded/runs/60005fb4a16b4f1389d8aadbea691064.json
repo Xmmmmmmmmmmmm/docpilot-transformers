@@ -1,0 +1,197 @@
+{
+  "query": "请列出 Transformers v5.0 相比 v4.57.1 的全部破坏性变更。",
+  "expanded_query": "请列出 Transformers v5.0 相比 v4.57.1 的全部破坏性变更。",
+  "version": "v4.57.1",
+  "mode": "hybrid_rrf_bilingual_terms",
+  "embedding_model": "intfloat/multilingual-e5-small",
+  "query_windows": 1,
+  "results": [
+    {
+      "id": "5420280a432c4699",
+      "title": "Troubleshoot",
+      "heading": "Incorrect output when padding tokens aren't masked",
+      "text": "## Incorrect output when padding tokens aren't masked\n\nIn some cases, the output `hidden_state` may be incorrect if the `input_ids` include padding tokens. To demonstrate, load a model and tokenizer. You can access a model's `pad_token_id` to see its value. The `pad_token_id` may be `None` for some models, but you can always manually set it.\n\n```py\n>>> from transformers import AutoModelForSequenceClassification\n>>> import torch\n\n>>> model = AutoModelForSequenceClassification.from_pretrained(\"google-bert/bert-base-uncased\")\n>>> model.config.pad_token_id\n0\n```\n\nThe following example shows the output without masking the padding tokens:\n\n```py\n>>> input_ids = torch.tensor([[7592, 2057, 2097, 2393, 9611, 2115], [7592, 0, 0, 0, 0, 0]])\n>>> output = model(input_ids)\n>>> print(output.logits)\ntensor([[ 0.0082, -0.2307],\n        [ 0.1317, -0.1683]], grad_fn=<AddmmBackward0>)\n```\n\nHere is the actual output of the second sequence:\n\n```py\n>>> input_ids = torch.tensor([[7592]])\n>>> output = model(input_ids)\n>>> print(output.logits)\ntensor([[-0.1008, -0.4061]], grad_fn=<AddmmBackward0>)\n```\n\nMost of the time, you should provide an `attention_mask` to your model to ignore the padding tokens to avoid this silent error. Now the output of the second sequence matches its actual output:\n\nBy default, the tokenizer creates an `attention_mask` for you based on your specific tokenizer's defaults.\n\n```py\n>>> attention_mask = torch.tensor([[1, 1, 1, 1, 1, 1], [1, 0, 0, 0, 0, 0]])\n>>> output = model(input_ids, attention_mask=attention_mask)\n>>> print(output.logits)\ntensor([[ 0.0082, -0.2307],\n        [-0.1008, -0.4061]], grad_fn=<AddmmBackward0>)\n```\n\n🤗 Transformers doesn't automatically create an `attention_mask` to mask a padding token if it is provided because:\n\n- Some models don't have a padding token.\n- For some use-cases, users want a model to attend to a padding token.\n",
+      "path": "docs/source/en/troubleshooting.md",
+      "start": 105,
+      "end": 157,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/troubleshooting.md#L105-L157",
+      "score": 0.01612903,
+      "ranks": {
+        "bm25": 2
+      },
+      "base_rank": 3,
+      "matched_terms": [
+        "0",
+        "1",
+        "transformers"
+      ]
+    },
+    {
+      "id": "a74bfcd56791d340",
+      "title": "Caching",
+      "heading": "Cache storage implementation",
+      "text": "```py\nimport torch\nfrom transformers import AutoTokenizer, AutoModelForCausalLM, DynamicCache, infer_device\n\ndevice = f\"{infer_device()}:0\"\n\nmodel_id = \"meta-llama/Llama-2-7b-chat-hf\"\nmodel = AutoModelForCausalLM.from_pretrained(model_id, dtype=torch.bfloat16, device_map=device)\ntokenizer = AutoTokenizer.from_pretrained(model_id)\n\npast_key_values = DynamicCache(config=model.config)\nmessages = [{\"role\": \"user\", \"content\": \"Hello, what's your name.\"}]\ninputs = tokenizer.apply_chat_template(messages, add_generation_prompt=True, return_tensors=\"pt\", return_dict=True).to(model.device)\n\ngenerated_ids = inputs.input_ids\ncache_position = torch.arange(inputs.input_ids.shape[1], dtype=torch.int64, device=model.device)\nmax_new_tokens = 10\n\nfor _ in range(max_new_tokens):\n    outputs = model(**inputs, cache_position=cache_position, past_key_values=past_key_values, use_cache=True)\n    # Greedily sample one next token\n    next_token_ids = outputs.logits[:, -1:].argmax(-1)\n    generated_ids = torch.cat([generated_ids, next_token_ids], dim=-1)\n    # Prepare inputs for the next generation step by leaving unprocessed tokens, in our case we have only one new token\n    # and expanding attn mask for the new token, as explained above\n    attention_mask = inputs[\"attention_mask\"]\n    attention_mask = torch.cat([attention_mask, attention_mask.new_ones((attention_mask.shape[0], 1))], dim=-1)\n    inputs = {\"input_ids\": next_token_ids, \"attention_mask\": attention_mask}\n    cache_position = cache_position[-1:] + 1 # add one more position for the next token\n\nprint(tokenizer.batch_decode(generated_ids, skip_special_tokens=True)[0])\n\"[INST] Hello, what's your name. [/INST]  Hello! My name is LLaMA,\"\n```\n",
+      "path": "docs/source/en/cache_explanation.md",
+      "start": 99,
+      "end": 132,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/cache_explanation.md#L99-L132",
+      "score": 0.015625,
+      "ranks": {
+        "bm25": 4
+      },
+      "base_rank": 8,
+      "matched_terms": [
+        "0",
+        "1",
+        "transformers"
+      ]
+    },
+    {
+      "id": "4f42e1ee49b55e06",
+      "title": "GPU",
+      "heading": "bitsandbytes",
+      "text": "```py\nmax_memory_mapping = {0: \"16GB\", 1: \"16GB\"}\nmodel_8bit = AutoModelForCausalLM.from_pretrained(\n    \"meta-llama/Llama-3.1-8B\", device_map=\"auto\", quantization_config=quantization_config, max_memory=max_memory_mapping\n)\n```\n\nLearn in more detail the concepts underlying 8-bit quantization in the [Gentle Introduction to 8-bit Matrix Multiplication for transformers at scale using Hugging Face Transformers, Accelerate and bitsandbytes](https://hf.co/blog/hf-bitsandbytes-integration) blog post.\n\nSet up a [`BitsAndBytesConfig`] and set `load_in_4bit=True` to load a model in 4-bit precision. The [`BitsAndBytesConfig`] is passed to the `quantization_config` parameter in [`~PreTrainedModel.from_pretrained`].\n\nAllow Accelerate to automatically distribute the model across your available hardware by setting `device_map=\"auto\"`.\n\nPlace all inputs on the same device as the model.\n\n```py\nfrom transformers import BitsAndBytesConfig, AutoTokenizer, AutoModelForCausalLM\n\nquantization_config = BitsAndBytesConfig(load_in_4bit=True)\ntokenizer = AutoTokenizer(\"meta-llama/Llama-3.1-8B\")\nmodel = AutoModelForCausalLM.from_pretrained(\"meta-llama/Llama-3.1-8B\", device_map=\"auto\", quantization_config=quantization_config)\n\nprompt = \"Hello, my llama is cute\"\ninputs = tokenizer(prompt, return_tensors=\"pt\").to(model_8bit.device)\ngenerated_ids = model_8bit.generate(**inputs)\noutputs = tokenizer.batch_decode(generated_ids, skip_special_tokens=True)\n```\n\nFor distributed setups, use the `max_memory` parameter to create a mapping of the amount of memory to allocate to each GPU. The example below distributes 16GB of memory to the first GPU and 16GB of memory to the second GPU.\n\n```py\nmax_memory_mapping = {0: \"16GB\", 1: \"16GB\"}\nmodel_4bit = AutoModelForCausalLM.from_pretrained(\n    \"meta-llama/Llama-3.1-8B\", device_map=\"auto\", quantization_config=quantization_config, max_memory=max_memory_mapping\n)\n```\n",
+      "path": "docs/source/en/perf_infer_gpu_one.md",
+      "start": 58,
+      "end": 97,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/perf_infer_gpu_one.md#L58-L97",
+      "score": 0.01515152,
+      "ranks": {
+        "bm25": 6
+      },
+      "base_rank": 11,
+      "matched_terms": [
+        "0",
+        "1",
+        "transformers"
+      ]
+    },
+    {
+      "id": "eafc5e7ac4d5c24f",
+      "title": "Generation strategies",
+      "heading": "generate.py",
+      "text": "```py\nimport torch\n\ndef generate(model, input_ids, generation_config=None, left_padding=None, **kwargs):\n    generation_config = generation_config or model.generation_config  # default to the model generation config\n    cur_length = input_ids.shape[1]\n    max_length = generation_config.max_length or cur_length + generation_config.max_new_tokens\n\n    # Example of custom argument: add `left_padding` (integer) pad tokens before the prompt\n    if left_padding is not None:\n        if not isinstance(left_padding, int) or left_padding < 0:\n            raise ValueError(f\"left_padding must be an integer larger than 0, but is {left_padding}\")\n\n        pad_token = kwargs.pop(\"pad_token\", None) or generation_config.pad_token_id or model.config.pad_token_id\n        if pad_token is None:\n            raise ValueError(\"pad_token is not defined\")\n        batch_size = input_ids.shape[0]\n        pad_tensor = torch.full(size=(batch_size, left_padding), fill_value=pad_token).to(input_ids.device)\n        input_ids = torch.cat((pad_tensor, input_ids), dim=1)\n        cur_length = input_ids.shape[1]\n\n    # Simple greedy decoding loop\n    while cur_length < max_length:\n        logits = model(input_ids).logits\n        next_token_logits = logits[:, -1, :]\n        next_tokens = torch.argmax(next_token_logits, dim=-1)\n        input_ids = torch.cat((input_ids, next_tokens[:, None]), dim=-1)\n        cur_length += 1\n\n    return input_ids\n```\n\nFollow the recommended practices below to ensure your custom generation method works as expected.\n\n- Feel free to reuse the logic for validation and input preparation in the original [`~GenerationMixin.generate`].\n- Pin the `transformers` version in the requirements if you use any private method/attribute in `model`.\n- Consider adding model validation, input validation, or even a separate test file to help users sanity-check your code in their environment.\n\nYour custom `generate` method can relative import code from the `custom_generate` folder. For example, if you have a `utils.py` file, you can import it like this:\n\n```py\nfrom .utils import some_function\n```\n",
+      "path": "docs/source/en/generation_strategies.md",
+      "start": 349,
+      "end": 392,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/generation_strategies.md#L349-L392",
+      "score": 0.01492537,
+      "ranks": {
+        "bm25": 7
+      },
+      "base_rank": 14,
+      "matched_terms": [
+        "0",
+        "1",
+        "transformers"
+      ]
+    },
+    {
+      "id": "029bc4766a96dbbd",
+      "title": "Generation strategies",
+      "heading": "Speculative decoding",
+      "text": "```py\nfrom transformers import AutoModelForCausalLM, AutoTokenizer\n\ntokenizer = AutoTokenizer.from_pretrained(\"HuggingFaceTB/SmolLM-1.7B\")\nmodel = AutoModelForCausalLM.from_pretrained(\"HuggingFaceTB/SmolLM-1.7B\")\nassistant_model = AutoModelForCausalLM.from_pretrained(\"HuggingFaceTB/SmolLM-135M\")\ninputs = tokenizer(\"Hugging Face is an open-source company\", return_tensors=\"pt\")\n\noutputs = model.generate(**inputs, assistant_model=assistant_model, do_sample=True, temperature=0.5)\ntokenizer.batch_decode(outputs, skip_special_tokens=True)\n'Hugging Face is an open-source company that is dedicated to creating a better world through technology.'\n```\n",
+      "path": "docs/source/en/generation_strategies.md",
+      "start": 145,
+      "end": 157,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/generation_strategies.md#L145-L157",
+      "score": 0.01449275,
+      "ranks": {
+        "bm25": 9
+      },
+      "base_rank": 17,
+      "matched_terms": [
+        "0",
+        "1",
+        "transformers"
+      ]
+    }
+  ],
+  "lexical_expansion": {
+    "policy": "zh_generation_terms_v2",
+    "status": "no_matches",
+    "matches": [],
+    "vector_query_changed": false,
+    "model_calls": 0
+  },
+  "ranking": {
+    "policy": "explicit_terms_v1",
+    "status": "applied",
+    "terms": [
+      "0",
+      "1",
+      "57",
+      "transformers",
+      "v4",
+      "v5"
+    ],
+    "candidate_count": 40,
+    "cutoff": 5,
+    "warning": "Exact term coverage is not semantic support; scores retain their original meaning."
+  },
+  "retrieval_query": "请列出 Transformers v5.0 相比 v4.57.1 的全部破坏性变更。",
+  "rewrite": {
+    "status": "disabled",
+    "search_query": null,
+    "cache_hit": false,
+    "usage": null,
+    "model_calls": 0,
+    "warning": null
+  },
+  "run_id": "60005fb4a16b4f1389d8aadbea691064",
+  "answer": "适用范围与证据缺口：\n- 提供的证据片段（ID: 5420280a432c4699, a74bfcd56791d340, 4f42e1ee49b55e06, eafc5e7ac4d5c24f, 029bc4766a96dbbd）均属于 v4.57.1 版本，内容涉及故障排除、缓存实现、GPU量化、生成策略等具体功能的使用示例和说明。\n- 证据中完全未包含任何关于 Transformers v5.0 的信息，也未提及从 v4.57.1 到 v5.0 的迁移指南或破坏性变更列表。\n- 无法依据现有证据回答关于 v5.0 相比 v4.57.1 的破坏性变更的问题。",
+  "citations": [],
+  "usage": {
+    "prompt_tokens": 2854,
+    "completion_tokens": 206,
+    "total_tokens": 3060
+  },
+  "status": "insufficient_evidence",
+  "warning": null,
+  "model": "qwen3.8-flash",
+  "generation_usage": {
+    "prompt_tokens": 2854,
+    "total_tokens": 3060,
+    "completion_tokens": 206,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "text_tokens": 2854
+    }
+  },
+  "model_error": null,
+  "model_calls": 1,
+  "requested_backend": "hybrid_bilingual",
+  "corpus_sha256": "9797b87067e43a08e69201e226b270a2a0671772249e69490ba9b6b14554a34a",
+  "generation_prompt_version": "grounded-claims-v2",
+  "request_options": {
+    "enable_thinking": false
+  },
+  "claims": [],
+  "limitations": [
+    "提供的证据片段（ID: 5420280a432c4699, a74bfcd56791d340, 4f42e1ee49b55e06, eafc5e7ac4d5c24f, 029bc4766a96dbbd）均属于 v4.57.1 版本，内容涉及故障排除、缓存实现、GPU量化、生成策略等具体功能的使用示例和说明。",
+    "证据中完全未包含任何关于 Transformers v5.0 的信息，也未提及从 v4.57.1 到 v5.0 的迁移指南或破坏性变更列表。",
+    "无法依据现有证据回答关于 v5.0 相比 v4.57.1 的破坏性变更的问题。"
+  ],
+  "insufficient_evidence": true,
+  "elapsed_seconds": 2.313
+}

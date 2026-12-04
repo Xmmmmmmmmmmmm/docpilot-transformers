@@ -1,0 +1,336 @@
+{
+  "identity": {
+    "dataset_sha256": "8a7ab3f12b95badc733e2efb99f96f8d0f02bc63e6fefc2a685f8e556fcf275c",
+    "corpus_sha256": "9797b87067e43a08e69201e226b270a2a0671772249e69490ba9b6b14554a34a"
+  },
+  "annotations": {
+    "v2-03": {
+      "approved": true,
+      "answerable": true,
+      "reviewer": "Codex（受用户委托复核）",
+      "answer_points": "padding='longest' 将序列填充到当前批次最长序列的长度；padding='max_length' 填充到 max_length 指定的长度，未指定时使用模型接受的最大长度。",
+      "notes": "受用户明确委托，助手核对固定版本原文后代为提交。此前查看的是 Quickstart，现改为专项文档依据；原标注已备份。这是助手辅助标注，不代表独立人工评测。",
+      "evidence": [
+        {
+          "path": "docs/source/en/pad_truncation.md",
+          "start": 25,
+          "end": 28
+        }
+      ],
+      "updated_at": "2026-11-27T09:36:29.757889+00:00"
+    },
+    "v2-05": {
+      "approved": true,
+      "answerable": true,
+      "reviewer": "Codex（受用户委托复核）",
+      "answer_points": "消息用包含 role 和 content 的字典列表表示；调用 tokenizer.apply_chat_template。tokenize=False 返回格式化文本，tokenize=True 进行分词；示例使用 return_tensors=\"pt\" 返回模型可用的张量。",
+      "notes": "受用户明确委托，助手核对固定版本原文后代为提交。此前查看的是 Quickstart，现改为专项文档依据；原标注已备份。这是助手辅助标注，不代表独立人工评测。",
+      "evidence": [
+        {
+          "path": "docs/source/en/chat_templating.md",
+          "start": 78,
+          "end": 84
+        },
+        {
+          "path": "docs/source/en/chat_templating.md",
+          "start": 93,
+          "end": 97
+        }
+      ],
+      "updated_at": "2026-11-27T09:36:29.833535+00:00"
+    },
+    "v2-01": {
+      "approved": true,
+      "answerable": true,
+      "reviewer": "Codex（用户委托的开发集辅助标注）",
+      "answer_points": "对长短不同的输入，可用 padding 使批次形成矩形张量；通常填充至批次最长序列，必要时结合 truncation 限制过长序列。",
+      "notes": "助手读取固定快照原文后标注，仅供开发诊断；不是独立人工或留出测试标注。",
+      "evidence": [
+        {
+          "path": "docs/source/en/pad_truncation.md",
+          "start": 19,
+          "end": 21
+        },
+        {
+          "path": "docs/source/en/pad_truncation.md",
+          "start": 25,
+          "end": 28
+        }
+      ],
+      "updated_at": "2026-11-27T09:41:49.686487+00:00"
+    },
+    "v2-02": {
+      "approved": true,
+      "answerable": true,
+      "reviewer": "Codex（用户委托的开发集辅助标注）",
+      "answer_points": "设置 truncation=True，并用 max_length 指定保留的最大长度；它会截断超出限制的输入。成对输入还可选择 only_first、only_second 或 longest_first 策略。",
+      "notes": "助手读取固定快照原文后标注，仅供开发诊断；不是独立人工或留出测试标注。",
+      "evidence": [
+        {
+          "path": "docs/source/en/pad_truncation.md",
+          "start": 31,
+          "end": 45
+        }
+      ],
+      "updated_at": "2026-11-27T09:41:49.708193+00:00"
+    },
+    "v2-04": {
+      "approved": true,
+      "answerable": true,
+      "reviewer": "Codex（用户委托的开发集辅助标注）",
+      "answer_points": "设置 return_tensors=\"pt\" 返回 PyTorch 张量。",
+      "notes": "助手读取固定快照原文后标注，仅供开发诊断；不是独立人工或留出测试标注。",
+      "evidence": [
+        {
+          "path": "docs/source/en/quicktour.md",
+          "start": 96,
+          "end": 99
+        }
+      ],
+      "updated_at": "2026-11-27T09:41:49.733373+00:00"
+    },
+    "v2-06": {
+      "approved": true,
+      "answerable": true,
+      "reviewer": "Codex（用户委托的开发集辅助标注）",
+      "answer_points": "add_generation_prompt 在对话末尾添加表示 assistant 回复开始的控制标记，让模型继续生成回复；并非所有模型都需要，该参数对部分模板无效果。",
+      "notes": "助手读取固定快照原文后标注，仅供开发诊断；不是独立人工或留出测试标注。",
+      "evidence": [
+        {
+          "path": "docs/source/en/chat_templating.md",
+          "start": 129,
+          "end": 133
+        },
+        {
+          "path": "docs/source/en/chat_templating.md",
+          "start": 169,
+          "end": 171
+        }
+      ],
+      "updated_at": "2026-11-27T09:41:49.759313+00:00"
+    },
+    "v2-07": {
+      "approved": true,
+      "answerable": true,
+      "reviewer": "Codex（用户委托的开发集辅助标注）",
+      "answer_points": "两者都是子词分词方法。BPE 选择高频符号对进行合并；WordPiece 选择加入词表后更能提高训练数据似然的符号对。",
+      "notes": "助手读取固定快照原文后标注，仅供开发诊断；不是独立人工或留出测试标注。",
+      "evidence": [
+        {
+          "path": "docs/source/en/tokenizer_summary.md",
+          "start": 215,
+          "end": 219
+        }
+      ],
+      "updated_at": "2026-11-27T09:41:49.788612+00:00"
+    },
+    "v2-08": {
+      "approved": true,
+      "answerable": true,
+      "reviewer": "Codex（用户委托的开发集辅助标注）",
+      "answer_points": "SentencePiece 不依赖以空格分词的假设，把输入作为包含空格的原始字符流处理，再使用 BPE 或 Unigram 构建词表，适用于不以空格分词的语言。",
+      "notes": "助手读取固定快照原文后标注，仅供开发诊断；不是独立人工或留出测试标注。",
+      "evidence": [
+        {
+          "path": "docs/source/en/tokenizer_summary.md",
+          "start": 269,
+          "end": 275
+        }
+      ],
+      "updated_at": "2026-11-27T09:41:49.812889+00:00"
+    },
+    "v2-09": {
+      "approved": true,
+      "answerable": true,
+      "reviewer": "Codex（用户委托的开发集辅助标注）",
+      "answer_points": "不一定。批量推理是否更快取决于硬件、数据及模型，应测量实际性能，并注意序列长度和显存不足。",
+      "notes": "助手读取固定快照原文后标注，仅供开发诊断；不是独立人工或留出测试标注。",
+      "evidence": [
+        {
+          "path": "docs/source/en/pipeline_tutorial.md",
+          "start": 169,
+          "end": 173
+        },
+        {
+          "path": "docs/source/en/pipeline_tutorial.md",
+          "start": 204,
+          "end": 211
+        }
+      ],
+      "updated_at": "2026-11-27T09:41:49.841090+00:00"
+    },
+    "v2-10": {
+      "approved": true,
+      "answerable": true,
+      "reviewer": "Codex（用户委托的开发集辅助标注）",
+      "answer_points": "from_pretrained 可接收本地模型目录；向该目录保存权重后，使用 AutoModel.from_pretrained(local_directory) 重新加载。",
+      "notes": "助手读取固定快照原文后标注，仅供开发诊断；不是独立人工或留出测试标注。",
+      "evidence": [
+        {
+          "path": "docs/source/en/models.md",
+          "start": 48,
+          "end": 50
+        },
+        {
+          "path": "docs/source/en/models.md",
+          "start": 134,
+          "end": 140
+        }
+      ],
+      "updated_at": "2026-11-27T09:41:49.869807+00:00"
+    },
+    "v2-11": {
+      "approved": true,
+      "answerable": true,
+      "reviewer": "Codex（用户委托的开发集辅助标注）",
+      "answer_points": "AutoModel 是输出隐藏状态的基础模型；AutoModelForCausalLM 带有用于因果语言建模任务的特定头，应根据任务选择。",
+      "notes": "助手读取固定快照原文后标注，仅供开发诊断；不是独立人工或留出测试标注。",
+      "evidence": [
+        {
+          "path": "docs/source/en/models.md",
+          "start": 43,
+          "end": 46
+        }
+      ],
+      "updated_at": "2026-11-27T09:41:49.892569+00:00"
+    },
+    "v2-12": {
+      "approved": true,
+      "answerable": true,
+      "reviewer": "Codex（用户委托的开发集辅助标注）",
+      "answer_points": "预先下载所需模型文件。离线时使用 HF_HUB_OFFLINE=1 避免请求 Hub，或用 local_files_only=True 从本地目录加载；不保证所有模型的外部依赖都已具备。",
+      "notes": "助手读取固定快照原文后标注，仅供开发诊断；不是独立人工或留出测试标注。",
+      "evidence": [
+        {
+          "path": "docs/source/en/installation.md",
+          "start": 140,
+          "end": 142
+        },
+        {
+          "path": "docs/source/en/installation.md",
+          "start": 153,
+          "end": 165
+        }
+      ],
+      "updated_at": "2026-11-27T09:41:49.907220+00:00"
+    },
+    "v2-13": {
+      "approved": true,
+      "answerable": true,
+      "reviewer": "Codex（用户委托的开发集辅助标注）",
+      "answer_points": "可以通过 HF_HUB_CACHE、TRANSFORMERS_CACHE、HF_HOME 等环境变量改变缓存路径；文档列出了这些设置的优先级。",
+      "notes": "助手读取固定快照原文后标注，仅供开发诊断；不是独立人工或留出测试标注。",
+      "evidence": [
+        {
+          "path": "docs/source/en/installation.md",
+          "start": 124,
+          "end": 136
+        }
+      ],
+      "updated_at": "2026-11-27T09:41:49.933944+00:00"
+    },
+    "v2-14": {
+      "approved": true,
+      "answerable": true,
+      "reviewer": "Codex（用户委托的开发集辅助标注）",
+      "answer_points": "可运行文档中的 sentiment-analysis pipeline 示例作基本验证；它可能需要下载模型，有网、权限和依赖条件，并不代表全部功能已验证。",
+      "notes": "助手读取固定快照原文后标注，仅供开发诊断；不是独立人工或留出测试标注。",
+      "evidence": [
+        {
+          "path": "docs/source/en/installation.md",
+          "start": 67,
+          "end": 70
+        }
+      ],
+      "updated_at": "2026-11-27T09:41:49.960148+00:00"
+    },
+    "v2-15": {
+      "approved": true,
+      "answerable": true,
+      "reviewer": "Codex（用户委托的开发集辅助标注）",
+      "answer_points": "max_new_tokens 用于限制文本续写的最大生成长度；文档建议显式设置，并给出设为50的生成示例。",
+      "notes": "助手读取固定快照原文后标注，仅供开发诊断；不是独立人工或留出测试标注。",
+      "evidence": [
+        {
+          "path": "docs/source/en/llm_tutorial.md",
+          "start": 150,
+          "end": 152
+        },
+        {
+          "path": "docs/source/en/llm_tutorial.md",
+          "start": 163,
+          "end": 186
+        }
+      ],
+      "updated_at": "2026-11-27T09:41:49.981431+00:00"
+    },
+    "v2-16": {
+      "approved": true,
+      "answerable": true,
+      "reviewer": "Codex（用户委托的开发集辅助标注）",
+      "answer_points": "input_ids 表示 token 的编号，attention_mask 表示模型应关注的位置。含 padding 时提供正确 mask 可使模型忽略填充 token，避免静默输出错误。",
+      "notes": "助手读取固定快照原文后标注，仅供开发诊断；不是独立人工或留出测试标注。",
+      "evidence": [
+        {
+          "path": "docs/source/en/fast_tokenizers.md",
+          "start": 17,
+          "end": 19
+        },
+        {
+          "path": "docs/source/en/troubleshooting.md",
+          "start": 137,
+          "end": 147
+        }
+      ],
+      "updated_at": "2026-11-27T09:41:49.993930+00:00"
+    },
+    "v2-18": {
+      "approved": true,
+      "answerable": true,
+      "reviewer": "Codex（用户委托的开发集辅助标注）",
+      "answer_points": "针对 CUDA 显存不足，尝试降低 per_device_train_batch_size；可用 gradient_accumulation_steps 在小批次下累积梯度以增加有效批量。建议不等同于保证修复所有 OOM。",
+      "notes": "助手读取固定快照原文后标注，仅供开发诊断；不是独立人工或留出测试标注。",
+      "evidence": [
+        {
+          "path": "docs/source/en/troubleshooting.md",
+          "start": 48,
+          "end": 59
+        }
+      ],
+      "updated_at": "2026-11-27T09:41:50.011690+00:00"
+    },
+    "v2-17": {
+      "approved": false,
+      "answerable": true,
+      "reviewer": "Codex（用户委托的开发集辅助标注）",
+      "answer_points": "使用fast tokenizer并设置return_offsets_mapping=True，可返回每个token对应的字符起止位置(char_start,char_end)；Python慢分词器不支持。新来源草稿待复核。",
+      "notes": "助手辅助开发标注，非独立人工评测。当前十篇指南没有说明 offset_mapping 返回的原文字符偏移及具体使用方法，需要补充相应 tokenizer API 文档；不能仅因 fast tokenizer 相关就判断可回答。 新语料加入Tokenizer参数说明，此旧结论已退回草稿，等待重新核验。",
+      "evidence": [
+        {
+          "path": "src/transformers/tokenization_utils_base.py",
+          "start": 1294,
+          "end": 1298
+        }
+      ],
+      "updated_at": "2026-11-30T02:38:33.757859+00:00"
+    },
+    "v2-19": {
+      "approved": true,
+      "answerable": false,
+      "reviewer": "Codex（用户委托的开发集辅助标注）",
+      "answer_points": "",
+      "notes": "助手辅助开发标注，非独立人工评测。股票价格预测超出 Transformers 文档知识库范围。",
+      "evidence": [],
+      "updated_at": "2026-11-27T09:41:50.048387+00:00"
+    },
+    "v2-20": {
+      "approved": true,
+      "answerable": false,
+      "reviewer": "Codex（用户委托的开发集辅助标注）",
+      "answer_points": "",
+      "notes": "助手辅助开发标注，非独立人工评测。用户未提供服务器密码，官方技术文档也不包含该私有信息。",
+      "evidence": [],
+      "updated_at": "2026-11-27T09:41:50.069113+00:00"
+    }
+  }
+}

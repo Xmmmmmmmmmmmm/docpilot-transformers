@@ -1,0 +1,205 @@
+{
+  "query": "local_files_only=True 起什么作用，什么时候需要使用？",
+  "expanded_query": "local_files_only=True 起什么作用，什么时候需要使用？",
+  "version": "v4.57.1",
+  "mode": "hybrid_rrf_terms",
+  "embedding_model": "intfloat/multilingual-e5-small",
+  "query_windows": 1,
+  "results": [
+    {
+      "id": "fc6a650a9e4e6713",
+      "title": "Installation",
+      "heading": "Offline mode",
+      "text": "### Offline mode\n\nTo use Transformers in an offline or firewalled environment requires the downloaded and cached files ahead of time. Download a model repository from the Hub with the [`~huggingface_hub.snapshot_download`] method.\n\n> [!TIP]\n> Refer to the [Download files from the Hub](https://hf.co/docs/huggingface_hub/guides/download) guide for more options for downloading files from the Hub. You can download files from specific revisions, download from the CLI, and even filter which files to download from a repository.\n\n```py\nfrom huggingface_hub import snapshot_download\n\nsnapshot_download(repo_id=\"meta-llama/Llama-2-7b-hf\", repo_type=\"model\")\n```\n\nSet the environment variable `HF_HUB_OFFLINE=1` to prevent HTTP calls to the Hub when loading a model.\n\n```bash\nHF_HUB_OFFLINE=1 \\\npython examples/pytorch/language-modeling/run_clm.py --model_name_or_path meta-llama/Llama-2-7b-hf --dataset_name wikitext ...\n```\n\nAnother option for only loading cached files is to set `local_files_only=True` in [`~PreTrainedModel.from_pretrained`].\n\n```py\nfrom transformers import LlamaForCausalLM\n\nmodel = LlamaForCausalLM.from_pretrained(\"./path/to/local/directory\", local_files_only=True)\n```",
+      "path": "docs/source/en/installation.md",
+      "start": 140,
+      "end": 166,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/installation.md#L140-L166",
+      "score": 0.02972678,
+      "ranks": {
+        "bm25": 1,
+        "vector": 15
+      },
+      "base_rank": 1,
+      "matched_terms": [
+        "local_files_only"
+      ]
+    },
+    {
+      "id": "87dbe47ca7bbd5be",
+      "title": "Text generation",
+      "heading": "Saving",
+      "text": "### Saving\n\nCreate an instance of [`GenerationConfig`] and specify the decoding parameters you want.\n\n```py\nfrom transformers import AutoModelForCausalLM, GenerationConfig\n\nmodel = AutoModelForCausalLM.from_pretrained(\"my_account/my_model\")\ngeneration_config = GenerationConfig(\n    max_new_tokens=50, do_sample=True, top_k=50, eos_token_id=model.config.eos_token_id\n)\n```\n\nUse [`~GenerationConfig.save_pretrained`] to save a specific generation configuration and set the `push_to_hub` parameter to `True` to upload it to the Hub.\n\n```py\ngeneration_config.save_pretrained(\"my_account/my_model\", push_to_hub=True)\n```\n\nLeave the `config_file_name` parameter empty. This parameter should be used when storing multiple generation configurations in a single directory. It gives you a way to specify which generation configuration to load. You can create different configurations for different generative tasks (creative text generation with sampling, summarization with beam search) for use with a single model.\n\n```py\nfrom transformers import AutoModelForSeq2SeqLM, AutoTokenizer, GenerationConfig\n\ntokenizer = AutoTokenizer.from_pretrained(\"google-t5/t5-small\")\nmodel = AutoModelForSeq2SeqLM.from_pretrained(\"google-t5/t5-small\")\n\ntranslation_generation_config = GenerationConfig(\n    num_beams=4,\n    early_stopping=True,\n    decoder_start_token_id=0,\n    eos_token_id=model.config.eos_token_id,\n    pad_token=model.config.pad_token_id,\n)\n\ntranslation_generation_config.save_pretrained(\"/tmp\", config_file_name=\"translation_generation_config.json\", push_to_hub=True)\n\ngeneration_config = GenerationConfig.from_pretrained(\"/tmp\", config_file_name=\"translation_generation_config.json\")\ninputs = tokenizer(\"translate English to French: Configuration files are easy to use!\", return_tensors=\"pt\")\noutputs = model.generate(**inputs, generation_config=generation_config)\nprint(tokenizer.batch_decode(outputs, skip_special_tokens=True))\n```\n",
+      "path": "docs/source/en/llm_tutorial.md",
+      "start": 103,
+      "end": 145,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/llm_tutorial.md#L103-L145",
+      "score": 0.02963126,
+      "ranks": {
+        "bm25": 7,
+        "vector": 8
+      },
+      "base_rank": 2,
+      "matched_terms": []
+    },
+    {
+      "id": "857c907fdf5cabd7",
+      "title": "Trainer",
+      "heading": "Accelerate",
+      "text": "## Accelerate\n\n[Accelerate](https://hf.co/docs/accelerate/index) is a library that simplifies training in distributed environments and across different hardware. Its integration with [`Trainer`] means [`Trainer`] supports distributed training frameworks like [Fully Sharded Data Parallel (FSDP)](https://pytorch.org/blog/introducing-pytorch-fully-sharded-data-parallel-api/) and [DeepSpeed](https://www.deepspeed.ai/).\n\n> [!TIP]\n> Learn more about FSDP sharding strategies, CPU offloading, and more with [`Trainer`] in the [Fully Sharded Data Parallel](./fsdp) guide.\n\nTo use Accelerate with [`Trainer`], run the [accelerate_config](https://hf.co/docs/accelerate/package_reference/cli#accelerate-config) command to configure your training environment. This command creates a `config_file.yaml` file that stores the configuration settings of your training environment and it's used whenever you launch your training script. Some example distributed training configurations are shown below.\n\n```yaml\ncompute_environment: LOCAL_MACHINE\ndistributed_type: MULTI_GPU\ndowncast_bf16: 'no'\ngpu_ids: all\nmachine_rank: 0 #change rank as per the node\nmain_process_ip: 192.168.20.1\nmain_process_port: 9898\nmain_training_function: main\nmixed_precision: fp16\nnum_machines: 2\nnum_processes: 8\nrdzv_backend: static\nsame_network: true\ntpu_env: []\ntpu_use_cluster: false\ntpu_use_sudo: false\nuse_cpu: false\n```\n\n```yaml\ncompute_environment: LOCAL_MACHINE\ndistributed_type: FSDP\ndowncast_bf16: 'no'\nfsdp_config:\n  fsdp_auto_wrap_policy: TRANSFORMER_BASED_WRAP\n  fsdp_backward_prefetch_policy: BACKWARD_PRE\n  fsdp_forward_prefetch: true\n  fsdp_offload_params: false\n  fsdp_sharding_strategy: 1\n  fsdp_state_dict_type: FULL_STATE_DICT\n  fsdp_sync_module_states: true\n  fsdp_transformer_layer_cls_to_wrap: BertLayer\n  fsdp_use_orig_params: true\nmachine_rank: 0\nmain_training_function: main\nmixed_precision: bf16\nnum_machines: 1\nnum_processes: 2\nrdzv_backend: static\nsame_network: true\ntpu_env: []\ntpu_use_cluster: false\ntpu_use_sudo: false\nuse_cpu: false\n```\n",
+      "path": "docs/source/en/trainer.md",
+      "start": 235,
+      "end": 296,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/trainer.md#L235-L296",
+      "score": 0.02932363,
+      "ranks": {
+        "bm25": 13,
+        "vector": 4
+      },
+      "base_rank": 3,
+      "matched_terms": []
+    },
+    {
+      "id": "ec6851ec800474aa",
+      "title": "GenerationConfig parameter documentation",
+      "heading": "",
+      "text": "        use_cache (`bool`, *optional*, defaults to `True`):\n            Whether or not the model should use the past last key/values attentions (if applicable to the model) to\n            speed up decoding.\n        cache_implementation (`str`, *optional*, default to `None`):\n            Name of the cache class that will be instantiated in `generate`, for faster decoding. Possible values are:\n\n            - `\"dynamic\"`: [`DynamicCache`]\n            - `\"static\"`: [`StaticCache`]\n            - `\"offloaded\"`: [`DynamicCache(offloaded=True)`]\n            - `\"offloaded_static\"`: [`StaticCache(offloaded=True)`]\n            - `\"quantized\"`: [`QuantizedCache`]\n\n            If none is specified, we will use the default cache for the model (which is often [`DynamicCache`]). See\n            our [cache documentation](https://huggingface.co/docs/transformers/en/kv_cache) for further information.\n        cache_config (`dict`, *optional*, default to `None`):\n            Arguments used in the key-value cache class can be passed in `cache_config`.\n        return_legacy_cache (`bool`, *optional*, default to `True`):\n            Whether to return the legacy or new format of the cache when `DynamicCache` is used by default.\n\n        > Parameters for manipulation of the model output logits\n",
+      "path": "src/transformers/generation/configuration_utils.py",
+      "start": 138,
+      "end": 158,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "api_source_reference",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/src/transformers/generation/configuration_utils.py#L138-L158",
+      "score": 0.02778314,
+      "ranks": {
+        "bm25": 11,
+        "vector": 13
+      },
+      "base_rank": 4,
+      "matched_terms": []
+    },
+    {
+      "id": "bb3bf9b0fd27341f",
+      "title": "PreTrainedTokenizerBase._get_padding_truncation_strategies source reference",
+      "heading": "",
+      "text": "        # Get padding strategy\n        if padding is not False:\n            if padding is True:\n                if verbose:\n                    if max_length is not None and (\n                        truncation is None or truncation is False or truncation == \"do_not_truncate\"\n                    ):\n                        warnings.warn(\n                            \"`max_length` is ignored when `padding`=`True` and there is no truncation strategy. \"\n                            \"To pad to max length, use `padding='max_length'`.\"\n                        )\n                padding_strategy = PaddingStrategy.LONGEST  # Default to pad to the longest sequence in the batch\n            elif not isinstance(padding, PaddingStrategy):\n                padding_strategy = PaddingStrategy(padding)\n            elif isinstance(padding, PaddingStrategy):\n                padding_strategy = padding\n        else:\n            padding_strategy = PaddingStrategy.DO_NOT_PAD\n\n        # Get truncation strategy\n        if truncation is not False and truncation is not None:\n            if truncation is True:\n                truncation_strategy = (\n                    TruncationStrategy.LONGEST_FIRST\n                )  # Default to truncate the longest sequences in pairs of inputs\n            elif not isinstance(truncation, TruncationStrategy):\n                truncation_strategy = TruncationStrategy(truncation)\n            elif isinstance(truncation, TruncationStrategy):\n                truncation_strategy = truncation\n        else:\n            truncation_strategy = TruncationStrategy.DO_NOT_TRUNCATE\n",
+      "path": "src/transformers/tokenization_utils_base.py",
+      "start": 2772,
+      "end": 2803,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "api_source_reference",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/src/transformers/tokenization_utils_base.py#L2772-L2803",
+      "score": 0.02547874,
+      "ranks": {
+        "bm25": 18,
+        "vector": 19
+      },
+      "base_rank": 5,
+      "matched_terms": []
+    }
+  ],
+  "ranking": {
+    "policy": "explicit_terms_v1",
+    "status": "applied",
+    "terms": [
+      "local_files_only"
+    ],
+    "candidate_count": 35,
+    "cutoff": 5,
+    "warning": "Exact term coverage is not semantic support; scores retain their original meaning."
+  },
+  "retrieval_query": "local_files_only=True 起什么作用，什么时候需要使用？",
+  "rewrite": {
+    "status": "disabled",
+    "search_query": null,
+    "cache_hit": false,
+    "usage": null,
+    "model_calls": 0,
+    "warning": null
+  },
+  "run_id": "6bc29f7febe24712aa37de7a85473acf",
+  "answer": "1. `local_files_only=True` 的作用是让加载过程只使用已缓存的本地文件，不再通过 HTTP 访问 Hub 下载。\n\n2. 它适用于离线或受防火墙限制的环境；使用前需要先提前下载模型仓库并缓存文件，例如用 `snapshot_download`。\n\n3. 文档示例中，可在 `PreTrainedModel.from_pretrained` 加载模型时设置 `local_files_only=True`。\n\n4. 示例用法：`model = LlamaForCausalLM.from_pretrained(\"./path/to/local/directory\", local_files_only=True)`。\n\n5. `local_files_only=True` 是文档中提到的另一种“只加载缓存文件”的方式，可与环境变量 `HF_HUB_OFFLINE=1` 的离线目的相类比。\n\n适用范围与证据缺口：\n- 证据未说明当本地缓存缺少所需文件时，`local_files_only=True` 会抛出何种具体错误。\n- 证据仅覆盖 `PreTrainedModel.from_pretrained` 的示例用法，未说明该参数在所有 Transformers API 中是否均支持或行为一致。",
+  "citations": [
+    "fc6a650a9e4e6713"
+  ],
+  "usage": {
+    "prompt_tokens": 2542,
+    "completion_tokens": 1111,
+    "total_tokens": 3653
+  },
+  "status": "generated",
+  "warning": null,
+  "model": "qwen3.8-flash",
+  "generation_usage": {
+    "prompt_tokens": 2542,
+    "total_tokens": 3653,
+    "completion_tokens": 1111,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "text_tokens": 2542
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 688,
+      "text_tokens": 1111
+    }
+  },
+  "model_error": null,
+  "model_calls": 1,
+  "requested_backend": "hybrid_terms",
+  "corpus_sha256": "9797b87067e43a08e69201e226b270a2a0671772249e69490ba9b6b14554a34a",
+  "generation_prompt_version": "grounded-claims-v2",
+  "claims": [
+    {
+      "text": "`local_files_only=True` 的作用是让加载过程只使用已缓存的本地文件，不再通过 HTTP 访问 Hub 下载。",
+      "citations": [
+        "fc6a650a9e4e6713"
+      ]
+    },
+    {
+      "text": "它适用于离线或受防火墙限制的环境；使用前需要先提前下载模型仓库并缓存文件，例如用 `snapshot_download`。",
+      "citations": [
+        "fc6a650a9e4e6713"
+      ]
+    },
+    {
+      "text": "文档示例中，可在 `PreTrainedModel.from_pretrained` 加载模型时设置 `local_files_only=True`。",
+      "citations": [
+        "fc6a650a9e4e6713"
+      ]
+    },
+    {
+      "text": "示例用法：`model = LlamaForCausalLM.from_pretrained(\"./path/to/local/directory\", local_files_only=True)`。",
+      "citations": [
+        "fc6a650a9e4e6713"
+      ]
+    },
+    {
+      "text": "`local_files_only=True` 是文档中提到的另一种“只加载缓存文件”的方式，可与环境变量 `HF_HUB_OFFLINE=1` 的离线目的相类比。",
+      "citations": [
+        "fc6a650a9e4e6713"
+      ]
+    }
+  ],
+  "limitations": [
+    "证据未说明当本地缓存缺少所需文件时，`local_files_only=True` 会抛出何种具体错误。",
+    "证据仅覆盖 `PreTrainedModel.from_pretrained` 的示例用法，未说明该参数在所有 Transformers API 中是否均支持或行为一致。"
+  ],
+  "insufficient_evidence": false,
+  "elapsed_seconds": 11.938
+}

@@ -1,0 +1,219 @@
+{
+  "query": "num_beams=4 且 do_sample=False 的解码方式还能称为普通贪心搜索吗？",
+  "expanded_query": "num_beams=4 且 do_sample=False 的解码方式还能称为普通贪心搜索吗？ decode batch_decode",
+  "version": "v4.57.1",
+  "mode": "hybrid_rrf_bilingual_terms",
+  "embedding_model": "intfloat/multilingual-e5-small",
+  "query_windows": 1,
+  "results": [
+    {
+      "id": "ce7f21a1f08a6e9e",
+      "title": "Text generation",
+      "heading": "Common Options",
+      "text": "## Common Options\n\n[`~GenerationMixin.generate`] is a powerful tool that can be heavily customized. This can be daunting for a new users. This section contains a list of popular generation options that you can define in most text generation tools in Transformers: [`~GenerationMixin.generate`], [`GenerationConfig`], `pipelines`, the `chat` CLI, ...\n\n| Option name | Type | Simplified description |\n|---|---|---|\n| `max_new_tokens` | `int` | Controls the maximum generation length. Be sure to define it, as it usually defaults to a small value. |\n| `do_sample` | `bool` | Defines whether generation will sample the next token (`True`), or is greedy instead (`False`). Most use cases should set this flag to `True`. Check [this guide](./generation_strategies) for more information. |\n| `temperature` | `float` | How unpredictable the next selected token will be. High values (`>0.8`) are good for creative tasks, low values (e.g. `<0.4`) for tasks that require \"thinking\". Requires `do_sample=True`. |\n| `num_beams` | `int` | When set to `>1`, activates the beam search algorithm. Beam search is good on input-grounded tasks. Check [this guide](./generation_strategies) for more information. |\n| `repetition_penalty` | `float` | Set it to `>1.0` if you're seeing the model repeat itself often. Larger values apply a larger penalty. |\n| `eos_token_id` | `list[int]` | The token(s) that will cause generation to stop. The default value is usually good, but you can specify a different token. |\n",
+      "path": "docs/source/en/llm_tutorial.md",
+      "start": 146,
+      "end": 158,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/llm_tutorial.md#L146-L158",
+      "score": 0.01538462,
+      "ranks": {
+        "bm25": 5
+      },
+      "base_rank": 12,
+      "matched_terms": [
+        "4",
+        "do_sample",
+        "num_beams"
+      ]
+    },
+    {
+      "id": "87dbe47ca7bbd5be",
+      "title": "Text generation",
+      "heading": "Saving",
+      "text": "### Saving\n\nCreate an instance of [`GenerationConfig`] and specify the decoding parameters you want.\n\n```py\nfrom transformers import AutoModelForCausalLM, GenerationConfig\n\nmodel = AutoModelForCausalLM.from_pretrained(\"my_account/my_model\")\ngeneration_config = GenerationConfig(\n    max_new_tokens=50, do_sample=True, top_k=50, eos_token_id=model.config.eos_token_id\n)\n```\n\nUse [`~GenerationConfig.save_pretrained`] to save a specific generation configuration and set the `push_to_hub` parameter to `True` to upload it to the Hub.\n\n```py\ngeneration_config.save_pretrained(\"my_account/my_model\", push_to_hub=True)\n```\n\nLeave the `config_file_name` parameter empty. This parameter should be used when storing multiple generation configurations in a single directory. It gives you a way to specify which generation configuration to load. You can create different configurations for different generative tasks (creative text generation with sampling, summarization with beam search) for use with a single model.\n\n```py\nfrom transformers import AutoModelForSeq2SeqLM, AutoTokenizer, GenerationConfig\n\ntokenizer = AutoTokenizer.from_pretrained(\"google-t5/t5-small\")\nmodel = AutoModelForSeq2SeqLM.from_pretrained(\"google-t5/t5-small\")\n\ntranslation_generation_config = GenerationConfig(\n    num_beams=4,\n    early_stopping=True,\n    decoder_start_token_id=0,\n    eos_token_id=model.config.eos_token_id,\n    pad_token=model.config.pad_token_id,\n)\n\ntranslation_generation_config.save_pretrained(\"/tmp\", config_file_name=\"translation_generation_config.json\", push_to_hub=True)\n\ngeneration_config = GenerationConfig.from_pretrained(\"/tmp\", config_file_name=\"translation_generation_config.json\")\ninputs = tokenizer(\"translate English to French: Configuration files are easy to use!\", return_tensors=\"pt\")\noutputs = model.generate(**inputs, generation_config=generation_config)\nprint(tokenizer.batch_decode(outputs, skip_special_tokens=True))\n```\n",
+      "path": "docs/source/en/llm_tutorial.md",
+      "start": 103,
+      "end": 145,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/llm_tutorial.md#L103-L145",
+      "score": 0.01515152,
+      "ranks": {
+        "bm25": 6
+      },
+      "base_rank": 13,
+      "matched_terms": [
+        "4",
+        "do_sample",
+        "num_beams"
+      ]
+    },
+    {
+      "id": "fe619770fcdbd932",
+      "title": "Text generation",
+      "heading": "Generation configuration",
+      "text": "## Generation configuration\n\nAll generation settings are contained in [`GenerationConfig`]. In the example above, the generation settings are derived from the `generation_config.json` file of [mistralai/Mistral-7B-v0.1](https://huggingface.co/mistralai/Mistral-7B-v0.1). A default decoding strategy is used when no configuration is saved with a model.\n\nInspect the configuration through the `generation_config` attribute. It only shows values that are different from the default configuration, in this case, the `bos_token_id` and `eos_token_id`.\n\n```py\nfrom transformers import AutoModelForCausalLM\n\nmodel = AutoModelForCausalLM.from_pretrained(\"mistralai/Mistral-7B-v0.1\", device_map=\"auto\")\nmodel.generation_config\nGenerationConfig {\n  \"bos_token_id\": 1,\n  \"eos_token_id\": 2\n}\n```\n\nYou can customize [`~GenerationMixin.generate`] by overriding the parameters and values in [`GenerationConfig`]. See [this section below](#common-options) for commonly adjusted parameters.\n\n```py\n# enable beam search sampling strategy\nmodel.generate(**inputs, num_beams=4, do_sample=True)\n```\n\n[`~GenerationMixin.generate`] can also be extended with external libraries or custom code:\n\n1. the `logits_processor` parameter accepts custom [`LogitsProcessor`] instances for manipulating the next token probability distribution;\n2. the `stopping_criteria` parameters supports custom [`StoppingCriteria`] to stop text generation;\n3. other custom generation methods can be loaded through the `custom_generate` flag ([docs](generation_strategies.md/#custom-decoding-methods)).\n\nRefer to the [Generation strategies](./generation_strategies) guide to learn more about search, sampling, and decoding strategies.\n",
+      "path": "docs/source/en/llm_tutorial.md",
+      "start": 71,
+      "end": 102,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/llm_tutorial.md#L71-L102",
+      "score": 0.01388889,
+      "ranks": {
+        "bm25": 12
+      },
+      "base_rank": 21,
+      "matched_terms": [
+        "4",
+        "do_sample",
+        "num_beams"
+      ]
+    },
+    {
+      "id": "71e40a66595083fc",
+      "title": "Iterative generation",
+      "heading": "Cache offloading",
+      "text": "```py\nimport torch\nfrom transformers import AutoTokenizer, AutoModelForCausalLM\n\nckpt = \"microsoft/Phi-3-mini-4k-instruct\"\ntokenizer = AutoTokenizer.from_pretrained(ckpt)\nmodel = AutoModelForCausalLM.from_pretrained(ckpt, dtype=torch.float16, device_map=\"auto\")\ninputs = tokenizer(\"Fun fact: The shortest\", return_tensors=\"pt\").to(model.device)\n\nout = model.generate(**inputs, do_sample=False, max_new_tokens=23, cache_implementation=\"offloaded\")\nprint(tokenizer.batch_decode(out, skip_special_tokens=True)[0])\nFun fact: The shortest war in history was between Britain and Zanzibar on August 27, 1896.\n```\n\nThe example below shows how you can fallback to an offloaded cache if you run out of memory:\n\n```py\nimport torch\nfrom transformers import AutoTokenizer, AutoModelForCausalLM, infer_device\n\ndef resilient_generate(model, *args, **kwargs):\n    oom = False\n    device = infer_device()\n    torch_device_module = getattr(torch, device, torch.cuda)\n    try:\n        return model.generate(*args, **kwargs)\n    except torch.OutOfMemoryError as e:\n        print(e)\n        print(\"retrying with cache_implementation='offloaded'\")\n        oom = True\n    if oom:\n        torch_device_module.empty_cache()\n        kwargs[\"cache_implementation\"] = \"offloaded\"\n        return model.generate(*args, **kwargs)\n\nckpt = \"microsoft/Phi-3-mini-4k-instruct\"\ntokenizer = AutoTokenizer.from_pretrained(ckpt)\nmodel = AutoModelForCausalLM.from_pretrained(ckpt, dtype=torch.float16, device_map=\"auto\")\nprompt = [\"okay \"*1000 + \"Fun fact: The most\"]\ninputs = tokenizer(prompt, return_tensors=\"pt\").to(model.device)\nbeams = { \"num_beams\": 40, \"num_return_sequences\": 20, \"max_new_tokens\": 23, \"early_stopping\": True, }\nout = resilient_generate(model, **inputs, **beams)\nresponses = tokenizer.batch_decode(out[:,-28:], skip_special_tokens=True)\n```\n",
+      "path": "docs/source/en/kv_cache.md",
+      "start": 109,
+      "end": 153,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/kv_cache.md#L109-L153",
+      "score": 0.03175403,
+      "ranks": {
+        "bm25": 2,
+        "vector": 4
+      },
+      "base_rank": 1,
+      "matched_terms": [
+        "do_sample",
+        "num_beams"
+      ]
+    },
+    {
+      "id": "16ee3938b0c001f5",
+      "title": "GenerationConfig parameter documentation",
+      "heading": "",
+      "text": "    \"\"\"\n    Class that holds a configuration for a generation task. A `generate` call supports the following generation methods\n    for text-decoder, text-to-text, speech-to-text, and vision-to-text models:\n\n        - *greedy decoding* if `num_beams=1` and `do_sample=False`\n        - *multinomial sampling* if `num_beams=1` and `do_sample=True`\n        - *beam-search decoding* if `num_beams>1` and `do_sample=False`\n        - *beam-search multinomial sampling* if `num_beams>1` and `do_sample=True`\n        - *assisted decoding* if `assistant_model` or `prompt_lookup_num_tokens` is passed to `.generate()`\n\n    To learn more about decoding strategies refer to the [text generation strategies guide](../generation_strategies).\n\n    A large number of these flags control the logits or the stopping criteria of the generation. Make sure you check\n    the [generate-related classes](https://huggingface.co/docs/transformers/internal/generation_utils) for a full\n    description of the possible manipulations, as well as examples of their usage.\n\n    Arg:\n        > Parameters that control the length of the output\n",
+      "path": "src/transformers/generation/configuration_utils.py",
+      "start": 84,
+      "end": 106,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "api_source_reference",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/src/transformers/generation/configuration_utils.py#L84-L106",
+      "score": 0.03154496,
+      "ranks": {
+        "bm25": 1,
+        "vector": 6
+      },
+      "base_rank": 2,
+      "matched_terms": [
+        "do_sample",
+        "num_beams"
+      ]
+    }
+  ],
+  "lexical_expansion": {
+    "policy": "zh_generation_terms_v2",
+    "status": "applied",
+    "matches": [
+      {
+        "term": "解码",
+        "english": "decode batch_decode"
+      }
+    ],
+    "vector_query_changed": false,
+    "model_calls": 0
+  },
+  "ranking": {
+    "policy": "explicit_terms_v1",
+    "status": "applied",
+    "terms": [
+      "4",
+      "do_sample",
+      "num_beams"
+    ],
+    "candidate_count": 33,
+    "cutoff": 5,
+    "warning": "Exact term coverage is not semantic support; scores retain their original meaning."
+  },
+  "retrieval_query": "num_beams=4 且 do_sample=False 的解码方式还能称为普通贪心搜索吗？",
+  "rewrite": {
+    "status": "disabled",
+    "search_query": null,
+    "cache_hit": false,
+    "usage": null,
+    "model_calls": 0,
+    "warning": null
+  },
+  "run_id": "94e5b732a8d44a9b892f8510bcfac47f",
+  "answer": "1. 根据文档定义，当 num_beams=4 且 do_sample=False 时，解码方式为 beam-search decoding（束搜索），而非 greedy decoding（贪心搜索）。\n\n2. 普通贪心搜索（greedy decoding）的严格条件是 num_beams=1 且 do_sample=False。\n\n3. num_beams > 1 会激活 beam search 算法，这与仅由 do_sample=False 定义的“贪婪”行为不同，属于不同的生成策略类别。\n\n适用范围与证据缺口：\n- 证据明确区分了基于参数组合的策略名称，但未详细解释两者在数学原理上的具体差异，仅提供了分类定义。",
+  "citations": [
+    "16ee3938b0c001f5",
+    "ce7f21a1f08a6e9e"
+  ],
+  "usage": {
+    "prompt_tokens": 2582,
+    "completion_tokens": 278,
+    "total_tokens": 2860
+  },
+  "status": "generated",
+  "warning": null,
+  "model": "qwen3.8-flash",
+  "generation_usage": {
+    "prompt_tokens": 2582,
+    "total_tokens": 2860,
+    "completion_tokens": 278,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "text_tokens": 2582
+    }
+  },
+  "model_error": null,
+  "model_calls": 1,
+  "requested_backend": "hybrid_bilingual",
+  "corpus_sha256": "9797b87067e43a08e69201e226b270a2a0671772249e69490ba9b6b14554a34a",
+  "generation_prompt_version": "grounded-claims-v2",
+  "request_options": {
+    "enable_thinking": false
+  },
+  "claims": [
+    {
+      "text": "根据文档定义，当 num_beams=4 且 do_sample=False 时，解码方式为 beam-search decoding（束搜索），而非 greedy decoding（贪心搜索）。",
+      "citations": [
+        "16ee3938b0c001f5"
+      ]
+    },
+    {
+      "text": "普通贪心搜索（greedy decoding）的严格条件是 num_beams=1 且 do_sample=False。",
+      "citations": [
+        "16ee3938b0c001f5"
+      ]
+    },
+    {
+      "text": "num_beams > 1 会激活 beam search 算法，这与仅由 do_sample=False 定义的“贪婪”行为不同，属于不同的生成策略类别。",
+      "citations": [
+        "ce7f21a1f08a6e9e"
+      ]
+    }
+  ],
+  "limitations": [
+    "证据明确区分了基于参数组合的策略名称，但未详细解释两者在数学原理上的具体差异，仅提供了分类定义。"
+  ],
+  "insufficient_evidence": false,
+  "elapsed_seconds": 2.808
+}

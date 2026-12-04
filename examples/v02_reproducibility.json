@@ -1,0 +1,121 @@
+{
+  "date": "2026-12-01",
+  "candidate": "0.2.0-review",
+  "status": "passed",
+  "model_api_calls": 0,
+  "credentials_removed": true,
+  "bootstrap": {
+    "status": "prepared",
+    "files": 33,
+    "chunks": 293,
+    "index_sha256": "9797b87067e43a08e69201e226b270a2a0671772249e69490ba9b6b14554a34a",
+    "api_calls": 0,
+    "network_downloads": 0,
+    "source": "local_verified_cache"
+  },
+  "vectors": {
+    "model": "intfloat/multilingual-e5-small",
+    "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "preprocessing": "e5-prefix-mean-normalized-window512-stride64-v1",
+    "model_sha256": "ca456c06b3a9505ddfd9131408916dd79290368331e7d76bb621f1cba6bc8665",
+    "corpus_sha256": "9797b87067e43a08e69201e226b270a2a0671772249e69490ba9b6b14554a34a",
+    "vector_sha256": "e0f06a776c618b52dbfcbb1a454bdff6d9e1fc7b4853bbd1742d831a7e5e8a04",
+    "dimensions": 384,
+    "chunks": 293,
+    "windows": 386,
+    "elapsed_seconds": 37.693
+  },
+  "model_acquisition": "verified_cached_files_no_weight_redownload",
+  "http_smoke": "passed",
+  "steps": [
+    {
+      "name": "create_venv",
+      "exit_code": 0,
+      "seconds": 7.39
+    },
+    {
+      "name": "credential_check",
+      "exit_code": 0,
+      "seconds": 0.342
+    },
+    {
+      "name": "bootstrap",
+      "exit_code": 0,
+      "seconds": 0.56
+    },
+    {
+      "name": "restore_demo",
+      "exit_code": 0,
+      "seconds": 0.322
+    },
+    {
+      "name": "prepare_review",
+      "exit_code": 0,
+      "seconds": 0.3
+    },
+    {
+      "name": "score_answers",
+      "exit_code": 0,
+      "seconds": 0.381
+    },
+    {
+      "name": "score_evidence",
+      "exit_code": 0,
+      "seconds": 0.37
+    },
+    {
+      "name": "stdlib_tests",
+      "exit_code": 0,
+      "seconds": 1.444
+    },
+    {
+      "name": "frontend_tests",
+      "exit_code": 0,
+      "seconds": 0.31
+    },
+    {
+      "name": "keyword_query",
+      "exit_code": 0,
+      "seconds": 0.306
+    },
+    {
+      "name": "install_vector",
+      "exit_code": 0,
+      "seconds": 42.957
+    },
+    {
+      "name": "pip_check",
+      "exit_code": 0,
+      "seconds": 0.876
+    },
+    {
+      "name": "dependency_freeze",
+      "exit_code": 0,
+      "seconds": 0.825
+    },
+    {
+      "name": "build_vectors",
+      "exit_code": 0,
+      "seconds": 42.898
+    },
+    {
+      "name": "full_tests",
+      "exit_code": 0,
+      "seconds": 1.516
+    },
+    {
+      "name": "vector_query",
+      "exit_code": 0,
+      "seconds": 4.937
+    },
+    {
+      "name": "bilingual_comparison",
+      "exit_code": 0,
+      "seconds": 5.283
+    }
+  ],
+  "tested_source_archive_sha256": "f9f61f9da0cfce3fff611b5e24847a8f636ab5d41fc5d8847ecde66b8b1adb0a",
+  "tested_runtime_files_match_current": true,
+  "tested_runtime_file_count": 89,
+  "note": "Fresh Windows/Python 3.13 venv, new CPU dependency install; verified cached raw sources and model weights. Documentation/proof files may be added after the tested snapshot. No online GitHub CI claim."
+}

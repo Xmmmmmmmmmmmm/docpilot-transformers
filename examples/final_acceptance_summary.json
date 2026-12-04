@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-01",
+  "type": "final_automated_acceptance",
+  "model_calls": 12,
+  "total_tokens": 38780,
+  "max_model_calls": 13,
+  "prospective_cases": 10,
+  "prospective_accepted": 5,
+  "prospective_outcomes": {
+    "not_passed": 5,
+    "supported_answer": 2,
+    "safe_partial": 2,
+    "correct_refusal": 1
+  },
+  "gold_points_hit": 9,
+  "gold_points_total": 15,
+  "source_audit_before_generation": true,
+  "no_serving_tuning": true,
+  "independent_human_evaluation": false,
+  "live_recovery": "passed",
+  "live_recovery_run_id": "7c2d96864599412f9e9f1db1f30c5762",
+  "repeated_resume_no_extra_request": true,
+  "manual_pending": [
+    "owner_demo_and_code_understanding",
+    "external_user_trial"
+  ],
+  "published": false
+}

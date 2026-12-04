@@ -1,0 +1,23 @@
+{
+  "id": "docpilot-quality-v1",
+  "frozen_date": "2026-12-01",
+  "version": "v4.57.1",
+  "cases_sha256": "0b0085d39b198fc6164ec447058805bcc1e8e9c584553f6cd0eb5ba4aee07e13",
+  "corpus_sha256": "9797b87067e43a08e69201e226b270a2a0671772249e69490ba9b6b14554a34a",
+  "model": "qwen3.8-flash",
+  "backend": "hybrid_bilingual",
+  "max_output_tokens_per_request": 1800,
+  "splits": {
+    "development": 9,
+    "prospective_test": 10
+  },
+  "request_options": {
+    "dashscope_enable_thinking": false
+  },
+  "review_origin": "assistant_assisted",
+  "prospective_test_used_for_tuning": false,
+  "independent_human_test": false,
+  "gold_retrieval_spans": "not_yet_annotated",
+  "comparison": "same_model_corpus_backend_options; prompts/workflow differ; report actual calls/tokens and gaps; no assumed improvement",
+  "freeze_rule": "Change cases/rubrics/model/corpus only under a new protocol version; after viewing test results, future tuning makes those cases development."
+}

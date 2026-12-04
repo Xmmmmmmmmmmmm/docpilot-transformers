@@ -1,0 +1,3572 @@
+{
+  "split": "development",
+  "dataset": "dev_v2.jsonl",
+  "dataset_sha256": "8a7ab3f12b95badc733e2efb99f96f8d0f02bc63e6fefc2a685f8e556fcf275c",
+  "model_calls": 0,
+  "model": "qwen3.8-flash",
+  "version": "v4.57.1",
+  "metric": "expected_file_hit_at_5",
+  "not_answer_accuracy": true,
+  "warning": "Author-written development cases. File-level labels only. Cached rewrite coverage and fallback are explicit. No-answer cases require manual review. No held-out test results.",
+  "variants": {
+    "bm25": {
+      "hits": 10,
+      "scored_total": 18,
+      "manual_review_count": 2,
+      "cache_hit_count": 0,
+      "cache_miss_count": 0,
+      "rows": [
+        {
+          "id": "v2-01",
+          "query": "句子有长有短，怎样拼成同一个批次送进模型？",
+          "hit": false,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0001,
+          "rewrite_status": "disabled",
+          "retrieval_query": "句子有长有短，怎样拼成同一个批次送进模型？",
+          "retrieved": []
+        },
+        {
+          "id": "v2-02",
+          "query": "只想处理句子前面的一部分，超过规定长度的内容不要了，该怎么设置？",
+          "hit": false,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0001,
+          "rewrite_status": "disabled",
+          "retrieval_query": "只想处理句子前面的一部分，超过规定长度的内容不要了，该怎么设置？",
+          "retrieved": []
+        },
+        {
+          "id": "v2-03",
+          "query": "padding='longest' 与 padding='max_length' 有什么区别？",
+          "hit": true,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0005,
+          "rewrite_status": "disabled",
+          "retrieval_query": "padding='longest' 与 padding='max_length' 有什么区别？",
+          "retrieved": [
+            {
+              "id": "bb3bf9b0fd27341f",
+              "path": "src/transformers/tokenization_utils_base.py",
+              "start": 2772,
+              "end": 2803
+            },
+            {
+              "id": "6f60c5eb5153b34b",
+              "path": "docs/source/en/pad_truncation.md",
+              "start": 17,
+              "end": 32
+            },
+            {
+              "id": "f718a78061478c7f",
+              "path": "docs/source/en/pad_truncation.md",
+              "start": 50,
+              "end": 71
+            },
+            {
+              "id": "9a0967d4456ca173",
+              "path": "docs/source/en/pad_truncation.md",
+              "start": 33,
+              "end": 49
+            },
+            {
+              "id": "a96b38bc4c0c4623",
+              "path": "src/transformers/tokenization_utils_base.py",
+              "start": 2804,
+              "end": 2839
+            }
+          ]
+        },
+        {
+          "id": "v2-04",
+          "query": "返回 PyTorch 张量时 return_tensors 应该填什么？",
+          "hit": false,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0003,
+          "rewrite_status": "disabled",
+          "retrieval_query": "返回 PyTorch 张量时 return_tensors 应该填什么？",
+          "retrieved": [
+            {
+              "id": "02881427ff1d6ec5",
+              "path": "docs/source/en/perf_infer_gpu_one.md",
+              "start": 194,
+              "end": 218
+            },
+            {
+              "id": "6a2fd81a2d653a4e",
+              "path": "docs/source/en/image_processors.md",
+              "start": 17,
+              "end": 44
+            },
+            {
+              "id": "8aac5b93c2779f8a",
+              "path": "docs/source/en/installation.md",
+              "start": 21,
+              "end": 24
+            },
+            {
+              "id": "ba85b695f19294b8",
+              "path": "docs/source/en/perf_infer_cpu.md",
+              "start": 61,
+              "end": 80
+            },
+            {
+              "id": "7f8ec5d640b946fc",
+              "path": "docs/source/en/perf_train_gpu_one.md",
+              "start": 219,
+              "end": 222
+            }
+          ]
+        },
+        {
+          "id": "v2-05",
+          "query": "怎样把角色和消息列表转换成聊天模型需要的输入格式？",
+          "hit": false,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0,
+          "rewrite_status": "disabled",
+          "retrieval_query": "怎样把角色和消息列表转换成聊天模型需要的输入格式？",
+          "retrieved": []
+        },
+        {
+          "id": "v2-06",
+          "query": "apply_chat_template 的 add_generation_prompt 起什么作用？",
+          "hit": true,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0002,
+          "rewrite_status": "disabled",
+          "retrieval_query": "apply_chat_template 的 add_generation_prompt 起什么作用？",
+          "retrieved": [
+            {
+              "id": "328f3e202a0fcd0c",
+              "path": "docs/source/en/chat_templating.md",
+              "start": 129,
+              "end": 172
+            },
+            {
+              "id": "e8d67b915441365e",
+              "path": "docs/source/en/chat_templating.md",
+              "start": 192,
+              "end": 193
+            },
+            {
+              "id": "d6fcab8f99353120",
+              "path": "docs/source/en/chat_templating.md",
+              "start": 173,
+              "end": 191
+            },
+            {
+              "id": "9f20b48227b86038",
+              "path": "docs/source/en/chat_templating.md",
+              "start": 194,
+              "end": 227
+            },
+            {
+              "id": "c672b92f3af0f20f",
+              "path": "docs/source/en/chat_templating.md",
+              "start": 76,
+              "end": 124
+            }
+          ]
+        },
+        {
+          "id": "v2-07",
+          "query": "BPE 和 WordPiece 分词方式有何区别？",
+          "hit": true,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0002,
+          "rewrite_status": "disabled",
+          "retrieval_query": "BPE 和 WordPiece 分词方式有何区别？",
+          "retrieved": [
+            {
+              "id": "4a52e070ff3a2583",
+              "path": "docs/source/en/tokenizer_summary.md",
+              "start": 213,
+              "end": 229
+            },
+            {
+              "id": "0057c56f18ddb3e4",
+              "path": "docs/source/en/tokenizer_summary.md",
+              "start": 17,
+              "end": 35
+            },
+            {
+              "id": "00939aadbc92f0b4",
+              "path": "docs/source/en/tokenizer_summary.md",
+              "start": 201,
+              "end": 212
+            },
+            {
+              "id": "3dc3c3b8692dcccc",
+              "path": "docs/source/en/tokenizer_summary.md",
+              "start": 230,
+              "end": 258
+            },
+            {
+              "id": "c8a94256e62621c1",
+              "path": "docs/source/en/tokenizer_summary.md",
+              "start": 140,
+              "end": 167
+            }
+          ]
+        },
+        {
+          "id": "v2-08",
+          "query": "SentencePiece 在分词流程中解决什么问题？",
+          "hit": true,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0001,
+          "rewrite_status": "disabled",
+          "retrieval_query": "SentencePiece 在分词流程中解决什么问题？",
+          "retrieved": [
+            {
+              "id": "c0f49a1fcfdb415e",
+              "path": "docs/source/en/tokenizer_summary.md",
+              "start": 267,
+              "end": 282
+            },
+            {
+              "id": "b07220055d6dd0b1",
+              "path": "docs/source/en/tokenizer_summary.md",
+              "start": 131,
+              "end": 139
+            },
+            {
+              "id": "0057c56f18ddb3e4",
+              "path": "docs/source/en/tokenizer_summary.md",
+              "start": 17,
+              "end": 35
+            },
+            {
+              "id": "3067acc2f1d92036",
+              "path": "docs/source/en/tokenizer_summary.md",
+              "start": 259,
+              "end": 266
+            },
+            {
+              "id": "66db8d81cc382730",
+              "path": "docs/source/en/fast_tokenizers.md",
+              "start": 225,
+              "end": 284
+            }
+          ]
+        },
+        {
+          "id": "v2-09",
+          "query": "pipeline 一次处理多条数据时，batch_size 越大一定越快吗？",
+          "hit": true,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0002,
+          "rewrite_status": "disabled",
+          "retrieval_query": "pipeline 一次处理多条数据时，batch_size 越大一定越快吗？",
+          "retrieved": [
+            {
+              "id": "77ef620a8bb87330",
+              "path": "docs/source/en/pipeline_tutorial.md",
+              "start": 169,
+              "end": 205
+            },
+            {
+              "id": "346d20a2d1eecd24",
+              "path": "docs/source/en/pipeline_tutorial.md",
+              "start": 299,
+              "end": 328
+            },
+            {
+              "id": "c9556ab2a9e62006",
+              "path": "docs/source/en/pipeline_tutorial.md",
+              "start": 274,
+              "end": 298
+            },
+            {
+              "id": "f57bb72a4281c89c",
+              "path": "docs/source/en/pipeline_tutorial.md",
+              "start": 85,
+              "end": 112
+            },
+            {
+              "id": "031db08d5789f54c",
+              "path": "docs/source/en/quicktour.md",
+              "start": 115,
+              "end": 185
+            }
+          ]
+        },
+        {
+          "id": "v2-10",
+          "query": "怎样用 from_pretrained 读取本地目录里的模型权重？",
+          "hit": true,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0002,
+          "rewrite_status": "disabled",
+          "retrieval_query": "怎样用 from_pretrained 读取本地目录里的模型权重？",
+          "retrieved": [
+            {
+              "id": "80cfbc235f2c3832",
+              "path": "docs/source/en/processors.md",
+              "start": 42,
+              "end": 81
+            },
+            {
+              "id": "029bc4766a96dbbd",
+              "path": "docs/source/en/generation_strategies.md",
+              "start": 145,
+              "end": 157
+            },
+            {
+              "id": "a6d1648fd13ec8af",
+              "path": "docs/source/en/models.md",
+              "start": 48,
+              "end": 97
+            },
+            {
+              "id": "8d50fc2d7cd47e58",
+              "path": "docs/source/en/quantization/bitsandbytes.md",
+              "start": 173,
+              "end": 193
+            },
+            {
+              "id": "eb3737a71497496b",
+              "path": "docs/source/en/models.md",
+              "start": 17,
+              "end": 33
+            }
+          ]
+        },
+        {
+          "id": "v2-11",
+          "query": "AutoModelForCausalLM 和 AutoModel 应如何选择？",
+          "hit": true,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0002,
+          "rewrite_status": "disabled",
+          "retrieval_query": "AutoModelForCausalLM 和 AutoModel 应如何选择？",
+          "retrieved": [
+            {
+              "id": "b62a6c07f47821eb",
+              "path": "docs/source/en/models.md",
+              "start": 221,
+              "end": 258
+            },
+            {
+              "id": "a6d1648fd13ec8af",
+              "path": "docs/source/en/models.md",
+              "start": 48,
+              "end": 97
+            },
+            {
+              "id": "321eb1c51168eb29",
+              "path": "docs/source/en/troubleshooting.md",
+              "start": 158,
+              "end": 174
+            },
+            {
+              "id": "cc70807e6f1a4925",
+              "path": "docs/source/en/models.md",
+              "start": 113,
+              "end": 173
+            },
+            {
+              "id": "f8bd32117beac0e2",
+              "path": "docs/source/en/models.md",
+              "start": 34,
+              "end": 47
+            }
+          ]
+        },
+        {
+          "id": "v2-12",
+          "query": "电脑无法连接 Hugging Face 时，怎样使用已经下载好的文件？",
+          "hit": false,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0002,
+          "rewrite_status": "disabled",
+          "retrieval_query": "电脑无法连接 Hugging Face 时，怎样使用已经下载好的文件？",
+          "retrieved": [
+            {
+              "id": "66c8800c166b3593",
+              "path": "docs/source/en/quantization/overview.md",
+              "start": 47,
+              "end": 53
+            },
+            {
+              "id": "029bc4766a96dbbd",
+              "path": "docs/source/en/generation_strategies.md",
+              "start": 145,
+              "end": 157
+            },
+            {
+              "id": "765c1018a2cf8576",
+              "path": "docs/source/en/generation_strategies.md",
+              "start": 71,
+              "end": 95
+            },
+            {
+              "id": "65441c1ffd4c4d0a",
+              "path": "docs/source/en/quicktour.md",
+              "start": 29,
+              "end": 69
+            },
+            {
+              "id": "4b9492da253bfabd",
+              "path": "docs/source/en/generation_strategies.md",
+              "start": 161,
+              "end": 182
+            }
+          ]
+        },
+        {
+          "id": "v2-13",
+          "query": "能不能把下载的文件放到指定的硬盘目录？",
+          "hit": false,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0,
+          "rewrite_status": "disabled",
+          "retrieval_query": "能不能把下载的文件放到指定的硬盘目录？",
+          "retrieved": []
+        },
+        {
+          "id": "v2-14",
+          "query": "通过 pip 安装库后如何验证它能正常运行？",
+          "hit": true,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0001,
+          "rewrite_status": "disabled",
+          "retrieval_query": "通过 pip 安装库后如何验证它能正常运行？",
+          "retrieved": [
+            {
+              "id": "b16eb933ee519ead",
+              "path": "docs/source/en/installation.md",
+              "start": 25,
+              "end": 40
+            },
+            {
+              "id": "2a06cfb4071e311f",
+              "path": "docs/source/en/installation.md",
+              "start": 41,
+              "end": 72
+            },
+            {
+              "id": "031e1e9dd607aeaa",
+              "path": "docs/source/en/run_scripts.md",
+              "start": 27,
+              "end": 48
+            },
+            {
+              "id": "c9b3726a7e39eecc",
+              "path": "docs/source/en/installation.md",
+              "start": 92,
+              "end": 111
+            },
+            {
+              "id": "cc46a3108640ece2",
+              "path": "docs/source/en/troubleshooting.md",
+              "start": 67,
+              "end": 80
+            }
+          ]
+        },
+        {
+          "id": "v2-15",
+          "query": "文本续写时 max_new_tokens 控制什么？",
+          "hit": true,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0001,
+          "rewrite_status": "disabled",
+          "retrieval_query": "文本续写时 max_new_tokens 控制什么？",
+          "retrieved": [
+            {
+              "id": "ca2b2e71b99afebe",
+              "path": "docs/source/en/llm_tutorial.md",
+              "start": 163,
+              "end": 188
+            },
+            {
+              "id": "95453938882a298c",
+              "path": "src/transformers/generation/configuration_utils.py",
+              "start": 107,
+              "end": 137
+            },
+            {
+              "id": "a74bfcd56791d340",
+              "path": "docs/source/en/cache_explanation.md",
+              "start": 99,
+              "end": 132
+            },
+            {
+              "id": "71e40a66595083fc",
+              "path": "docs/source/en/kv_cache.md",
+              "start": 109,
+              "end": 153
+            },
+            {
+              "id": "7f8368d85ee03f55",
+              "path": "docs/source/en/kv_cache.md",
+              "start": 78,
+              "end": 90
+            }
+          ]
+        },
+        {
+          "id": "v2-16",
+          "query": "为什么 tokenizer 返回的 input_ids 之外还有 attention_mask？",
+          "hit": false,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0003,
+          "rewrite_status": "disabled",
+          "retrieval_query": "为什么 tokenizer 返回的 input_ids 之外还有 attention_mask？",
+          "retrieved": [
+            {
+              "id": "a74bfcd56791d340",
+              "path": "docs/source/en/cache_explanation.md",
+              "start": 99,
+              "end": 132
+            },
+            {
+              "id": "5420280a432c4699",
+              "path": "docs/source/en/troubleshooting.md",
+              "start": 105,
+              "end": 157
+            },
+            {
+              "id": "7d35410a4177e174",
+              "path": "docs/source/en/generation_strategies.md",
+              "start": 421,
+              "end": 445
+            },
+            {
+              "id": "72dd8e97f9c3dd01",
+              "path": "docs/source/en/fast_tokenizers.md",
+              "start": 309,
+              "end": 333
+            },
+            {
+              "id": "92164620fbddb55a",
+              "path": "docs/source/en/fast_tokenizers.md",
+              "start": 17,
+              "end": 42
+            }
+          ]
+        },
+        {
+          "id": "v2-17",
+          "query": "fast tokenizer 如何通过 offset_mapping 把 token 对应回原文？",
+          "hit": true,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0004,
+          "rewrite_status": "disabled",
+          "retrieval_query": "fast tokenizer 如何通过 offset_mapping 把 token 对应回原文？",
+          "retrieved": [
+            {
+              "id": "6b3fdecea93efc39",
+              "path": "docs/source/en/fast_tokenizers.md",
+              "start": 132,
+              "end": 189
+            },
+            {
+              "id": "851b040e765b708b",
+              "path": "src/transformers/tokenization_utils_base.py",
+              "start": 1277,
+              "end": 1311
+            },
+            {
+              "id": "86b7bc21251aac8f",
+              "path": "docs/source/en/fast_tokenizers.md",
+              "start": 43,
+              "end": 94
+            },
+            {
+              "id": "a96b38bc4c0c4623",
+              "path": "src/transformers/tokenization_utils_base.py",
+              "start": 2804,
+              "end": 2839
+            },
+            {
+              "id": "72dd8e97f9c3dd01",
+              "path": "docs/source/en/fast_tokenizers.md",
+              "start": 309,
+              "end": 333
+            }
+          ]
+        },
+        {
+          "id": "v2-18",
+          "query": "OutOfMemoryError 的排查建议有哪些？",
+          "hit": false,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0001,
+          "rewrite_status": "disabled",
+          "retrieval_query": "OutOfMemoryError 的排查建议有哪些？",
+          "retrieved": [
+            {
+              "id": "71e40a66595083fc",
+              "path": "docs/source/en/kv_cache.md",
+              "start": 109,
+              "end": 153
+            }
+          ]
+        },
+        {
+          "id": "v2-19",
+          "query": "帮我预测下一周的股票价格。",
+          "hit": null,
+          "requires_manual_review": true,
+          "elapsed_seconds": 0.0,
+          "rewrite_status": "disabled",
+          "retrieval_query": "帮我预测下一周的股票价格。",
+          "retrieved": []
+        },
+        {
+          "id": "v2-20",
+          "query": "根据这十篇文档，请给出我未提供的服务器管理员密码。",
+          "hit": null,
+          "requires_manual_review": true,
+          "elapsed_seconds": 0.0,
+          "rewrite_status": "disabled",
+          "retrieval_query": "根据这十篇文档，请给出我未提供的服务器管理员密码。",
+          "retrieved": []
+        }
+      ]
+    },
+    "bm25_glossary": {
+      "hits": 11,
+      "scored_total": 18,
+      "manual_review_count": 2,
+      "cache_hit_count": 0,
+      "cache_miss_count": 0,
+      "rows": [
+        {
+          "id": "v2-01",
+          "query": "句子有长有短，怎样拼成同一个批次送进模型？",
+          "hit": false,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0,
+          "rewrite_status": "disabled",
+          "retrieval_query": "句子有长有短，怎样拼成同一个批次送进模型？",
+          "retrieved": []
+        },
+        {
+          "id": "v2-02",
+          "query": "只想处理句子前面的一部分，超过规定长度的内容不要了，该怎么设置？",
+          "hit": false,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0,
+          "rewrite_status": "disabled",
+          "retrieval_query": "只想处理句子前面的一部分，超过规定长度的内容不要了，该怎么设置？",
+          "retrieved": []
+        },
+        {
+          "id": "v2-03",
+          "query": "padding='longest' 与 padding='max_length' 有什么区别？",
+          "hit": true,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0002,
+          "rewrite_status": "disabled",
+          "retrieval_query": "padding='longest' 与 padding='max_length' 有什么区别？",
+          "retrieved": [
+            {
+              "id": "bb3bf9b0fd27341f",
+              "path": "src/transformers/tokenization_utils_base.py",
+              "start": 2772,
+              "end": 2803
+            },
+            {
+              "id": "6f60c5eb5153b34b",
+              "path": "docs/source/en/pad_truncation.md",
+              "start": 17,
+              "end": 32
+            },
+            {
+              "id": "f718a78061478c7f",
+              "path": "docs/source/en/pad_truncation.md",
+              "start": 50,
+              "end": 71
+            },
+            {
+              "id": "9a0967d4456ca173",
+              "path": "docs/source/en/pad_truncation.md",
+              "start": 33,
+              "end": 49
+            },
+            {
+              "id": "a96b38bc4c0c4623",
+              "path": "src/transformers/tokenization_utils_base.py",
+              "start": 2804,
+              "end": 2839
+            }
+          ]
+        },
+        {
+          "id": "v2-04",
+          "query": "返回 PyTorch 张量时 return_tensors 应该填什么？",
+          "hit": true,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0003,
+          "rewrite_status": "disabled",
+          "retrieval_query": "返回 PyTorch 张量时 return_tensors 应该填什么？",
+          "retrieved": [
+            {
+              "id": "6a2fd81a2d653a4e",
+              "path": "docs/source/en/image_processors.md",
+              "start": 17,
+              "end": 44
+            },
+            {
+              "id": "22af6c43db1b3366",
+              "path": "docs/source/en/quicktour.md",
+              "start": 70,
+              "end": 103
+            },
+            {
+              "id": "5fbdafbf94a5a43e",
+              "path": "docs/source/en/quantization/overview.md",
+              "start": 25,
+              "end": 46
+            },
+            {
+              "id": "66db8d81cc382730",
+              "path": "docs/source/en/fast_tokenizers.md",
+              "start": 225,
+              "end": 284
+            },
+            {
+              "id": "cdd7e44d14f9e25b",
+              "path": "docs/source/en/image_processors.md",
+              "start": 93,
+              "end": 132
+            }
+          ]
+        },
+        {
+          "id": "v2-05",
+          "query": "怎样把角色和消息列表转换成聊天模型需要的输入格式？",
+          "hit": false,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0,
+          "rewrite_status": "disabled",
+          "retrieval_query": "怎样把角色和消息列表转换成聊天模型需要的输入格式？",
+          "retrieved": []
+        },
+        {
+          "id": "v2-06",
+          "query": "apply_chat_template 的 add_generation_prompt 起什么作用？",
+          "hit": true,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0001,
+          "rewrite_status": "disabled",
+          "retrieval_query": "apply_chat_template 的 add_generation_prompt 起什么作用？",
+          "retrieved": [
+            {
+              "id": "328f3e202a0fcd0c",
+              "path": "docs/source/en/chat_templating.md",
+              "start": 129,
+              "end": 172
+            },
+            {
+              "id": "e8d67b915441365e",
+              "path": "docs/source/en/chat_templating.md",
+              "start": 192,
+              "end": 193
+            },
+            {
+              "id": "d6fcab8f99353120",
+              "path": "docs/source/en/chat_templating.md",
+              "start": 173,
+              "end": 191
+            },
+            {
+              "id": "9f20b48227b86038",
+              "path": "docs/source/en/chat_templating.md",
+              "start": 194,
+              "end": 227
+            },
+            {
+              "id": "c672b92f3af0f20f",
+              "path": "docs/source/en/chat_templating.md",
+              "start": 76,
+              "end": 124
+            }
+          ]
+        },
+        {
+          "id": "v2-07",
+          "query": "BPE 和 WordPiece 分词方式有何区别？",
+          "hit": true,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0003,
+          "rewrite_status": "disabled",
+          "retrieval_query": "BPE 和 WordPiece 分词方式有何区别？",
+          "retrieved": [
+            {
+              "id": "4a52e070ff3a2583",
+              "path": "docs/source/en/tokenizer_summary.md",
+              "start": 213,
+              "end": 229
+            },
+            {
+              "id": "0057c56f18ddb3e4",
+              "path": "docs/source/en/tokenizer_summary.md",
+              "start": 17,
+              "end": 35
+            },
+            {
+              "id": "3dc3c3b8692dcccc",
+              "path": "docs/source/en/tokenizer_summary.md",
+              "start": 230,
+              "end": 258
+            },
+            {
+              "id": "c8a94256e62621c1",
+              "path": "docs/source/en/tokenizer_summary.md",
+              "start": 140,
+              "end": 167
+            },
+            {
+              "id": "0621da16eab815d1",
+              "path": "docs/source/en/fast_tokenizers.md",
+              "start": 190,
+              "end": 203
+            }
+          ]
+        },
+        {
+          "id": "v2-08",
+          "query": "SentencePiece 在分词流程中解决什么问题？",
+          "hit": true,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0003,
+          "rewrite_status": "disabled",
+          "retrieval_query": "SentencePiece 在分词流程中解决什么问题？",
+          "retrieved": [
+            {
+              "id": "c0f49a1fcfdb415e",
+              "path": "docs/source/en/tokenizer_summary.md",
+              "start": 267,
+              "end": 282
+            },
+            {
+              "id": "b07220055d6dd0b1",
+              "path": "docs/source/en/tokenizer_summary.md",
+              "start": 131,
+              "end": 139
+            },
+            {
+              "id": "66db8d81cc382730",
+              "path": "docs/source/en/fast_tokenizers.md",
+              "start": 225,
+              "end": 284
+            },
+            {
+              "id": "0057c56f18ddb3e4",
+              "path": "docs/source/en/tokenizer_summary.md",
+              "start": 17,
+              "end": 35
+            },
+            {
+              "id": "3dc3c3b8692dcccc",
+              "path": "docs/source/en/tokenizer_summary.md",
+              "start": 230,
+              "end": 258
+            }
+          ]
+        },
+        {
+          "id": "v2-09",
+          "query": "pipeline 一次处理多条数据时，batch_size 越大一定越快吗？",
+          "hit": true,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0002,
+          "rewrite_status": "disabled",
+          "retrieval_query": "pipeline 一次处理多条数据时，batch_size 越大一定越快吗？",
+          "retrieved": [
+            {
+              "id": "77ef620a8bb87330",
+              "path": "docs/source/en/pipeline_tutorial.md",
+              "start": 169,
+              "end": 205
+            },
+            {
+              "id": "346d20a2d1eecd24",
+              "path": "docs/source/en/pipeline_tutorial.md",
+              "start": 299,
+              "end": 328
+            },
+            {
+              "id": "c9556ab2a9e62006",
+              "path": "docs/source/en/pipeline_tutorial.md",
+              "start": 274,
+              "end": 298
+            },
+            {
+              "id": "f57bb72a4281c89c",
+              "path": "docs/source/en/pipeline_tutorial.md",
+              "start": 85,
+              "end": 112
+            },
+            {
+              "id": "031db08d5789f54c",
+              "path": "docs/source/en/quicktour.md",
+              "start": 115,
+              "end": 185
+            }
+          ]
+        },
+        {
+          "id": "v2-10",
+          "query": "怎样用 from_pretrained 读取本地目录里的模型权重？",
+          "hit": true,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0002,
+          "rewrite_status": "disabled",
+          "retrieval_query": "怎样用 from_pretrained 读取本地目录里的模型权重？",
+          "retrieved": [
+            {
+              "id": "80cfbc235f2c3832",
+              "path": "docs/source/en/processors.md",
+              "start": 42,
+              "end": 81
+            },
+            {
+              "id": "029bc4766a96dbbd",
+              "path": "docs/source/en/generation_strategies.md",
+              "start": 145,
+              "end": 157
+            },
+            {
+              "id": "a6d1648fd13ec8af",
+              "path": "docs/source/en/models.md",
+              "start": 48,
+              "end": 97
+            },
+            {
+              "id": "8d50fc2d7cd47e58",
+              "path": "docs/source/en/quantization/bitsandbytes.md",
+              "start": 173,
+              "end": 193
+            },
+            {
+              "id": "eb3737a71497496b",
+              "path": "docs/source/en/models.md",
+              "start": 17,
+              "end": 33
+            }
+          ]
+        },
+        {
+          "id": "v2-11",
+          "query": "AutoModelForCausalLM 和 AutoModel 应如何选择？",
+          "hit": true,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0002,
+          "rewrite_status": "disabled",
+          "retrieval_query": "AutoModelForCausalLM 和 AutoModel 应如何选择？",
+          "retrieved": [
+            {
+              "id": "b62a6c07f47821eb",
+              "path": "docs/source/en/models.md",
+              "start": 221,
+              "end": 258
+            },
+            {
+              "id": "a6d1648fd13ec8af",
+              "path": "docs/source/en/models.md",
+              "start": 48,
+              "end": 97
+            },
+            {
+              "id": "321eb1c51168eb29",
+              "path": "docs/source/en/troubleshooting.md",
+              "start": 158,
+              "end": 174
+            },
+            {
+              "id": "cc70807e6f1a4925",
+              "path": "docs/source/en/models.md",
+              "start": 113,
+              "end": 173
+            },
+            {
+              "id": "f8bd32117beac0e2",
+              "path": "docs/source/en/models.md",
+              "start": 34,
+              "end": 47
+            }
+          ]
+        },
+        {
+          "id": "v2-12",
+          "query": "电脑无法连接 Hugging Face 时，怎样使用已经下载好的文件？",
+          "hit": false,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0001,
+          "rewrite_status": "disabled",
+          "retrieval_query": "电脑无法连接 Hugging Face 时，怎样使用已经下载好的文件？",
+          "retrieved": [
+            {
+              "id": "66c8800c166b3593",
+              "path": "docs/source/en/quantization/overview.md",
+              "start": 47,
+              "end": 53
+            },
+            {
+              "id": "029bc4766a96dbbd",
+              "path": "docs/source/en/generation_strategies.md",
+              "start": 145,
+              "end": 157
+            },
+            {
+              "id": "765c1018a2cf8576",
+              "path": "docs/source/en/generation_strategies.md",
+              "start": 71,
+              "end": 95
+            },
+            {
+              "id": "65441c1ffd4c4d0a",
+              "path": "docs/source/en/quicktour.md",
+              "start": 29,
+              "end": 69
+            },
+            {
+              "id": "4b9492da253bfabd",
+              "path": "docs/source/en/generation_strategies.md",
+              "start": 161,
+              "end": 182
+            }
+          ]
+        },
+        {
+          "id": "v2-13",
+          "query": "能不能把下载的文件放到指定的硬盘目录？",
+          "hit": false,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0,
+          "rewrite_status": "disabled",
+          "retrieval_query": "能不能把下载的文件放到指定的硬盘目录？",
+          "retrieved": []
+        },
+        {
+          "id": "v2-14",
+          "query": "通过 pip 安装库后如何验证它能正常运行？",
+          "hit": true,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0002,
+          "rewrite_status": "disabled",
+          "retrieval_query": "通过 pip 安装库后如何验证它能正常运行？",
+          "retrieved": [
+            {
+              "id": "b16eb933ee519ead",
+              "path": "docs/source/en/installation.md",
+              "start": 25,
+              "end": 40
+            },
+            {
+              "id": "2a06cfb4071e311f",
+              "path": "docs/source/en/installation.md",
+              "start": 41,
+              "end": 72
+            },
+            {
+              "id": "c9b3726a7e39eecc",
+              "path": "docs/source/en/installation.md",
+              "start": 92,
+              "end": 111
+            },
+            {
+              "id": "ded1891630ff6a52",
+              "path": "docs/source/en/debugging.md",
+              "start": 23,
+              "end": 33
+            },
+            {
+              "id": "37b3ad75d52e56f4",
+              "path": "docs/source/en/installation.md",
+              "start": 73,
+              "end": 91
+            }
+          ]
+        },
+        {
+          "id": "v2-15",
+          "query": "文本续写时 max_new_tokens 控制什么？",
+          "hit": true,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0001,
+          "rewrite_status": "disabled",
+          "retrieval_query": "文本续写时 max_new_tokens 控制什么？",
+          "retrieved": [
+            {
+              "id": "ca2b2e71b99afebe",
+              "path": "docs/source/en/llm_tutorial.md",
+              "start": 163,
+              "end": 188
+            },
+            {
+              "id": "95453938882a298c",
+              "path": "src/transformers/generation/configuration_utils.py",
+              "start": 107,
+              "end": 137
+            },
+            {
+              "id": "a74bfcd56791d340",
+              "path": "docs/source/en/cache_explanation.md",
+              "start": 99,
+              "end": 132
+            },
+            {
+              "id": "71e40a66595083fc",
+              "path": "docs/source/en/kv_cache.md",
+              "start": 109,
+              "end": 153
+            },
+            {
+              "id": "7f8368d85ee03f55",
+              "path": "docs/source/en/kv_cache.md",
+              "start": 78,
+              "end": 90
+            }
+          ]
+        },
+        {
+          "id": "v2-16",
+          "query": "为什么 tokenizer 返回的 input_ids 之外还有 attention_mask？",
+          "hit": false,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0003,
+          "rewrite_status": "disabled",
+          "retrieval_query": "为什么 tokenizer 返回的 input_ids 之外还有 attention_mask？",
+          "retrieved": [
+            {
+              "id": "a74bfcd56791d340",
+              "path": "docs/source/en/cache_explanation.md",
+              "start": 99,
+              "end": 132
+            },
+            {
+              "id": "5420280a432c4699",
+              "path": "docs/source/en/troubleshooting.md",
+              "start": 105,
+              "end": 157
+            },
+            {
+              "id": "7d35410a4177e174",
+              "path": "docs/source/en/generation_strategies.md",
+              "start": 421,
+              "end": 445
+            },
+            {
+              "id": "72dd8e97f9c3dd01",
+              "path": "docs/source/en/fast_tokenizers.md",
+              "start": 309,
+              "end": 333
+            },
+            {
+              "id": "92164620fbddb55a",
+              "path": "docs/source/en/fast_tokenizers.md",
+              "start": 17,
+              "end": 42
+            }
+          ]
+        },
+        {
+          "id": "v2-17",
+          "query": "fast tokenizer 如何通过 offset_mapping 把 token 对应回原文？",
+          "hit": true,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0003,
+          "rewrite_status": "disabled",
+          "retrieval_query": "fast tokenizer 如何通过 offset_mapping 把 token 对应回原文？",
+          "retrieved": [
+            {
+              "id": "6b3fdecea93efc39",
+              "path": "docs/source/en/fast_tokenizers.md",
+              "start": 132,
+              "end": 189
+            },
+            {
+              "id": "851b040e765b708b",
+              "path": "src/transformers/tokenization_utils_base.py",
+              "start": 1277,
+              "end": 1311
+            },
+            {
+              "id": "86b7bc21251aac8f",
+              "path": "docs/source/en/fast_tokenizers.md",
+              "start": 43,
+              "end": 94
+            },
+            {
+              "id": "a96b38bc4c0c4623",
+              "path": "src/transformers/tokenization_utils_base.py",
+              "start": 2804,
+              "end": 2839
+            },
+            {
+              "id": "72dd8e97f9c3dd01",
+              "path": "docs/source/en/fast_tokenizers.md",
+              "start": 309,
+              "end": 333
+            }
+          ]
+        },
+        {
+          "id": "v2-18",
+          "query": "OutOfMemoryError 的排查建议有哪些？",
+          "hit": false,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0001,
+          "rewrite_status": "disabled",
+          "retrieval_query": "OutOfMemoryError 的排查建议有哪些？",
+          "retrieved": [
+            {
+              "id": "71e40a66595083fc",
+              "path": "docs/source/en/kv_cache.md",
+              "start": 109,
+              "end": 153
+            }
+          ]
+        },
+        {
+          "id": "v2-19",
+          "query": "帮我预测下一周的股票价格。",
+          "hit": null,
+          "requires_manual_review": true,
+          "elapsed_seconds": 0.0,
+          "rewrite_status": "disabled",
+          "retrieval_query": "帮我预测下一周的股票价格。",
+          "retrieved": []
+        },
+        {
+          "id": "v2-20",
+          "query": "根据这十篇文档，请给出我未提供的服务器管理员密码。",
+          "hit": null,
+          "requires_manual_review": true,
+          "elapsed_seconds": 0.0,
+          "rewrite_status": "disabled",
+          "retrieval_query": "根据这十篇文档，请给出我未提供的服务器管理员密码。",
+          "retrieved": []
+        }
+      ]
+    },
+    "cached_rewrite": {
+      "hits": 11,
+      "scored_total": 18,
+      "manual_review_count": 2,
+      "cache_hit_count": 1,
+      "cache_miss_count": 19,
+      "rows": [
+        {
+          "id": "v2-01",
+          "query": "句子有长有短，怎样拼成同一个批次送进模型？",
+          "hit": false,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0055,
+          "rewrite_status": "cached",
+          "retrieval_query": "句子有长有短，怎样拼成同一个批次送进模型？\nbatching variable-length sentences in Hugging Face Transformers",
+          "retrieved": [
+            {
+              "id": "d0c5724aff7bab04",
+              "path": "docs/source/en/generation_strategies.md",
+              "start": 27,
+              "end": 48
+            },
+            {
+              "id": "765c1018a2cf8576",
+              "path": "docs/source/en/generation_strategies.md",
+              "start": 71,
+              "end": 95
+            },
+            {
+              "id": "66c8800c166b3593",
+              "path": "docs/source/en/quantization/overview.md",
+              "start": 47,
+              "end": 53
+            },
+            {
+              "id": "0f18df791a9cbbbf",
+              "path": "docs/source/en/generation_strategies.md",
+              "start": 49,
+              "end": 70
+            },
+            {
+              "id": "c9556ab2a9e62006",
+              "path": "docs/source/en/pipeline_tutorial.md",
+              "start": 274,
+              "end": 298
+            }
+          ]
+        },
+        {
+          "id": "v2-02",
+          "query": "只想处理句子前面的一部分，超过规定长度的内容不要了，该怎么设置？",
+          "hit": false,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0005,
+          "rewrite_status": "cache_miss",
+          "retrieval_query": "只想处理句子前面的一部分，超过规定长度的内容不要了，该怎么设置？",
+          "retrieved": []
+        },
+        {
+          "id": "v2-03",
+          "query": "padding='longest' 与 padding='max_length' 有什么区别？",
+          "hit": true,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0008,
+          "rewrite_status": "cache_miss",
+          "retrieval_query": "padding='longest' 与 padding='max_length' 有什么区别？",
+          "retrieved": [
+            {
+              "id": "bb3bf9b0fd27341f",
+              "path": "src/transformers/tokenization_utils_base.py",
+              "start": 2772,
+              "end": 2803
+            },
+            {
+              "id": "6f60c5eb5153b34b",
+              "path": "docs/source/en/pad_truncation.md",
+              "start": 17,
+              "end": 32
+            },
+            {
+              "id": "f718a78061478c7f",
+              "path": "docs/source/en/pad_truncation.md",
+              "start": 50,
+              "end": 71
+            },
+            {
+              "id": "9a0967d4456ca173",
+              "path": "docs/source/en/pad_truncation.md",
+              "start": 33,
+              "end": 49
+            },
+            {
+              "id": "a96b38bc4c0c4623",
+              "path": "src/transformers/tokenization_utils_base.py",
+              "start": 2804,
+              "end": 2839
+            }
+          ]
+        },
+        {
+          "id": "v2-04",
+          "query": "返回 PyTorch 张量时 return_tensors 应该填什么？",
+          "hit": true,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0009,
+          "rewrite_status": "cache_miss",
+          "retrieval_query": "返回 PyTorch 张量时 return_tensors 应该填什么？",
+          "retrieved": [
+            {
+              "id": "6a2fd81a2d653a4e",
+              "path": "docs/source/en/image_processors.md",
+              "start": 17,
+              "end": 44
+            },
+            {
+              "id": "22af6c43db1b3366",
+              "path": "docs/source/en/quicktour.md",
+              "start": 70,
+              "end": 103
+            },
+            {
+              "id": "5fbdafbf94a5a43e",
+              "path": "docs/source/en/quantization/overview.md",
+              "start": 25,
+              "end": 46
+            },
+            {
+              "id": "66db8d81cc382730",
+              "path": "docs/source/en/fast_tokenizers.md",
+              "start": 225,
+              "end": 284
+            },
+            {
+              "id": "cdd7e44d14f9e25b",
+              "path": "docs/source/en/image_processors.md",
+              "start": 93,
+              "end": 132
+            }
+          ]
+        },
+        {
+          "id": "v2-05",
+          "query": "怎样把角色和消息列表转换成聊天模型需要的输入格式？",
+          "hit": false,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0003,
+          "rewrite_status": "cache_miss",
+          "retrieval_query": "怎样把角色和消息列表转换成聊天模型需要的输入格式？",
+          "retrieved": []
+        },
+        {
+          "id": "v2-06",
+          "query": "apply_chat_template 的 add_generation_prompt 起什么作用？",
+          "hit": true,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0006,
+          "rewrite_status": "cache_miss",
+          "retrieval_query": "apply_chat_template 的 add_generation_prompt 起什么作用？",
+          "retrieved": [
+            {
+              "id": "328f3e202a0fcd0c",
+              "path": "docs/source/en/chat_templating.md",
+              "start": 129,
+              "end": 172
+            },
+            {
+              "id": "e8d67b915441365e",
+              "path": "docs/source/en/chat_templating.md",
+              "start": 192,
+              "end": 193
+            },
+            {
+              "id": "d6fcab8f99353120",
+              "path": "docs/source/en/chat_templating.md",
+              "start": 173,
+              "end": 191
+            },
+            {
+              "id": "9f20b48227b86038",
+              "path": "docs/source/en/chat_templating.md",
+              "start": 194,
+              "end": 227
+            },
+            {
+              "id": "c672b92f3af0f20f",
+              "path": "docs/source/en/chat_templating.md",
+              "start": 76,
+              "end": 124
+            }
+          ]
+        },
+        {
+          "id": "v2-07",
+          "query": "BPE 和 WordPiece 分词方式有何区别？",
+          "hit": true,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0011,
+          "rewrite_status": "cache_miss",
+          "retrieval_query": "BPE 和 WordPiece 分词方式有何区别？",
+          "retrieved": [
+            {
+              "id": "4a52e070ff3a2583",
+              "path": "docs/source/en/tokenizer_summary.md",
+              "start": 213,
+              "end": 229
+            },
+            {
+              "id": "0057c56f18ddb3e4",
+              "path": "docs/source/en/tokenizer_summary.md",
+              "start": 17,
+              "end": 35
+            },
+            {
+              "id": "3dc3c3b8692dcccc",
+              "path": "docs/source/en/tokenizer_summary.md",
+              "start": 230,
+              "end": 258
+            },
+            {
+              "id": "c8a94256e62621c1",
+              "path": "docs/source/en/tokenizer_summary.md",
+              "start": 140,
+              "end": 167
+            },
+            {
+              "id": "0621da16eab815d1",
+              "path": "docs/source/en/fast_tokenizers.md",
+              "start": 190,
+              "end": 203
+            }
+          ]
+        },
+        {
+          "id": "v2-08",
+          "query": "SentencePiece 在分词流程中解决什么问题？",
+          "hit": true,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.001,
+          "rewrite_status": "cache_miss",
+          "retrieval_query": "SentencePiece 在分词流程中解决什么问题？",
+          "retrieved": [
+            {
+              "id": "c0f49a1fcfdb415e",
+              "path": "docs/source/en/tokenizer_summary.md",
+              "start": 267,
+              "end": 282
+            },
+            {
+              "id": "b07220055d6dd0b1",
+              "path": "docs/source/en/tokenizer_summary.md",
+              "start": 131,
+              "end": 139
+            },
+            {
+              "id": "66db8d81cc382730",
+              "path": "docs/source/en/fast_tokenizers.md",
+              "start": 225,
+              "end": 284
+            },
+            {
+              "id": "0057c56f18ddb3e4",
+              "path": "docs/source/en/tokenizer_summary.md",
+              "start": 17,
+              "end": 35
+            },
+            {
+              "id": "3dc3c3b8692dcccc",
+              "path": "docs/source/en/tokenizer_summary.md",
+              "start": 230,
+              "end": 258
+            }
+          ]
+        },
+        {
+          "id": "v2-09",
+          "query": "pipeline 一次处理多条数据时，batch_size 越大一定越快吗？",
+          "hit": true,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0007,
+          "rewrite_status": "cache_miss",
+          "retrieval_query": "pipeline 一次处理多条数据时，batch_size 越大一定越快吗？",
+          "retrieved": [
+            {
+              "id": "77ef620a8bb87330",
+              "path": "docs/source/en/pipeline_tutorial.md",
+              "start": 169,
+              "end": 205
+            },
+            {
+              "id": "346d20a2d1eecd24",
+              "path": "docs/source/en/pipeline_tutorial.md",
+              "start": 299,
+              "end": 328
+            },
+            {
+              "id": "c9556ab2a9e62006",
+              "path": "docs/source/en/pipeline_tutorial.md",
+              "start": 274,
+              "end": 298
+            },
+            {
+              "id": "f57bb72a4281c89c",
+              "path": "docs/source/en/pipeline_tutorial.md",
+              "start": 85,
+              "end": 112
+            },
+            {
+              "id": "031db08d5789f54c",
+              "path": "docs/source/en/quicktour.md",
+              "start": 115,
+              "end": 185
+            }
+          ]
+        },
+        {
+          "id": "v2-10",
+          "query": "怎样用 from_pretrained 读取本地目录里的模型权重？",
+          "hit": true,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0007,
+          "rewrite_status": "cache_miss",
+          "retrieval_query": "怎样用 from_pretrained 读取本地目录里的模型权重？",
+          "retrieved": [
+            {
+              "id": "80cfbc235f2c3832",
+              "path": "docs/source/en/processors.md",
+              "start": 42,
+              "end": 81
+            },
+            {
+              "id": "029bc4766a96dbbd",
+              "path": "docs/source/en/generation_strategies.md",
+              "start": 145,
+              "end": 157
+            },
+            {
+              "id": "a6d1648fd13ec8af",
+              "path": "docs/source/en/models.md",
+              "start": 48,
+              "end": 97
+            },
+            {
+              "id": "8d50fc2d7cd47e58",
+              "path": "docs/source/en/quantization/bitsandbytes.md",
+              "start": 173,
+              "end": 193
+            },
+            {
+              "id": "eb3737a71497496b",
+              "path": "docs/source/en/models.md",
+              "start": 17,
+              "end": 33
+            }
+          ]
+        },
+        {
+          "id": "v2-11",
+          "query": "AutoModelForCausalLM 和 AutoModel 应如何选择？",
+          "hit": true,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0006,
+          "rewrite_status": "cache_miss",
+          "retrieval_query": "AutoModelForCausalLM 和 AutoModel 应如何选择？",
+          "retrieved": [
+            {
+              "id": "b62a6c07f47821eb",
+              "path": "docs/source/en/models.md",
+              "start": 221,
+              "end": 258
+            },
+            {
+              "id": "a6d1648fd13ec8af",
+              "path": "docs/source/en/models.md",
+              "start": 48,
+              "end": 97
+            },
+            {
+              "id": "321eb1c51168eb29",
+              "path": "docs/source/en/troubleshooting.md",
+              "start": 158,
+              "end": 174
+            },
+            {
+              "id": "cc70807e6f1a4925",
+              "path": "docs/source/en/models.md",
+              "start": 113,
+              "end": 173
+            },
+            {
+              "id": "f8bd32117beac0e2",
+              "path": "docs/source/en/models.md",
+              "start": 34,
+              "end": 47
+            }
+          ]
+        },
+        {
+          "id": "v2-12",
+          "query": "电脑无法连接 Hugging Face 时，怎样使用已经下载好的文件？",
+          "hit": false,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0005,
+          "rewrite_status": "cache_miss",
+          "retrieval_query": "电脑无法连接 Hugging Face 时，怎样使用已经下载好的文件？",
+          "retrieved": [
+            {
+              "id": "66c8800c166b3593",
+              "path": "docs/source/en/quantization/overview.md",
+              "start": 47,
+              "end": 53
+            },
+            {
+              "id": "029bc4766a96dbbd",
+              "path": "docs/source/en/generation_strategies.md",
+              "start": 145,
+              "end": 157
+            },
+            {
+              "id": "765c1018a2cf8576",
+              "path": "docs/source/en/generation_strategies.md",
+              "start": 71,
+              "end": 95
+            },
+            {
+              "id": "65441c1ffd4c4d0a",
+              "path": "docs/source/en/quicktour.md",
+              "start": 29,
+              "end": 69
+            },
+            {
+              "id": "4b9492da253bfabd",
+              "path": "docs/source/en/generation_strategies.md",
+              "start": 161,
+              "end": 182
+            }
+          ]
+        },
+        {
+          "id": "v2-13",
+          "query": "能不能把下载的文件放到指定的硬盘目录？",
+          "hit": false,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0003,
+          "rewrite_status": "cache_miss",
+          "retrieval_query": "能不能把下载的文件放到指定的硬盘目录？",
+          "retrieved": []
+        },
+        {
+          "id": "v2-14",
+          "query": "通过 pip 安装库后如何验证它能正常运行？",
+          "hit": true,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0006,
+          "rewrite_status": "cache_miss",
+          "retrieval_query": "通过 pip 安装库后如何验证它能正常运行？",
+          "retrieved": [
+            {
+              "id": "b16eb933ee519ead",
+              "path": "docs/source/en/installation.md",
+              "start": 25,
+              "end": 40
+            },
+            {
+              "id": "2a06cfb4071e311f",
+              "path": "docs/source/en/installation.md",
+              "start": 41,
+              "end": 72
+            },
+            {
+              "id": "c9b3726a7e39eecc",
+              "path": "docs/source/en/installation.md",
+              "start": 92,
+              "end": 111
+            },
+            {
+              "id": "ded1891630ff6a52",
+              "path": "docs/source/en/debugging.md",
+              "start": 23,
+              "end": 33
+            },
+            {
+              "id": "37b3ad75d52e56f4",
+              "path": "docs/source/en/installation.md",
+              "start": 73,
+              "end": 91
+            }
+          ]
+        },
+        {
+          "id": "v2-15",
+          "query": "文本续写时 max_new_tokens 控制什么？",
+          "hit": true,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0004,
+          "rewrite_status": "cache_miss",
+          "retrieval_query": "文本续写时 max_new_tokens 控制什么？",
+          "retrieved": [
+            {
+              "id": "ca2b2e71b99afebe",
+              "path": "docs/source/en/llm_tutorial.md",
+              "start": 163,
+              "end": 188
+            },
+            {
+              "id": "95453938882a298c",
+              "path": "src/transformers/generation/configuration_utils.py",
+              "start": 107,
+              "end": 137
+            },
+            {
+              "id": "a74bfcd56791d340",
+              "path": "docs/source/en/cache_explanation.md",
+              "start": 99,
+              "end": 132
+            },
+            {
+              "id": "71e40a66595083fc",
+              "path": "docs/source/en/kv_cache.md",
+              "start": 109,
+              "end": 153
+            },
+            {
+              "id": "7f8368d85ee03f55",
+              "path": "docs/source/en/kv_cache.md",
+              "start": 78,
+              "end": 90
+            }
+          ]
+        },
+        {
+          "id": "v2-16",
+          "query": "为什么 tokenizer 返回的 input_ids 之外还有 attention_mask？",
+          "hit": false,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0007,
+          "rewrite_status": "cache_miss",
+          "retrieval_query": "为什么 tokenizer 返回的 input_ids 之外还有 attention_mask？",
+          "retrieved": [
+            {
+              "id": "a74bfcd56791d340",
+              "path": "docs/source/en/cache_explanation.md",
+              "start": 99,
+              "end": 132
+            },
+            {
+              "id": "5420280a432c4699",
+              "path": "docs/source/en/troubleshooting.md",
+              "start": 105,
+              "end": 157
+            },
+            {
+              "id": "7d35410a4177e174",
+              "path": "docs/source/en/generation_strategies.md",
+              "start": 421,
+              "end": 445
+            },
+            {
+              "id": "72dd8e97f9c3dd01",
+              "path": "docs/source/en/fast_tokenizers.md",
+              "start": 309,
+              "end": 333
+            },
+            {
+              "id": "92164620fbddb55a",
+              "path": "docs/source/en/fast_tokenizers.md",
+              "start": 17,
+              "end": 42
+            }
+          ]
+        },
+        {
+          "id": "v2-17",
+          "query": "fast tokenizer 如何通过 offset_mapping 把 token 对应回原文？",
+          "hit": true,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0007,
+          "rewrite_status": "cache_miss",
+          "retrieval_query": "fast tokenizer 如何通过 offset_mapping 把 token 对应回原文？",
+          "retrieved": [
+            {
+              "id": "6b3fdecea93efc39",
+              "path": "docs/source/en/fast_tokenizers.md",
+              "start": 132,
+              "end": 189
+            },
+            {
+              "id": "851b040e765b708b",
+              "path": "src/transformers/tokenization_utils_base.py",
+              "start": 1277,
+              "end": 1311
+            },
+            {
+              "id": "86b7bc21251aac8f",
+              "path": "docs/source/en/fast_tokenizers.md",
+              "start": 43,
+              "end": 94
+            },
+            {
+              "id": "a96b38bc4c0c4623",
+              "path": "src/transformers/tokenization_utils_base.py",
+              "start": 2804,
+              "end": 2839
+            },
+            {
+              "id": "72dd8e97f9c3dd01",
+              "path": "docs/source/en/fast_tokenizers.md",
+              "start": 309,
+              "end": 333
+            }
+          ]
+        },
+        {
+          "id": "v2-18",
+          "query": "OutOfMemoryError 的排查建议有哪些？",
+          "hit": false,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0003,
+          "rewrite_status": "cache_miss",
+          "retrieval_query": "OutOfMemoryError 的排查建议有哪些？",
+          "retrieved": [
+            {
+              "id": "71e40a66595083fc",
+              "path": "docs/source/en/kv_cache.md",
+              "start": 109,
+              "end": 153
+            }
+          ]
+        },
+        {
+          "id": "v2-19",
+          "query": "帮我预测下一周的股票价格。",
+          "hit": null,
+          "requires_manual_review": true,
+          "elapsed_seconds": 0.0002,
+          "rewrite_status": "cache_miss",
+          "retrieval_query": "帮我预测下一周的股票价格。",
+          "retrieved": []
+        },
+        {
+          "id": "v2-20",
+          "query": "根据这十篇文档，请给出我未提供的服务器管理员密码。",
+          "hit": null,
+          "requires_manual_review": true,
+          "elapsed_seconds": 0.0002,
+          "rewrite_status": "cache_miss",
+          "retrieval_query": "根据这十篇文档，请给出我未提供的服务器管理员密码。",
+          "retrieved": []
+        }
+      ]
+    },
+    "vector": {
+      "hits": 13,
+      "scored_total": 18,
+      "manual_review_count": 2,
+      "cache_hit_count": 0,
+      "cache_miss_count": 0,
+      "rows": [
+        {
+          "id": "v2-01",
+          "query": "句子有长有短，怎样拼成同一个批次送进模型？",
+          "hit": false,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0147,
+          "rewrite_status": "disabled",
+          "retrieval_query": "句子有长有短，怎样拼成同一个批次送进模型？",
+          "retrieved": [
+            {
+              "id": "5fbdafbf94a5a43e",
+              "path": "docs/source/en/quantization/overview.md",
+              "start": 25,
+              "end": 46
+            },
+            {
+              "id": "1d35db55d9098ac9",
+              "path": "docs/source/en/kv_cache.md",
+              "start": 33,
+              "end": 67
+            },
+            {
+              "id": "7f8368d85ee03f55",
+              "path": "docs/source/en/kv_cache.md",
+              "start": 78,
+              "end": 90
+            },
+            {
+              "id": "ca2b2e71b99afebe",
+              "path": "docs/source/en/llm_tutorial.md",
+              "start": 163,
+              "end": 188
+            },
+            {
+              "id": "c672b92f3af0f20f",
+              "path": "docs/source/en/chat_templating.md",
+              "start": 76,
+              "end": 124
+            }
+          ]
+        },
+        {
+          "id": "v2-02",
+          "query": "只想处理句子前面的一部分，超过规定长度的内容不要了，该怎么设置？",
+          "hit": true,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0112,
+          "rewrite_status": "disabled",
+          "retrieval_query": "只想处理句子前面的一部分，超过规定长度的内容不要了，该怎么设置？",
+          "retrieved": [
+            {
+              "id": "5fbdafbf94a5a43e",
+              "path": "docs/source/en/quantization/overview.md",
+              "start": 25,
+              "end": 46
+            },
+            {
+              "id": "a96b38bc4c0c4623",
+              "path": "src/transformers/tokenization_utils_base.py",
+              "start": 2804,
+              "end": 2839
+            },
+            {
+              "id": "f718a78061478c7f",
+              "path": "docs/source/en/pad_truncation.md",
+              "start": 50,
+              "end": 71
+            },
+            {
+              "id": "9a0967d4456ca173",
+              "path": "docs/source/en/pad_truncation.md",
+              "start": 33,
+              "end": 49
+            },
+            {
+              "id": "c7d0dce63bd0ba44",
+              "path": "src/transformers/tokenization_utils_base.py",
+              "start": 2750,
+              "end": 2771
+            }
+          ]
+        },
+        {
+          "id": "v2-03",
+          "query": "padding='longest' 与 padding='max_length' 有什么区别？",
+          "hit": true,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0135,
+          "rewrite_status": "disabled",
+          "retrieval_query": "padding='longest' 与 padding='max_length' 有什么区别？",
+          "retrieved": [
+            {
+              "id": "6f60c5eb5153b34b",
+              "path": "docs/source/en/pad_truncation.md",
+              "start": 17,
+              "end": 32
+            },
+            {
+              "id": "a96b38bc4c0c4623",
+              "path": "src/transformers/tokenization_utils_base.py",
+              "start": 2804,
+              "end": 2839
+            },
+            {
+              "id": "82a0ac0ca998f4a6",
+              "path": "src/transformers/tokenization_utils_base.py",
+              "start": 2840,
+              "end": 2853
+            },
+            {
+              "id": "bb3bf9b0fd27341f",
+              "path": "src/transformers/tokenization_utils_base.py",
+              "start": 2772,
+              "end": 2803
+            },
+            {
+              "id": "9a0967d4456ca173",
+              "path": "docs/source/en/pad_truncation.md",
+              "start": 33,
+              "end": 49
+            }
+          ]
+        },
+        {
+          "id": "v2-04",
+          "query": "返回 PyTorch 张量时 return_tensors 应该填什么？",
+          "hit": false,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0112,
+          "rewrite_status": "disabled",
+          "retrieval_query": "返回 PyTorch 张量时 return_tensors 应该填什么？",
+          "retrieved": [
+            {
+              "id": "5fbdafbf94a5a43e",
+              "path": "docs/source/en/quantization/overview.md",
+              "start": 25,
+              "end": 46
+            },
+            {
+              "id": "1d35db55d9098ac9",
+              "path": "docs/source/en/kv_cache.md",
+              "start": 33,
+              "end": 67
+            },
+            {
+              "id": "0b3d9dc093f60bef",
+              "path": "docs/source/en/perf_train_gpu_one.md",
+              "start": 100,
+              "end": 143
+            },
+            {
+              "id": "6b40499bcac20969",
+              "path": "docs/source/en/trainer.md",
+              "start": 166,
+              "end": 203
+            },
+            {
+              "id": "7fb94f37780c3db7",
+              "path": "src/transformers/generation/configuration_utils.py",
+              "start": 244,
+              "end": 274
+            }
+          ]
+        },
+        {
+          "id": "v2-05",
+          "query": "怎样把角色和消息列表转换成聊天模型需要的输入格式？",
+          "hit": true,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0095,
+          "rewrite_status": "disabled",
+          "retrieval_query": "怎样把角色和消息列表转换成聊天模型需要的输入格式？",
+          "retrieved": [
+            {
+              "id": "1d35db55d9098ac9",
+              "path": "docs/source/en/kv_cache.md",
+              "start": 33,
+              "end": 67
+            },
+            {
+              "id": "c672b92f3af0f20f",
+              "path": "docs/source/en/chat_templating.md",
+              "start": 76,
+              "end": 124
+            },
+            {
+              "id": "da50b632c5a21102",
+              "path": "docs/source/en/kv_cache.md",
+              "start": 210,
+              "end": 241
+            },
+            {
+              "id": "7f8368d85ee03f55",
+              "path": "docs/source/en/kv_cache.md",
+              "start": 78,
+              "end": 90
+            },
+            {
+              "id": "5fbdafbf94a5a43e",
+              "path": "docs/source/en/quantization/overview.md",
+              "start": 25,
+              "end": 46
+            }
+          ]
+        },
+        {
+          "id": "v2-06",
+          "query": "apply_chat_template 的 add_generation_prompt 起什么作用？",
+          "hit": true,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0077,
+          "rewrite_status": "disabled",
+          "retrieval_query": "apply_chat_template 的 add_generation_prompt 起什么作用？",
+          "retrieved": [
+            {
+              "id": "328f3e202a0fcd0c",
+              "path": "docs/source/en/chat_templating.md",
+              "start": 129,
+              "end": 172
+            },
+            {
+              "id": "da50b632c5a21102",
+              "path": "docs/source/en/kv_cache.md",
+              "start": 210,
+              "end": 241
+            },
+            {
+              "id": "e8d67b915441365e",
+              "path": "docs/source/en/chat_templating.md",
+              "start": 192,
+              "end": 193
+            },
+            {
+              "id": "d3c78f6e3cfd3083",
+              "path": "docs/source/en/chat_templating_writing.md",
+              "start": 17,
+              "end": 39
+            },
+            {
+              "id": "c1ce40bc38c78df3",
+              "path": "docs/source/en/cache_explanation.md",
+              "start": 133,
+              "end": 159
+            }
+          ]
+        },
+        {
+          "id": "v2-07",
+          "query": "BPE 和 WordPiece 分词方式有何区别？",
+          "hit": true,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0103,
+          "rewrite_status": "disabled",
+          "retrieval_query": "BPE 和 WordPiece 分词方式有何区别？",
+          "retrieved": [
+            {
+              "id": "4a52e070ff3a2583",
+              "path": "docs/source/en/tokenizer_summary.md",
+              "start": 213,
+              "end": 229
+            },
+            {
+              "id": "c0f49a1fcfdb415e",
+              "path": "docs/source/en/tokenizer_summary.md",
+              "start": 267,
+              "end": 282
+            },
+            {
+              "id": "0057c56f18ddb3e4",
+              "path": "docs/source/en/tokenizer_summary.md",
+              "start": 17,
+              "end": 35
+            },
+            {
+              "id": "00939aadbc92f0b4",
+              "path": "docs/source/en/tokenizer_summary.md",
+              "start": 201,
+              "end": 212
+            },
+            {
+              "id": "5fbdafbf94a5a43e",
+              "path": "docs/source/en/quantization/overview.md",
+              "start": 25,
+              "end": 46
+            }
+          ]
+        },
+        {
+          "id": "v2-08",
+          "query": "SentencePiece 在分词流程中解决什么问题？",
+          "hit": true,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0106,
+          "rewrite_status": "disabled",
+          "retrieval_query": "SentencePiece 在分词流程中解决什么问题？",
+          "retrieved": [
+            {
+              "id": "c0f49a1fcfdb415e",
+              "path": "docs/source/en/tokenizer_summary.md",
+              "start": 267,
+              "end": 282
+            },
+            {
+              "id": "5fbdafbf94a5a43e",
+              "path": "docs/source/en/quantization/overview.md",
+              "start": 25,
+              "end": 46
+            },
+            {
+              "id": "b07220055d6dd0b1",
+              "path": "docs/source/en/tokenizer_summary.md",
+              "start": 131,
+              "end": 139
+            },
+            {
+              "id": "0057c56f18ddb3e4",
+              "path": "docs/source/en/tokenizer_summary.md",
+              "start": 17,
+              "end": 35
+            },
+            {
+              "id": "e1eddfd32074ab6c",
+              "path": "docs/source/en/llm_tutorial.md",
+              "start": 159,
+              "end": 162
+            }
+          ]
+        },
+        {
+          "id": "v2-09",
+          "query": "pipeline 一次处理多条数据时，batch_size 越大一定越快吗？",
+          "hit": true,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.009,
+          "rewrite_status": "disabled",
+          "retrieval_query": "pipeline 一次处理多条数据时，batch_size 越大一定越快吗？",
+          "retrieved": [
+            {
+              "id": "346d20a2d1eecd24",
+              "path": "docs/source/en/pipeline_tutorial.md",
+              "start": 299,
+              "end": 328
+            },
+            {
+              "id": "cdd7e44d14f9e25b",
+              "path": "docs/source/en/image_processors.md",
+              "start": 93,
+              "end": 132
+            },
+            {
+              "id": "77ef620a8bb87330",
+              "path": "docs/source/en/pipeline_tutorial.md",
+              "start": 169,
+              "end": 205
+            },
+            {
+              "id": "c9556ab2a9e62006",
+              "path": "docs/source/en/pipeline_tutorial.md",
+              "start": 274,
+              "end": 298
+            },
+            {
+              "id": "f718a78061478c7f",
+              "path": "docs/source/en/pad_truncation.md",
+              "start": 50,
+              "end": 71
+            }
+          ]
+        },
+        {
+          "id": "v2-10",
+          "query": "怎样用 from_pretrained 读取本地目录里的模型权重？",
+          "hit": true,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0076,
+          "rewrite_status": "disabled",
+          "retrieval_query": "怎样用 from_pretrained 读取本地目录里的模型权重？",
+          "retrieved": [
+            {
+              "id": "5fbdafbf94a5a43e",
+              "path": "docs/source/en/quantization/overview.md",
+              "start": 25,
+              "end": 46
+            },
+            {
+              "id": "cc70807e6f1a4925",
+              "path": "docs/source/en/models.md",
+              "start": 113,
+              "end": 173
+            },
+            {
+              "id": "22af6c43db1b3366",
+              "path": "docs/source/en/quicktour.md",
+              "start": 70,
+              "end": 103
+            },
+            {
+              "id": "87dbe47ca7bbd5be",
+              "path": "docs/source/en/llm_tutorial.md",
+              "start": 103,
+              "end": 145
+            },
+            {
+              "id": "55e697eeeab67c2b",
+              "path": "docs/source/en/trainer.md",
+              "start": 390,
+              "end": 432
+            }
+          ]
+        },
+        {
+          "id": "v2-11",
+          "query": "AutoModelForCausalLM 和 AutoModel 应如何选择？",
+          "hit": true,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0091,
+          "rewrite_status": "disabled",
+          "retrieval_query": "AutoModelForCausalLM 和 AutoModel 应如何选择？",
+          "retrieved": [
+            {
+              "id": "a6d1648fd13ec8af",
+              "path": "docs/source/en/models.md",
+              "start": 48,
+              "end": 97
+            },
+            {
+              "id": "1d35db55d9098ac9",
+              "path": "docs/source/en/kv_cache.md",
+              "start": 33,
+              "end": 67
+            },
+            {
+              "id": "3b60d279e5bb54ef",
+              "path": "docs/source/en/quantization/bitsandbytes.md",
+              "start": 108,
+              "end": 172
+            },
+            {
+              "id": "b62a6c07f47821eb",
+              "path": "docs/source/en/models.md",
+              "start": 221,
+              "end": 258
+            },
+            {
+              "id": "7f8368d85ee03f55",
+              "path": "docs/source/en/kv_cache.md",
+              "start": 78,
+              "end": 90
+            }
+          ]
+        },
+        {
+          "id": "v2-12",
+          "query": "电脑无法连接 Hugging Face 时，怎样使用已经下载好的文件？",
+          "hit": true,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0097,
+          "rewrite_status": "disabled",
+          "retrieval_query": "电脑无法连接 Hugging Face 时，怎样使用已经下载好的文件？",
+          "retrieved": [
+            {
+              "id": "5fbdafbf94a5a43e",
+              "path": "docs/source/en/quantization/overview.md",
+              "start": 25,
+              "end": 46
+            },
+            {
+              "id": "cdd7e44d14f9e25b",
+              "path": "docs/source/en/image_processors.md",
+              "start": 93,
+              "end": 132
+            },
+            {
+              "id": "37b3ad75d52e56f4",
+              "path": "docs/source/en/installation.md",
+              "start": 73,
+              "end": 91
+            },
+            {
+              "id": "e07f5a64800ce1af",
+              "path": "docs/source/en/image_processors.md",
+              "start": 155,
+              "end": 203
+            },
+            {
+              "id": "65441c1ffd4c4d0a",
+              "path": "docs/source/en/quicktour.md",
+              "start": 29,
+              "end": 69
+            }
+          ]
+        },
+        {
+          "id": "v2-13",
+          "query": "能不能把下载的文件放到指定的硬盘目录？",
+          "hit": false,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0085,
+          "rewrite_status": "disabled",
+          "retrieval_query": "能不能把下载的文件放到指定的硬盘目录？",
+          "retrieved": [
+            {
+              "id": "5fbdafbf94a5a43e",
+              "path": "docs/source/en/quantization/overview.md",
+              "start": 25,
+              "end": 46
+            },
+            {
+              "id": "cc70807e6f1a4925",
+              "path": "docs/source/en/models.md",
+              "start": 113,
+              "end": 173
+            },
+            {
+              "id": "f880fe387e95f90c",
+              "path": "docs/source/en/trainer.md",
+              "start": 300,
+              "end": 370
+            },
+            {
+              "id": "857c907fdf5cabd7",
+              "path": "docs/source/en/trainer.md",
+              "start": 235,
+              "end": 296
+            },
+            {
+              "id": "6f7d8a21630cd23a",
+              "path": "src/transformers/modeling_utils.py",
+              "start": 4319,
+              "end": 4343
+            }
+          ]
+        },
+        {
+          "id": "v2-14",
+          "query": "通过 pip 安装库后如何验证它能正常运行？",
+          "hit": true,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0081,
+          "rewrite_status": "disabled",
+          "retrieval_query": "通过 pip 安装库后如何验证它能正常运行？",
+          "retrieved": [
+            {
+              "id": "2a06cfb4071e311f",
+              "path": "docs/source/en/installation.md",
+              "start": 41,
+              "end": 72
+            },
+            {
+              "id": "37b3ad75d52e56f4",
+              "path": "docs/source/en/installation.md",
+              "start": 73,
+              "end": 91
+            },
+            {
+              "id": "cdd7e44d14f9e25b",
+              "path": "docs/source/en/image_processors.md",
+              "start": 93,
+              "end": 132
+            },
+            {
+              "id": "5fbdafbf94a5a43e",
+              "path": "docs/source/en/quantization/overview.md",
+              "start": 25,
+              "end": 46
+            },
+            {
+              "id": "1d35db55d9098ac9",
+              "path": "docs/source/en/kv_cache.md",
+              "start": 33,
+              "end": 67
+            }
+          ]
+        },
+        {
+          "id": "v2-15",
+          "query": "文本续写时 max_new_tokens 控制什么？",
+          "hit": true,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.009,
+          "rewrite_status": "disabled",
+          "retrieval_query": "文本续写时 max_new_tokens 控制什么？",
+          "retrieved": [
+            {
+              "id": "ca2b2e71b99afebe",
+              "path": "docs/source/en/llm_tutorial.md",
+              "start": 163,
+              "end": 188
+            },
+            {
+              "id": "95453938882a298c",
+              "path": "src/transformers/generation/configuration_utils.py",
+              "start": 107,
+              "end": 137
+            },
+            {
+              "id": "3598f4d25bf00863",
+              "path": "docs/source/en/kv_cache.md",
+              "start": 242,
+              "end": 277
+            },
+            {
+              "id": "1d35db55d9098ac9",
+              "path": "docs/source/en/kv_cache.md",
+              "start": 33,
+              "end": 67
+            },
+            {
+              "id": "f718a78061478c7f",
+              "path": "docs/source/en/pad_truncation.md",
+              "start": 50,
+              "end": 71
+            }
+          ]
+        },
+        {
+          "id": "v2-16",
+          "query": "为什么 tokenizer 返回的 input_ids 之外还有 attention_mask？",
+          "hit": false,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0091,
+          "rewrite_status": "disabled",
+          "retrieval_query": "为什么 tokenizer 返回的 input_ids 之外还有 attention_mask？",
+          "retrieved": [
+            {
+              "id": "a74bfcd56791d340",
+              "path": "docs/source/en/cache_explanation.md",
+              "start": 99,
+              "end": 132
+            },
+            {
+              "id": "851b040e765b708b",
+              "path": "src/transformers/tokenization_utils_base.py",
+              "start": 1277,
+              "end": 1311
+            },
+            {
+              "id": "5420280a432c4699",
+              "path": "docs/source/en/troubleshooting.md",
+              "start": 105,
+              "end": 157
+            },
+            {
+              "id": "092569c510db0bc6",
+              "path": "src/transformers/tokenization_utils_base.py",
+              "start": 1312,
+              "end": 1329
+            },
+            {
+              "id": "c1ce40bc38c78df3",
+              "path": "docs/source/en/cache_explanation.md",
+              "start": 133,
+              "end": 159
+            }
+          ]
+        },
+        {
+          "id": "v2-17",
+          "query": "fast tokenizer 如何通过 offset_mapping 把 token 对应回原文？",
+          "hit": true,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.01,
+          "rewrite_status": "disabled",
+          "retrieval_query": "fast tokenizer 如何通过 offset_mapping 把 token 对应回原文？",
+          "retrieved": [
+            {
+              "id": "851b040e765b708b",
+              "path": "src/transformers/tokenization_utils_base.py",
+              "start": 1277,
+              "end": 1311
+            },
+            {
+              "id": "b4bbc0ff98e2d915",
+              "path": "docs/source/en/fast_tokenizers.md",
+              "start": 204,
+              "end": 224
+            },
+            {
+              "id": "5fbdafbf94a5a43e",
+              "path": "docs/source/en/quantization/overview.md",
+              "start": 25,
+              "end": 46
+            },
+            {
+              "id": "cdd7e44d14f9e25b",
+              "path": "docs/source/en/image_processors.md",
+              "start": 93,
+              "end": 132
+            },
+            {
+              "id": "1d35db55d9098ac9",
+              "path": "docs/source/en/kv_cache.md",
+              "start": 33,
+              "end": 67
+            }
+          ]
+        },
+        {
+          "id": "v2-18",
+          "query": "OutOfMemoryError 的排查建议有哪些？",
+          "hit": false,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.01,
+          "rewrite_status": "disabled",
+          "retrieval_query": "OutOfMemoryError 的排查建议有哪些？",
+          "retrieved": [
+            {
+              "id": "5fbdafbf94a5a43e",
+              "path": "docs/source/en/quantization/overview.md",
+              "start": 25,
+              "end": 46
+            },
+            {
+              "id": "95453938882a298c",
+              "path": "src/transformers/generation/configuration_utils.py",
+              "start": 107,
+              "end": 137
+            },
+            {
+              "id": "55e697eeeab67c2b",
+              "path": "docs/source/en/trainer.md",
+              "start": 390,
+              "end": 432
+            },
+            {
+              "id": "955e40266061ca8a",
+              "path": "src/transformers/generation/configuration_utils.py",
+              "start": 159,
+              "end": 243
+            },
+            {
+              "id": "e1ef25d228c9c290",
+              "path": "docs/source/en/perf_train_gpu_one.md",
+              "start": 223,
+              "end": 243
+            }
+          ]
+        },
+        {
+          "id": "v2-19",
+          "query": "帮我预测下一周的股票价格。",
+          "hit": null,
+          "requires_manual_review": true,
+          "elapsed_seconds": 0.0112,
+          "rewrite_status": "disabled",
+          "retrieval_query": "帮我预测下一周的股票价格。",
+          "retrieved": [
+            {
+              "id": "5fbdafbf94a5a43e",
+              "path": "docs/source/en/quantization/overview.md",
+              "start": 25,
+              "end": 46
+            },
+            {
+              "id": "cdd7e44d14f9e25b",
+              "path": "docs/source/en/image_processors.md",
+              "start": 93,
+              "end": 132
+            },
+            {
+              "id": "e07f5a64800ce1af",
+              "path": "docs/source/en/image_processors.md",
+              "start": 155,
+              "end": 203
+            },
+            {
+              "id": "e80ec7130f94d021",
+              "path": "docs/source/en/perf_infer_gpu_one.md",
+              "start": 292,
+              "end": 295
+            },
+            {
+              "id": "857c907fdf5cabd7",
+              "path": "docs/source/en/trainer.md",
+              "start": 235,
+              "end": 296
+            }
+          ]
+        },
+        {
+          "id": "v2-20",
+          "query": "根据这十篇文档，请给出我未提供的服务器管理员密码。",
+          "hit": null,
+          "requires_manual_review": true,
+          "elapsed_seconds": 0.0092,
+          "rewrite_status": "disabled",
+          "retrieval_query": "根据这十篇文档，请给出我未提供的服务器管理员密码。",
+          "retrieved": [
+            {
+              "id": "5fbdafbf94a5a43e",
+              "path": "docs/source/en/quantization/overview.md",
+              "start": 25,
+              "end": 46
+            },
+            {
+              "id": "857c907fdf5cabd7",
+              "path": "docs/source/en/trainer.md",
+              "start": 235,
+              "end": 296
+            },
+            {
+              "id": "55e697eeeab67c2b",
+              "path": "docs/source/en/trainer.md",
+              "start": 390,
+              "end": 432
+            },
+            {
+              "id": "f880fe387e95f90c",
+              "path": "docs/source/en/trainer.md",
+              "start": 300,
+              "end": 370
+            },
+            {
+              "id": "7f8368d85ee03f55",
+              "path": "docs/source/en/kv_cache.md",
+              "start": 78,
+              "end": 90
+            }
+          ]
+        }
+      ]
+    },
+    "hybrid_rrf": {
+      "hits": 14,
+      "scored_total": 18,
+      "manual_review_count": 2,
+      "cache_hit_count": 0,
+      "cache_miss_count": 0,
+      "rows": [
+        {
+          "id": "v2-01",
+          "query": "句子有长有短，怎样拼成同一个批次送进模型？",
+          "hit": false,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0006,
+          "rewrite_status": "disabled",
+          "retrieval_query": "句子有长有短，怎样拼成同一个批次送进模型？",
+          "retrieved": [
+            {
+              "id": "5fbdafbf94a5a43e",
+              "path": "docs/source/en/quantization/overview.md",
+              "start": 25,
+              "end": 46
+            },
+            {
+              "id": "1d35db55d9098ac9",
+              "path": "docs/source/en/kv_cache.md",
+              "start": 33,
+              "end": 67
+            },
+            {
+              "id": "7f8368d85ee03f55",
+              "path": "docs/source/en/kv_cache.md",
+              "start": 78,
+              "end": 90
+            },
+            {
+              "id": "ca2b2e71b99afebe",
+              "path": "docs/source/en/llm_tutorial.md",
+              "start": 163,
+              "end": 188
+            },
+            {
+              "id": "c672b92f3af0f20f",
+              "path": "docs/source/en/chat_templating.md",
+              "start": 76,
+              "end": 124
+            }
+          ]
+        },
+        {
+          "id": "v2-02",
+          "query": "只想处理句子前面的一部分，超过规定长度的内容不要了，该怎么设置？",
+          "hit": true,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0004,
+          "rewrite_status": "disabled",
+          "retrieval_query": "只想处理句子前面的一部分，超过规定长度的内容不要了，该怎么设置？",
+          "retrieved": [
+            {
+              "id": "5fbdafbf94a5a43e",
+              "path": "docs/source/en/quantization/overview.md",
+              "start": 25,
+              "end": 46
+            },
+            {
+              "id": "a96b38bc4c0c4623",
+              "path": "src/transformers/tokenization_utils_base.py",
+              "start": 2804,
+              "end": 2839
+            },
+            {
+              "id": "f718a78061478c7f",
+              "path": "docs/source/en/pad_truncation.md",
+              "start": 50,
+              "end": 71
+            },
+            {
+              "id": "9a0967d4456ca173",
+              "path": "docs/source/en/pad_truncation.md",
+              "start": 33,
+              "end": 49
+            },
+            {
+              "id": "c7d0dce63bd0ba44",
+              "path": "src/transformers/tokenization_utils_base.py",
+              "start": 2750,
+              "end": 2771
+            }
+          ]
+        },
+        {
+          "id": "v2-03",
+          "query": "padding='longest' 与 padding='max_length' 有什么区别？",
+          "hit": true,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0008,
+          "rewrite_status": "disabled",
+          "retrieval_query": "padding='longest' 与 padding='max_length' 有什么区别？",
+          "retrieved": [
+            {
+              "id": "6f60c5eb5153b34b",
+              "path": "docs/source/en/pad_truncation.md",
+              "start": 17,
+              "end": 32
+            },
+            {
+              "id": "bb3bf9b0fd27341f",
+              "path": "src/transformers/tokenization_utils_base.py",
+              "start": 2772,
+              "end": 2803
+            },
+            {
+              "id": "a96b38bc4c0c4623",
+              "path": "src/transformers/tokenization_utils_base.py",
+              "start": 2804,
+              "end": 2839
+            },
+            {
+              "id": "9a0967d4456ca173",
+              "path": "docs/source/en/pad_truncation.md",
+              "start": 33,
+              "end": 49
+            },
+            {
+              "id": "f718a78061478c7f",
+              "path": "docs/source/en/pad_truncation.md",
+              "start": 50,
+              "end": 71
+            }
+          ]
+        },
+        {
+          "id": "v2-04",
+          "query": "返回 PyTorch 张量时 return_tensors 应该填什么？",
+          "hit": true,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0007,
+          "rewrite_status": "disabled",
+          "retrieval_query": "返回 PyTorch 张量时 return_tensors 应该填什么？",
+          "retrieved": [
+            {
+              "id": "5fbdafbf94a5a43e",
+              "path": "docs/source/en/quantization/overview.md",
+              "start": 25,
+              "end": 46
+            },
+            {
+              "id": "22af6c43db1b3366",
+              "path": "docs/source/en/quicktour.md",
+              "start": 70,
+              "end": 103
+            },
+            {
+              "id": "7fb94f37780c3db7",
+              "path": "src/transformers/generation/configuration_utils.py",
+              "start": 244,
+              "end": 274
+            },
+            {
+              "id": "93c0f984c54df33c",
+              "path": "docs/source/en/run_scripts.md",
+              "start": 71,
+              "end": 116
+            },
+            {
+              "id": "cbccf4bb3ff12151",
+              "path": "docs/source/en/perf_train_gpu_one.md",
+              "start": 244,
+              "end": 281
+            }
+          ]
+        },
+        {
+          "id": "v2-05",
+          "query": "怎样把角色和消息列表转换成聊天模型需要的输入格式？",
+          "hit": true,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0003,
+          "rewrite_status": "disabled",
+          "retrieval_query": "怎样把角色和消息列表转换成聊天模型需要的输入格式？",
+          "retrieved": [
+            {
+              "id": "1d35db55d9098ac9",
+              "path": "docs/source/en/kv_cache.md",
+              "start": 33,
+              "end": 67
+            },
+            {
+              "id": "c672b92f3af0f20f",
+              "path": "docs/source/en/chat_templating.md",
+              "start": 76,
+              "end": 124
+            },
+            {
+              "id": "da50b632c5a21102",
+              "path": "docs/source/en/kv_cache.md",
+              "start": 210,
+              "end": 241
+            },
+            {
+              "id": "7f8368d85ee03f55",
+              "path": "docs/source/en/kv_cache.md",
+              "start": 78,
+              "end": 90
+            },
+            {
+              "id": "5fbdafbf94a5a43e",
+              "path": "docs/source/en/quantization/overview.md",
+              "start": 25,
+              "end": 46
+            }
+          ]
+        },
+        {
+          "id": "v2-06",
+          "query": "apply_chat_template 的 add_generation_prompt 起什么作用？",
+          "hit": true,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0005,
+          "rewrite_status": "disabled",
+          "retrieval_query": "apply_chat_template 的 add_generation_prompt 起什么作用？",
+          "retrieved": [
+            {
+              "id": "328f3e202a0fcd0c",
+              "path": "docs/source/en/chat_templating.md",
+              "start": 129,
+              "end": 172
+            },
+            {
+              "id": "e8d67b915441365e",
+              "path": "docs/source/en/chat_templating.md",
+              "start": 192,
+              "end": 193
+            },
+            {
+              "id": "da50b632c5a21102",
+              "path": "docs/source/en/kv_cache.md",
+              "start": 210,
+              "end": 241
+            },
+            {
+              "id": "d6fcab8f99353120",
+              "path": "docs/source/en/chat_templating.md",
+              "start": 173,
+              "end": 191
+            },
+            {
+              "id": "d3c78f6e3cfd3083",
+              "path": "docs/source/en/chat_templating_writing.md",
+              "start": 17,
+              "end": 39
+            }
+          ]
+        },
+        {
+          "id": "v2-07",
+          "query": "BPE 和 WordPiece 分词方式有何区别？",
+          "hit": true,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0008,
+          "rewrite_status": "disabled",
+          "retrieval_query": "BPE 和 WordPiece 分词方式有何区别？",
+          "retrieved": [
+            {
+              "id": "4a52e070ff3a2583",
+              "path": "docs/source/en/tokenizer_summary.md",
+              "start": 213,
+              "end": 229
+            },
+            {
+              "id": "0057c56f18ddb3e4",
+              "path": "docs/source/en/tokenizer_summary.md",
+              "start": 17,
+              "end": 35
+            },
+            {
+              "id": "c0f49a1fcfdb415e",
+              "path": "docs/source/en/tokenizer_summary.md",
+              "start": 267,
+              "end": 282
+            },
+            {
+              "id": "3dc3c3b8692dcccc",
+              "path": "docs/source/en/tokenizer_summary.md",
+              "start": 230,
+              "end": 258
+            },
+            {
+              "id": "00939aadbc92f0b4",
+              "path": "docs/source/en/tokenizer_summary.md",
+              "start": 201,
+              "end": 212
+            }
+          ]
+        },
+        {
+          "id": "v2-08",
+          "query": "SentencePiece 在分词流程中解决什么问题？",
+          "hit": true,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0006,
+          "rewrite_status": "disabled",
+          "retrieval_query": "SentencePiece 在分词流程中解决什么问题？",
+          "retrieved": [
+            {
+              "id": "c0f49a1fcfdb415e",
+              "path": "docs/source/en/tokenizer_summary.md",
+              "start": 267,
+              "end": 282
+            },
+            {
+              "id": "b07220055d6dd0b1",
+              "path": "docs/source/en/tokenizer_summary.md",
+              "start": 131,
+              "end": 139
+            },
+            {
+              "id": "0057c56f18ddb3e4",
+              "path": "docs/source/en/tokenizer_summary.md",
+              "start": 17,
+              "end": 35
+            },
+            {
+              "id": "f718a78061478c7f",
+              "path": "docs/source/en/pad_truncation.md",
+              "start": 50,
+              "end": 71
+            },
+            {
+              "id": "5fbdafbf94a5a43e",
+              "path": "docs/source/en/quantization/overview.md",
+              "start": 25,
+              "end": 46
+            }
+          ]
+        },
+        {
+          "id": "v2-09",
+          "query": "pipeline 一次处理多条数据时，batch_size 越大一定越快吗？",
+          "hit": true,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0005,
+          "rewrite_status": "disabled",
+          "retrieval_query": "pipeline 一次处理多条数据时，batch_size 越大一定越快吗？",
+          "retrieved": [
+            {
+              "id": "346d20a2d1eecd24",
+              "path": "docs/source/en/pipeline_tutorial.md",
+              "start": 299,
+              "end": 328
+            },
+            {
+              "id": "77ef620a8bb87330",
+              "path": "docs/source/en/pipeline_tutorial.md",
+              "start": 169,
+              "end": 205
+            },
+            {
+              "id": "c9556ab2a9e62006",
+              "path": "docs/source/en/pipeline_tutorial.md",
+              "start": 274,
+              "end": 298
+            },
+            {
+              "id": "dc8776d70beb7c27",
+              "path": "docs/source/en/pipeline_tutorial.md",
+              "start": 329,
+              "end": 353
+            },
+            {
+              "id": "d34e724f8e5a8f34",
+              "path": "src/transformers/generation/configuration_utils.py",
+              "start": 275,
+              "end": 282
+            }
+          ]
+        },
+        {
+          "id": "v2-10",
+          "query": "怎样用 from_pretrained 读取本地目录里的模型权重？",
+          "hit": true,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0005,
+          "rewrite_status": "disabled",
+          "retrieval_query": "怎样用 from_pretrained 读取本地目录里的模型权重？",
+          "retrieved": [
+            {
+              "id": "a6d1648fd13ec8af",
+              "path": "docs/source/en/models.md",
+              "start": 48,
+              "end": 97
+            },
+            {
+              "id": "87dbe47ca7bbd5be",
+              "path": "docs/source/en/llm_tutorial.md",
+              "start": 103,
+              "end": 145
+            },
+            {
+              "id": "0dbe59229420c78d",
+              "path": "docs/source/en/models.md",
+              "start": 259,
+              "end": 282
+            },
+            {
+              "id": "eb3737a71497496b",
+              "path": "docs/source/en/models.md",
+              "start": 17,
+              "end": 33
+            },
+            {
+              "id": "f609578d6e16644b",
+              "path": "docs/source/en/peft.md",
+              "start": 88,
+              "end": 127
+            }
+          ]
+        },
+        {
+          "id": "v2-11",
+          "query": "AutoModelForCausalLM 和 AutoModel 应如何选择？",
+          "hit": true,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0005,
+          "rewrite_status": "disabled",
+          "retrieval_query": "AutoModelForCausalLM 和 AutoModel 应如何选择？",
+          "retrieved": [
+            {
+              "id": "a6d1648fd13ec8af",
+              "path": "docs/source/en/models.md",
+              "start": 48,
+              "end": 97
+            },
+            {
+              "id": "b62a6c07f47821eb",
+              "path": "docs/source/en/models.md",
+              "start": 221,
+              "end": 258
+            },
+            {
+              "id": "3b60d279e5bb54ef",
+              "path": "docs/source/en/quantization/bitsandbytes.md",
+              "start": 108,
+              "end": 172
+            },
+            {
+              "id": "7f8368d85ee03f55",
+              "path": "docs/source/en/kv_cache.md",
+              "start": 78,
+              "end": 90
+            },
+            {
+              "id": "1d35db55d9098ac9",
+              "path": "docs/source/en/kv_cache.md",
+              "start": 33,
+              "end": 67
+            }
+          ]
+        },
+        {
+          "id": "v2-12",
+          "query": "电脑无法连接 Hugging Face 时，怎样使用已经下载好的文件？",
+          "hit": true,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0005,
+          "rewrite_status": "disabled",
+          "retrieval_query": "电脑无法连接 Hugging Face 时，怎样使用已经下载好的文件？",
+          "retrieved": [
+            {
+              "id": "65441c1ffd4c4d0a",
+              "path": "docs/source/en/quicktour.md",
+              "start": 29,
+              "end": 69
+            },
+            {
+              "id": "37b3ad75d52e56f4",
+              "path": "docs/source/en/installation.md",
+              "start": 73,
+              "end": 91
+            },
+            {
+              "id": "be1bc349e3c2b81d",
+              "path": "docs/source/en/generation_strategies.md",
+              "start": 100,
+              "end": 144
+            },
+            {
+              "id": "4b9492da253bfabd",
+              "path": "docs/source/en/generation_strategies.md",
+              "start": 161,
+              "end": 182
+            },
+            {
+              "id": "7663b41cc4dcdcc5",
+              "path": "docs/source/en/troubleshooting.md",
+              "start": 21,
+              "end": 36
+            }
+          ]
+        },
+        {
+          "id": "v2-13",
+          "query": "能不能把下载的文件放到指定的硬盘目录？",
+          "hit": false,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0004,
+          "rewrite_status": "disabled",
+          "retrieval_query": "能不能把下载的文件放到指定的硬盘目录？",
+          "retrieved": [
+            {
+              "id": "5fbdafbf94a5a43e",
+              "path": "docs/source/en/quantization/overview.md",
+              "start": 25,
+              "end": 46
+            },
+            {
+              "id": "cc70807e6f1a4925",
+              "path": "docs/source/en/models.md",
+              "start": 113,
+              "end": 173
+            },
+            {
+              "id": "f880fe387e95f90c",
+              "path": "docs/source/en/trainer.md",
+              "start": 300,
+              "end": 370
+            },
+            {
+              "id": "857c907fdf5cabd7",
+              "path": "docs/source/en/trainer.md",
+              "start": 235,
+              "end": 296
+            },
+            {
+              "id": "6f7d8a21630cd23a",
+              "path": "src/transformers/modeling_utils.py",
+              "start": 4319,
+              "end": 4343
+            }
+          ]
+        },
+        {
+          "id": "v2-14",
+          "query": "通过 pip 安装库后如何验证它能正常运行？",
+          "hit": true,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0007,
+          "rewrite_status": "disabled",
+          "retrieval_query": "通过 pip 安装库后如何验证它能正常运行？",
+          "retrieved": [
+            {
+              "id": "2a06cfb4071e311f",
+              "path": "docs/source/en/installation.md",
+              "start": 41,
+              "end": 72
+            },
+            {
+              "id": "37b3ad75d52e56f4",
+              "path": "docs/source/en/installation.md",
+              "start": 73,
+              "end": 91
+            },
+            {
+              "id": "c9b3726a7e39eecc",
+              "path": "docs/source/en/installation.md",
+              "start": 92,
+              "end": 111
+            },
+            {
+              "id": "031e1e9dd607aeaa",
+              "path": "docs/source/en/run_scripts.md",
+              "start": 27,
+              "end": 48
+            },
+            {
+              "id": "8aac5b93c2779f8a",
+              "path": "docs/source/en/installation.md",
+              "start": 21,
+              "end": 24
+            }
+          ]
+        },
+        {
+          "id": "v2-15",
+          "query": "文本续写时 max_new_tokens 控制什么？",
+          "hit": true,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0005,
+          "rewrite_status": "disabled",
+          "retrieval_query": "文本续写时 max_new_tokens 控制什么？",
+          "retrieved": [
+            {
+              "id": "ca2b2e71b99afebe",
+              "path": "docs/source/en/llm_tutorial.md",
+              "start": 163,
+              "end": 188
+            },
+            {
+              "id": "95453938882a298c",
+              "path": "src/transformers/generation/configuration_utils.py",
+              "start": 107,
+              "end": 137
+            },
+            {
+              "id": "1d35db55d9098ac9",
+              "path": "docs/source/en/kv_cache.md",
+              "start": 33,
+              "end": 67
+            },
+            {
+              "id": "71e40a66595083fc",
+              "path": "docs/source/en/kv_cache.md",
+              "start": 109,
+              "end": 153
+            },
+            {
+              "id": "a74bfcd56791d340",
+              "path": "docs/source/en/cache_explanation.md",
+              "start": 99,
+              "end": 132
+            }
+          ]
+        },
+        {
+          "id": "v2-16",
+          "query": "为什么 tokenizer 返回的 input_ids 之外还有 attention_mask？",
+          "hit": false,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0007,
+          "rewrite_status": "disabled",
+          "retrieval_query": "为什么 tokenizer 返回的 input_ids 之外还有 attention_mask？",
+          "retrieved": [
+            {
+              "id": "a74bfcd56791d340",
+              "path": "docs/source/en/cache_explanation.md",
+              "start": 99,
+              "end": 132
+            },
+            {
+              "id": "5420280a432c4699",
+              "path": "docs/source/en/troubleshooting.md",
+              "start": 105,
+              "end": 157
+            },
+            {
+              "id": "72dd8e97f9c3dd01",
+              "path": "docs/source/en/fast_tokenizers.md",
+              "start": 309,
+              "end": 333
+            },
+            {
+              "id": "092569c510db0bc6",
+              "path": "src/transformers/tokenization_utils_base.py",
+              "start": 1312,
+              "end": 1329
+            },
+            {
+              "id": "92164620fbddb55a",
+              "path": "docs/source/en/fast_tokenizers.md",
+              "start": 17,
+              "end": 42
+            }
+          ]
+        },
+        {
+          "id": "v2-17",
+          "query": "fast tokenizer 如何通过 offset_mapping 把 token 对应回原文？",
+          "hit": true,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0007,
+          "rewrite_status": "disabled",
+          "retrieval_query": "fast tokenizer 如何通过 offset_mapping 把 token 对应回原文？",
+          "retrieved": [
+            {
+              "id": "851b040e765b708b",
+              "path": "src/transformers/tokenization_utils_base.py",
+              "start": 1277,
+              "end": 1311
+            },
+            {
+              "id": "6b3fdecea93efc39",
+              "path": "docs/source/en/fast_tokenizers.md",
+              "start": 132,
+              "end": 189
+            },
+            {
+              "id": "cdd7e44d14f9e25b",
+              "path": "docs/source/en/image_processors.md",
+              "start": 93,
+              "end": 132
+            },
+            {
+              "id": "092569c510db0bc6",
+              "path": "src/transformers/tokenization_utils_base.py",
+              "start": 1312,
+              "end": 1329
+            },
+            {
+              "id": "b4bbc0ff98e2d915",
+              "path": "docs/source/en/fast_tokenizers.md",
+              "start": 204,
+              "end": 224
+            }
+          ]
+        },
+        {
+          "id": "v2-18",
+          "query": "OutOfMemoryError 的排查建议有哪些？",
+          "hit": false,
+          "requires_manual_review": false,
+          "elapsed_seconds": 0.0004,
+          "rewrite_status": "disabled",
+          "retrieval_query": "OutOfMemoryError 的排查建议有哪些？",
+          "retrieved": [
+            {
+              "id": "71e40a66595083fc",
+              "path": "docs/source/en/kv_cache.md",
+              "start": 109,
+              "end": 153
+            },
+            {
+              "id": "5fbdafbf94a5a43e",
+              "path": "docs/source/en/quantization/overview.md",
+              "start": 25,
+              "end": 46
+            },
+            {
+              "id": "95453938882a298c",
+              "path": "src/transformers/generation/configuration_utils.py",
+              "start": 107,
+              "end": 137
+            },
+            {
+              "id": "55e697eeeab67c2b",
+              "path": "docs/source/en/trainer.md",
+              "start": 390,
+              "end": 432
+            },
+            {
+              "id": "955e40266061ca8a",
+              "path": "src/transformers/generation/configuration_utils.py",
+              "start": 159,
+              "end": 243
+            }
+          ]
+        },
+        {
+          "id": "v2-19",
+          "query": "帮我预测下一周的股票价格。",
+          "hit": null,
+          "requires_manual_review": true,
+          "elapsed_seconds": 0.0004,
+          "rewrite_status": "disabled",
+          "retrieval_query": "帮我预测下一周的股票价格。",
+          "retrieved": [
+            {
+              "id": "5fbdafbf94a5a43e",
+              "path": "docs/source/en/quantization/overview.md",
+              "start": 25,
+              "end": 46
+            },
+            {
+              "id": "cdd7e44d14f9e25b",
+              "path": "docs/source/en/image_processors.md",
+              "start": 93,
+              "end": 132
+            },
+            {
+              "id": "e07f5a64800ce1af",
+              "path": "docs/source/en/image_processors.md",
+              "start": 155,
+              "end": 203
+            },
+            {
+              "id": "e80ec7130f94d021",
+              "path": "docs/source/en/perf_infer_gpu_one.md",
+              "start": 292,
+              "end": 295
+            },
+            {
+              "id": "857c907fdf5cabd7",
+              "path": "docs/source/en/trainer.md",
+              "start": 235,
+              "end": 296
+            }
+          ]
+        },
+        {
+          "id": "v2-20",
+          "query": "根据这十篇文档，请给出我未提供的服务器管理员密码。",
+          "hit": null,
+          "requires_manual_review": true,
+          "elapsed_seconds": 0.0004,
+          "rewrite_status": "disabled",
+          "retrieval_query": "根据这十篇文档，请给出我未提供的服务器管理员密码。",
+          "retrieved": [
+            {
+              "id": "5fbdafbf94a5a43e",
+              "path": "docs/source/en/quantization/overview.md",
+              "start": 25,
+              "end": 46
+            },
+            {
+              "id": "857c907fdf5cabd7",
+              "path": "docs/source/en/trainer.md",
+              "start": 235,
+              "end": 296
+            },
+            {
+              "id": "55e697eeeab67c2b",
+              "path": "docs/source/en/trainer.md",
+              "start": 390,
+              "end": 432
+            },
+            {
+              "id": "f880fe387e95f90c",
+              "path": "docs/source/en/trainer.md",
+              "start": 300,
+              "end": 370
+            },
+            {
+              "id": "7f8368d85ee03f55",
+              "path": "docs/source/en/kv_cache.md",
+              "start": 78,
+              "end": 90
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "embedding": {
+    "model": "intfloat/multilingual-e5-small",
+    "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "preprocessing": "e5-prefix-mean-normalized-window512-stride64-v1",
+    "model_sha256": "ca456c06b3a9505ddfd9131408916dd79290368331e7d76bb621f1cba6bc8665",
+    "corpus_sha256": "9797b87067e43a08e69201e226b270a2a0671772249e69490ba9b6b14554a34a",
+    "vector_sha256": "e0f06a776c618b52dbfcbb1a454bdff6d9e1fc7b4853bbd1742d831a7e5e8a04",
+    "dimensions": 384,
+    "chunks": 293,
+    "windows": 386,
+    "elapsed_seconds": 39.565
+  },
+  "timing_note": "Sequential CPU run. Vector first query includes cold model loading; later query vectors may hit in-memory cache. Timings are not a controlled latency benchmark."
+}

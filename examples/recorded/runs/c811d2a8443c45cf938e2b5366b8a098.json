@@ -1,0 +1,220 @@
+{
+  "query": "批量处理不同长度的文本时，如何填充和截断？",
+  "expanded_query": "批量处理不同长度的文本时，如何填充和截断？ padding truncation batch batching padding truncation",
+  "version": "v4.57.1",
+  "mode": "bm25_glossary_context",
+  "results": [
+    {
+      "id": "f718a78061478c7f",
+      "title": "Padding and truncation",
+      "heading": "Padding and truncation",
+      "text": "| Truncation                           | Padding                           | Instruction                                                                                 |\n|--------------------------------------|-----------------------------------|---------------------------------------------------------------------------------------------|\n| no truncation                        | no padding                        | `tokenizer(batch_sentences)`                                                           |\n|                                      | padding to max sequence in batch  | `tokenizer(batch_sentences, padding=True)` or                                          |\n|                                      |                                   | `tokenizer(batch_sentences, padding='longest')`                                        |\n|                                      | padding to max model input length | `tokenizer(batch_sentences, padding='max_length')`                                     |\n|                                      | padding to specific length        | `tokenizer(batch_sentences, padding='max_length', max_length=42)`                      |\n|                                      | padding to a multiple of a value  | `tokenizer(batch_sentences, padding=True, pad_to_multiple_of=8)`                        |\n| truncation to max model input length | no padding                        | `tokenizer(batch_sentences, truncation=True)` or                                       |\n|                                      |                                   | `tokenizer(batch_sentences, truncation=STRATEGY)`                                      |\n|                                      | padding to max sequence in batch  | `tokenizer(batch_sentences, padding=True, truncation=True)` or                         |\n|                                      |                                   | `tokenizer(batch_sentences, padding=True, truncation=STRATEGY)`                        |\n|                                      | padding to max model input length | `tokenizer(batch_sentences, padding='max_length', truncation=True)` or                 |\n|                                      |                                   | `tokenizer(batch_sentences, padding='max_length', truncation=STRATEGY)`                |\n|                                      | padding to specific length        | Not possible                                                                                |\n| truncation to specific length        | no padding                        | `tokenizer(batch_sentences, truncation=True, max_length=42)` or                        |\n|                                      |                                   | `tokenizer(batch_sentences, truncation=STRATEGY, max_length=42)`                       |\n|                                      | padding to max sequence in batch  | `tokenizer(batch_sentences, padding=True, truncation=True, max_length=42)` or          |\n|                                      |                                   | `tokenizer(batch_sentences, padding=True, truncation=STRATEGY, max_length=42)`         |\n|                                      | padding to max model input length | Not possible                                                                                |\n|                                      | padding to specific length        | `tokenizer(batch_sentences, padding='max_length', truncation=True, max_length=42)` or  |\n|                                      |                                   | `tokenizer(batch_sentences, padding='max_length', truncation=STRATEGY, max_length=42)` |",
+      "path": "docs/source/en/pad_truncation.md",
+      "start": 50,
+      "end": 71,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": true,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/pad_truncation.md#L50-L71",
+      "score": 16.37888
+    },
+    {
+      "id": "6f60c5eb5153b34b",
+      "title": "Padding and truncation",
+      "heading": "Padding and truncation",
+      "text": "# Padding and truncation\n\nBatched inputs are often different lengths, so they can't be converted to fixed-size tensors. Padding and truncation are strategies for dealing with this problem, to create rectangular tensors from batches of varying lengths. Padding adds a special **padding token** to ensure shorter sequences will have the same length as either the longest sequence in a batch or the maximum length accepted by the model. Truncation works in the other direction by truncating long sequences.\n\nIn most cases, padding your batch to the length of the longest sequence and truncating to the maximum length a model can accept works pretty well. However, the API supports more strategies if you need them. The three arguments you need to know are: `padding`, `truncation` and `max_length`.\n\nThe `padding` argument controls padding. It can be a boolean or a string:\n\n- `True` or `'longest'`: pad to the longest sequence in the batch (no padding is applied if you only provide\n    a single sequence).\n- `'max_length'`: pad to a length specified by the `max_length` argument or the maximum length accepted\n    by the model if no `max_length` is provided (`max_length=None`). Padding will still be applied if you only provide a single sequence.\n- `False` or `'do_not_pad'`: no padding is applied. This is the default behavior.\n\nThe `truncation` argument controls truncation. It can be a boolean or a string:\n",
+      "path": "docs/source/en/pad_truncation.md",
+      "start": 17,
+      "end": 32,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/pad_truncation.md#L17-L32",
+      "score": 14.94325
+    },
+    {
+      "id": "bb3bf9b0fd27341f",
+      "title": "PreTrainedTokenizerBase._get_padding_truncation_strategies source reference",
+      "heading": "",
+      "text": "        # Get padding strategy\n        if padding is not False:\n            if padding is True:\n                if verbose:\n                    if max_length is not None and (\n                        truncation is None or truncation is False or truncation == \"do_not_truncate\"\n                    ):\n                        warnings.warn(\n                            \"`max_length` is ignored when `padding`=`True` and there is no truncation strategy. \"\n                            \"To pad to max length, use `padding='max_length'`.\"\n                        )\n                padding_strategy = PaddingStrategy.LONGEST  # Default to pad to the longest sequence in the batch\n            elif not isinstance(padding, PaddingStrategy):\n                padding_strategy = PaddingStrategy(padding)\n            elif isinstance(padding, PaddingStrategy):\n                padding_strategy = padding\n        else:\n            padding_strategy = PaddingStrategy.DO_NOT_PAD\n\n        # Get truncation strategy\n        if truncation is not False and truncation is not None:\n            if truncation is True:\n                truncation_strategy = (\n                    TruncationStrategy.LONGEST_FIRST\n                )  # Default to truncate the longest sequences in pairs of inputs\n            elif not isinstance(truncation, TruncationStrategy):\n                truncation_strategy = TruncationStrategy(truncation)\n            elif isinstance(truncation, TruncationStrategy):\n                truncation_strategy = truncation\n        else:\n            truncation_strategy = TruncationStrategy.DO_NOT_TRUNCATE\n",
+      "path": "src/transformers/tokenization_utils_base.py",
+      "start": 2772,
+      "end": 2803,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "api_source_reference",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/src/transformers/tokenization_utils_base.py#L2772-L2803",
+      "score": 14.78313
+    },
+    {
+      "id": "9a0967d4456ca173",
+      "title": "Padding and truncation",
+      "heading": "Padding and truncation",
+      "text": "- `True` or `'longest_first'`: truncate to a maximum length specified by the `max_length` argument or\n    the maximum length accepted by the model if no `max_length` is provided (`max_length=None`). This will\n    truncate token by token, removing a token from the longest sequence in the pair until the proper length is\n    reached.\n- `'only_second'`: truncate to a maximum length specified by the `max_length` argument or the maximum\n    length accepted by the model if no `max_length` is provided (`max_length=None`). This will only truncate\n    the second sentence of a pair if a pair of sequences (or a batch of pairs of sequences) is provided.\n- `'only_first'`: truncate to a maximum length specified by the `max_length` argument or the maximum\n    length accepted by the model if no `max_length` is provided (`max_length=None`). This will only truncate\n    the first sentence of a pair if a pair of sequences (or a batch of pairs of sequences) is provided.\n- `False` or `'do_not_truncate'`: no truncation is applied. This is the default behavior.\n\nThe `max_length` argument controls the length of the padding and truncation. It can be an integer or `None`, in which case it will default to the maximum length the model can accept. If the model has no specific maximum input length, truncation or padding to `max_length` is deactivated.\n\nThe following table summarizes the recommended way to setup padding and truncation. If you use pairs of input sequences in any of the following examples, you can replace `truncation=True` by a `STRATEGY` selected in\n`['only_first', 'only_second', 'longest_first']`, i.e. `truncation='only_second'` or `truncation='longest_first'` to control how both sequences in the pair are truncated as detailed before.\n",
+      "path": "docs/source/en/pad_truncation.md",
+      "start": 33,
+      "end": 49,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/pad_truncation.md#L33-L49",
+      "score": 13.09346
+    },
+    {
+      "id": "3b7543b8645c9374",
+      "title": "Tokenizers",
+      "heading": "Padding",
+      "text": "### Padding\n\n> [!TIP]\n> Learn about additional padding strategies in the [Padding and truncation](./pad_truncation) guide.\n\nIn the output above, the `input_ids` have different lengths. This is an issue because Transformers expects them to have the same lengths so it can pack them into a batch. Sequences with uneven lengths can't be batched.\n\nPadding adds a special *padding token* to ensure all sequences have the same length. Set `padding=True` to pad the sequences to the longest sequence length in the batch.\n\n```py\nencoded_inputs = tokenizer(batch_sentences, padding=True, return_tensors=\"pt\")\nprint(encoded_inputs)\n```\n\nThe tokenizer added the special padding token `0` to the left side (*left padding*) because Gemma and LLMs in general are not trained to continue generation from a padding token.\n",
+      "path": "docs/source/en/fast_tokenizers.md",
+      "start": 334,
+      "end": 349,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/fast_tokenizers.md#L334-L349",
+      "score": 12.49915
+    },
+    {
+      "id": "c7d0dce63bd0ba44",
+      "title": "PreTrainedTokenizerBase._get_padding_truncation_strategies source reference",
+      "heading": "",
+      "text": "    def _get_padding_truncation_strategies(\n        self, padding=False, truncation=None, max_length=None, pad_to_multiple_of=None, verbose=True, **kwargs\n    ):\n        \"\"\"\n        Find the correct padding/truncation strategy\n        \"\"\"\n\n        # Backward compatibility for previous behavior, maybe we should deprecate it:\n        # If you only set max_length, it activates truncation for max_length\n        if max_length is not None and padding is False and truncation is None:\n            if verbose:\n                if not self.deprecation_warnings.get(\"Truncation-not-explicitly-activated\", False):\n                    logger.warning(\n                        \"Truncation was not explicitly activated but `max_length` is provided a specific value, please\"\n                        \" use `truncation=True` to explicitly truncate examples to max length. Defaulting to\"\n                        \" 'longest_first' truncation strategy. If you encode pairs of sequences (GLUE-style) with the\"\n                        \" tokenizer you can select this strategy more precisely by providing a specific strategy to\"\n                        \" `truncation`.\"\n                    )\n                self.deprecation_warnings[\"Truncation-not-explicitly-activated\"] = True\n            truncation = \"longest_first\"\n",
+      "path": "src/transformers/tokenization_utils_base.py",
+      "start": 2750,
+      "end": 2771,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "api_source_reference",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/src/transformers/tokenization_utils_base.py#L2750-L2771",
+      "retrieval_origin": "api_region_introduction",
+      "context_parent_id": "bb3bf9b0fd27341f"
+    }
+  ],
+  "retrieval_query": "批量处理不同长度的文本时，如何填充和截断？",
+  "rewrite": {
+    "status": "disabled",
+    "search_query": null,
+    "cache_hit": false,
+    "usage": null,
+    "model_calls": 0,
+    "warning": null
+  },
+  "context_read": {
+    "enabled": true,
+    "policy": "api_region_intro_v1",
+    "status": "applied",
+    "added_ids": [
+      "c7d0dce63bd0ba44"
+    ],
+    "base_ids": [
+      "f718a78061478c7f",
+      "6f60c5eb5153b34b",
+      "bb3bf9b0fd27341f",
+      "9a0967d4456ca173",
+      "3b7543b8645c9374"
+    ],
+    "reads": [
+      {
+        "path": "src/transformers/tokenization_utils_base.py",
+        "source_sha256": "e71871474be2b1aa32f3a147dc31fe0a195fd402a27c37d30d666035fcccd891",
+        "start": 2750,
+        "end": 2771,
+        "id": "c7d0dce63bd0ba44"
+      }
+    ],
+    "warnings": [],
+    "max_additions": 2,
+    "max_chars": 5000,
+    "added_chars": 1300,
+    "model_calls": 0,
+    "elapsed_seconds": 0.0055
+  },
+  "run_id": "c811d2a8443c45cf938e2b5366b8a098",
+  "answer": "1. 默认不填充、不截断：`padding=False`/`'do_not_pad'` 和 `truncation=False`/`'do_not_truncate'` 是默认行为；批量长度不一致时，不会自动补齐或截短。\n\n2. 填充到批次内最长序列可用 `tokenizer(batch_sentences, padding=True)` 或 `padding='longest'`；如果只传入单条序列，`padding=True` 不会填充。\n\n3. 截断到指定长度或模型最大输入长度可用 `tokenizer(batch_sentences, truncation=True)`；默认等价于 `'longest_first'`，句子对还可用 `'only_first'`、`'only_second'` 或 `'longest_first'` 指定截断侧。\n\n4. 处理不等长 batch 的常用方式是同时设置 `tokenizer(batch_sentences, padding=True, truncation=True)`：短序列补到批次最长，长序列截到模型允许的最大长度。\n\n5. 若要按固定长度填充，应使用 `padding='max_length'` 并配合 `max_length` 参数，例如 `tokenizer(batch_sentences, padding='max_length', truncation=True, max_length=42)`；仅用 `padding=True` 且没有截断策略时，`max_length` 会被忽略。\n\n适用范围与证据缺口：\n- 证据未说明所有 tokenizer 的默认 padding token、padding 方向或模型最大输入长度，仅给出参数行为和个别示例。\n- 证据未详细解释表格中标记为 Not possible 的组合为何不可实现。\n- 回答未执行代码验证，实际输出形状和警告可能取决于 tokenizer、模型和传入数据。",
+  "citations": [
+    "6f60c5eb5153b34b",
+    "9a0967d4456ca173",
+    "f718a78061478c7f",
+    "3b7543b8645c9374",
+    "bb3bf9b0fd27341f"
+  ],
+  "usage": {
+    "prompt_tokens": 2699,
+    "completion_tokens": 4645,
+    "total_tokens": 7344
+  },
+  "status": "generated",
+  "warning": null,
+  "model": "qwen3.8-flash",
+  "generation_usage": {
+    "prompt_tokens": 2699,
+    "total_tokens": 7344,
+    "completion_tokens": 4645,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "text_tokens": 2699
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 3957,
+      "text_tokens": 4645
+    }
+  },
+  "model_error": null,
+  "model_calls": 1,
+  "requested_backend": "bm25",
+  "corpus_sha256": "9797b87067e43a08e69201e226b270a2a0671772249e69490ba9b6b14554a34a",
+  "generation_prompt_version": "grounded-claims-v2",
+  "claims": [
+    {
+      "text": "默认不填充、不截断：`padding=False`/`'do_not_pad'` 和 `truncation=False`/`'do_not_truncate'` 是默认行为；批量长度不一致时，不会自动补齐或截短。",
+      "citations": [
+        "6f60c5eb5153b34b",
+        "9a0967d4456ca173"
+      ]
+    },
+    {
+      "text": "填充到批次内最长序列可用 `tokenizer(batch_sentences, padding=True)` 或 `padding='longest'`；如果只传入单条序列，`padding=True` 不会填充。",
+      "citations": [
+        "6f60c5eb5153b34b",
+        "f718a78061478c7f",
+        "3b7543b8645c9374"
+      ]
+    },
+    {
+      "text": "截断到指定长度或模型最大输入长度可用 `tokenizer(batch_sentences, truncation=True)`；默认等价于 `'longest_first'`，句子对还可用 `'only_first'`、`'only_second'` 或 `'longest_first'` 指定截断侧。",
+      "citations": [
+        "9a0967d4456ca173",
+        "bb3bf9b0fd27341f",
+        "f718a78061478c7f"
+      ]
+    },
+    {
+      "text": "处理不等长 batch 的常用方式是同时设置 `tokenizer(batch_sentences, padding=True, truncation=True)`：短序列补到批次最长，长序列截到模型允许的最大长度。",
+      "citations": [
+        "6f60c5eb5153b34b",
+        "f718a78061478c7f"
+      ]
+    },
+    {
+      "text": "若要按固定长度填充，应使用 `padding='max_length'` 并配合 `max_length` 参数，例如 `tokenizer(batch_sentences, padding='max_length', truncation=True, max_length=42)`；仅用 `padding=True` 且没有截断策略时，`max_length` 会被忽略。",
+      "citations": [
+        "6f60c5eb5153b34b",
+        "bb3bf9b0fd27341f",
+        "f718a78061478c7f"
+      ]
+    }
+  ],
+  "limitations": [
+    "证据未说明所有 tokenizer 的默认 padding token、padding 方向或模型最大输入长度，仅给出参数行为和个别示例。",
+    "证据未详细解释表格中标记为 Not possible 的组合为何不可实现。",
+    "回答未执行代码验证，实际输出形状和警告可能取决于 tokenizer、模型和传入数据。"
+  ],
+  "insufficient_evidence": false,
+  "elapsed_seconds": 48.862
+}

@@ -1,0 +1,192 @@
+{
+  "query": "为什么 tokenizer 对不等长文本设置 return_tensors=\"pt\" 时可能失败？",
+  "expanded_query": "为什么 tokenizer 对不等长文本设置 return_tensors=\"pt\" 时可能失败？",
+  "version": "v4.57.1",
+  "mode": "hybrid_rrf_bilingual_terms",
+  "embedding_model": "intfloat/multilingual-e5-small",
+  "query_windows": 1,
+  "results": [
+    {
+      "id": "71e40a66595083fc",
+      "title": "Iterative generation",
+      "heading": "Cache offloading",
+      "text": "```py\nimport torch\nfrom transformers import AutoTokenizer, AutoModelForCausalLM\n\nckpt = \"microsoft/Phi-3-mini-4k-instruct\"\ntokenizer = AutoTokenizer.from_pretrained(ckpt)\nmodel = AutoModelForCausalLM.from_pretrained(ckpt, dtype=torch.float16, device_map=\"auto\")\ninputs = tokenizer(\"Fun fact: The shortest\", return_tensors=\"pt\").to(model.device)\n\nout = model.generate(**inputs, do_sample=False, max_new_tokens=23, cache_implementation=\"offloaded\")\nprint(tokenizer.batch_decode(out, skip_special_tokens=True)[0])\nFun fact: The shortest war in history was between Britain and Zanzibar on August 27, 1896.\n```\n\nThe example below shows how you can fallback to an offloaded cache if you run out of memory:\n\n```py\nimport torch\nfrom transformers import AutoTokenizer, AutoModelForCausalLM, infer_device\n\ndef resilient_generate(model, *args, **kwargs):\n    oom = False\n    device = infer_device()\n    torch_device_module = getattr(torch, device, torch.cuda)\n    try:\n        return model.generate(*args, **kwargs)\n    except torch.OutOfMemoryError as e:\n        print(e)\n        print(\"retrying with cache_implementation='offloaded'\")\n        oom = True\n    if oom:\n        torch_device_module.empty_cache()\n        kwargs[\"cache_implementation\"] = \"offloaded\"\n        return model.generate(*args, **kwargs)\n\nckpt = \"microsoft/Phi-3-mini-4k-instruct\"\ntokenizer = AutoTokenizer.from_pretrained(ckpt)\nmodel = AutoModelForCausalLM.from_pretrained(ckpt, dtype=torch.float16, device_map=\"auto\")\nprompt = [\"okay \"*1000 + \"Fun fact: The most\"]\ninputs = tokenizer(prompt, return_tensors=\"pt\").to(model.device)\nbeams = { \"num_beams\": 40, \"num_return_sequences\": 20, \"max_new_tokens\": 23, \"early_stopping\": True, }\nout = resilient_generate(model, **inputs, **beams)\nresponses = tokenizer.batch_decode(out[:,-28:], skip_special_tokens=True)\n```\n",
+      "path": "docs/source/en/kv_cache.md",
+      "start": 109,
+      "end": 153,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/kv_cache.md#L109-L153",
+      "score": 0.03125,
+      "ranks": {
+        "bm25": 4,
+        "vector": 4
+      },
+      "base_rank": 1,
+      "matched_terms": [
+        "return_tensors",
+        "tokenizer"
+      ]
+    },
+    {
+      "id": "e5cd1245d5b0b9fe",
+      "title": "Tokenizers",
+      "heading": "Tokenizer classes",
+      "text": "```py\nfrom transformers import GemmaTokenizerFast\n\ntokenizer = GemmaTokenizerFast.from_pretrained(\"google/gemma-2-2b\")\ntokenizer(\"We are very happy to show you the 🤗 Transformers library.\", return_tensors=\"pt\")\n```\n\nLoad your own tokenizer by passing its vocabulary file to the `vocab_file` parameter.\n\n```py\nfrom transformers import GemmaTokenizerFast\n\ntokenizer = GemmaTokenizerFast(vocab_file=\"my_vocab_file.txt\")\n```\n",
+      "path": "docs/source/en/fast_tokenizers.md",
+      "start": 95,
+      "end": 109,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/fast_tokenizers.md#L95-L109",
+      "score": 0.03105441,
+      "ranks": {
+        "bm25": 2,
+        "vector": 7
+      },
+      "base_rank": 2,
+      "matched_terms": [
+        "return_tensors",
+        "tokenizer"
+      ]
+    },
+    {
+      "id": "1d35db55d9098ac9",
+      "title": "Iterative generation",
+      "heading": "Default cache",
+      "text": "## Default cache\n\nThe [`DynamicCache`] is the default cache class for all models. It allows the cache size to grow dynamically in order to store an increasing number of keys and values as generation progresses.\n\nNote that for models using sliding window attention (Mistral, Gemma2,...) or chunked attention (Llama4), the cache will stop growing when the layers using these types of attention have reached their maximum size (the sliding window or chunk size).\n\nDisable the cache by configuring `use_cache=False` in [`~GenerationMixin.generate`].\n\n```py\nimport torch\nfrom transformers import AutoTokenizer, AutoModelForCausalLM\n\ntokenizer = AutoTokenizer.from_pretrained(\"meta-llama/Llama-2-7b-chat-hf\")\nmodel = AutoModelForCausalLM.from_pretrained(\"meta-llama/Llama-2-7b-chat-hf\", dtype=torch.float16, device_map=\"auto\")\ninputs = tokenizer(\"I like rock music because\", return_tensors=\"pt\").to(model.device)\n\nmodel.generate(**inputs, do_sample=False, max_new_tokens=20, use_cache=False)\n```\n\nCache classes can also be initialized first before calling and passing it to the models [past_key_values](https://hf.co/docs/transformers/internal/generation_utils#transformers.generation.GenerateDecoderOnlyOutput.past_key_values) parameter. This can be useful for more fine-grained control, or more advanced usage such as context caching.\n\nIn most cases, it's easier to define the cache strategy in the [cache_implementation](https://hf.co/docs/transformers/main_classes/text_generation#transformers.GenerationConfig.cache_implementation) parameter.\n\n```py\nimport torch\nfrom transformers import AutoTokenizer, AutoModelForCausalLM, DynamicCache\n\ntokenizer = AutoTokenizer.from_pretrained(\"meta-llama/Llama-2-7b-chat-hf\")\nmodel = AutoModelForCausalLM.from_pretrained(\"meta-llama/Llama-2-7b-chat-hf\", dtype=torch.float16, device_map=\"auto\")\ninputs = tokenizer(\"I like rock music because\", return_tensors=\"pt\").to(model.device)\n\npast_key_values = DynamicCache(config=model.config)\nout = model.generate(**inputs, do_sample=False, max_new_tokens=20, past_key_values=past_key_values)\n```\n",
+      "path": "docs/source/en/kv_cache.md",
+      "start": 33,
+      "end": 67,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/kv_cache.md#L33-L67",
+      "score": 0.03028233,
+      "ranks": {
+        "bm25": 12,
+        "vector": 1
+      },
+      "base_rank": 3,
+      "matched_terms": [
+        "return_tensors",
+        "tokenizer"
+      ]
+    },
+    {
+      "id": "3598f4d25bf00863",
+      "title": "Iterative generation",
+      "heading": "Prefill a cache (prefix caching)",
+      "text": "## Prefill a cache (prefix caching)\n\nIn some situations, you may want to fill a [`Cache`] with kv pairs for a certain prefix prompt and reuse it to generate different sequences.\n\nThe example below initializes a [`StaticCache`], and then caches an initial prompt. Now you can generate several sequences from the prefilled prompt.\n\n```py\nimport copy\nimport torch\nfrom transformers import AutoModelForCausalLM, AutoTokenizer, DynamicCache, StaticCache\n\nmodel_id = \"meta-llama/Llama-2-7b-chat-hf\"\nmodel = AutoModelForCausalLM.from_pretrained(model_id, dtype=torch.bfloat16, device_map={\"\": 0})\ntokenizer = AutoTokenizer.from_pretrained(model_id)\n\n# Init StaticCache with big enough max-length (1024 tokens for the below example)\n# You can also init a DynamicCache, if that suits you better\nprompt_cache = StaticCache(config=model.config, max_cache_len=1024)\n\nINITIAL_PROMPT = \"You are a helpful assistant. \"\ninputs_initial_prompt = tokenizer(INITIAL_PROMPT, return_tensors=\"pt\").to(model.device.type)\n# This is the common prompt cached, we need to run forward without grad to be able to copy\nwith torch.no_grad():\n     prompt_cache = model(**inputs_initial_prompt, past_key_values = prompt_cache).past_key_values\n\nprompts = [\"Help me to write a blogpost about travelling.\", \"What is the capital of France?\"]\nresponses = []\nfor prompt in prompts:\n    new_inputs = tokenizer(INITIAL_PROMPT + prompt, return_tensors=\"pt\").to(model.device.type)\n    past_key_values = copy.deepcopy(prompt_cache)\n    outputs = model.generate(**new_inputs, past_key_values=past_key_values,max_new_tokens=20)\n    response = tokenizer.batch_decode(outputs)[0]\n    responses.append(response)\n\nprint(responses)\n```",
+      "path": "docs/source/en/kv_cache.md",
+      "start": 242,
+      "end": 277,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/kv_cache.md#L242-L277",
+      "score": 0.02964427,
+      "ranks": {
+        "bm25": 9,
+        "vector": 6
+      },
+      "base_rank": 4,
+      "matched_terms": [
+        "return_tensors",
+        "tokenizer"
+      ]
+    },
+    {
+      "id": "7f8368d85ee03f55",
+      "title": "Iterative generation",
+      "heading": "Fixed-size cache",
+      "text": "```py\nimport torch\nfrom transformers import AutoTokenizer, AutoModelForCausalLM\n\ntokenizer = AutoTokenizer.from_pretrained(\"meta-llama/Llama-2-7b-chat-hf\")\nmodel = AutoModelForCausalLM.from_pretrained(\"meta-llama/Llama-2-7b-chat-hf\", dtype=torch.float16, device_map=\"auto\")\ninputs = tokenizer(\"Hello, my name is\", return_tensors=\"pt\").to(model.device)\n\nout = model.generate(**inputs, do_sample=False, max_new_tokens=20, cache_implementation=\"static\")\ntokenizer.batch_decode(out, skip_special_tokens=True)[0]\n\"Hello, my name is [Your Name], and I am a [Your Profession] with [Number of Years] of\"\n```\n",
+      "path": "docs/source/en/kv_cache.md",
+      "start": 78,
+      "end": 90,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/kv_cache.md#L78-L90",
+      "score": 0.0292735,
+      "ranks": {
+        "bm25": 5,
+        "vector": 12
+      },
+      "base_rank": 5,
+      "matched_terms": [
+        "return_tensors",
+        "tokenizer"
+      ]
+    }
+  ],
+  "lexical_expansion": {
+    "policy": "zh_generation_terms_v2",
+    "status": "no_matches",
+    "matches": [],
+    "vector_query_changed": false,
+    "model_calls": 0
+  },
+  "ranking": {
+    "policy": "explicit_terms_v1",
+    "status": "applied",
+    "terms": [
+      "return_tensors",
+      "tokenizer"
+    ],
+    "candidate_count": 31,
+    "cutoff": 5,
+    "warning": "Exact term coverage is not semantic support; scores retain their original meaning."
+  },
+  "retrieval_query": "为什么 tokenizer 对不等长文本设置 return_tensors=\"pt\" 时可能失败？",
+  "rewrite": {
+    "status": "disabled",
+    "search_query": null,
+    "cache_hit": false,
+    "usage": null,
+    "model_calls": 0,
+    "warning": null
+  },
+  "run_id": "bc0a84367a634ce3ab92550fccd6f1f1",
+  "answer": "适用范围与证据缺口：\n- 提供的证据片段主要展示 `return_tensors=\"pt\"` 在单条或批量等长/特定场景下的正常用法，未包含关于不等长文本导致失败的原因、报错信息或 padding/truncation 配置缺失的说明。\n- 证据中没有任何片段解释 tokenizer 处理变长序列时的内部机制或限制条件。",
+  "citations": [],
+  "usage": {
+    "prompt_tokens": 2334,
+    "completion_tokens": 87,
+    "total_tokens": 2421
+  },
+  "status": "insufficient_evidence",
+  "warning": null,
+  "model": "qwen3.8-flash",
+  "generation_usage": {
+    "prompt_tokens": 2334,
+    "total_tokens": 2421,
+    "completion_tokens": 87,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "text_tokens": 2334
+    }
+  },
+  "model_error": null,
+  "model_calls": 1,
+  "requested_backend": "hybrid_bilingual",
+  "corpus_sha256": "9797b87067e43a08e69201e226b270a2a0671772249e69490ba9b6b14554a34a",
+  "generation_prompt_version": "grounded-claims-v2",
+  "request_options": {
+    "enable_thinking": false
+  },
+  "claims": [],
+  "limitations": [
+    "提供的证据片段主要展示 `return_tensors=\"pt\"` 在单条或批量等长/特定场景下的正常用法，未包含关于不等长文本导致失败的原因、报错信息或 padding/truncation 配置缺失的说明。",
+    "证据中没有任何片段解释 tokenizer 处理变长序列时的内部机制或限制条件。"
+  ],
+  "insufficient_evidence": true,
+  "elapsed_seconds": 1.476
+}

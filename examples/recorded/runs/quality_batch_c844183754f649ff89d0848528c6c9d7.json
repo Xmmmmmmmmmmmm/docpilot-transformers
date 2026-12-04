@@ -1,0 +1,111 @@
+{
+  "protocol": "docpilot-quality-v1",
+  "protocol_sha256": "f51f6658d2e787aff9b18fdb2d9e5a1f5f716193a3cbc36e812de20d8787c81f",
+  "cases_sha256": "0b0085d39b198fc6164ec447058805bcc1e8e9c584553f6cd0eb5ba4aee07e13",
+  "split": "prospective_test",
+  "variants": [
+    "fixed"
+  ],
+  "case_ids": [
+    "test-01",
+    "test-02",
+    "test-03",
+    "test-04",
+    "test-05"
+  ],
+  "model": "qwen3.8-flash",
+  "backend": "hybrid_bilingual",
+  "max_model_calls": 5,
+  "worst_case_calls": 5,
+  "per_agent_calls": 3,
+  "max_output_tokens_per_request": 1800,
+  "api_calls": 5,
+  "review_type": "assistant_assisted_not_independent",
+  "status": "completed",
+  "rows": [
+    {
+      "case_id": "test-01",
+      "variant": "fixed",
+      "run_id": "d3c74f5525854910a8d2dee5c11d5cfe",
+      "run_sha256": "6ead9663124be7e90746f4451bd5f07a66411809ebedbd6a4c0596bae42e1953",
+      "status": "generated",
+      "model_calls": 1,
+      "usage": {
+        "prompt_tokens": 2805,
+        "completion_tokens": 285,
+        "total_tokens": 3090
+      },
+      "semantic_review": "pending"
+    },
+    {
+      "case_id": "test-02",
+      "variant": "fixed",
+      "run_id": "88597b2d032943d4bced39e154adbd9e",
+      "run_sha256": "bb5b35617edcf529895ad688e4fb037b1ed97956c064857c64b525a7e961eed4",
+      "status": "generated",
+      "model_calls": 1,
+      "usage": {
+        "prompt_tokens": 2521,
+        "completion_tokens": 324,
+        "total_tokens": 2845
+      },
+      "semantic_review": "pending"
+    },
+    {
+      "case_id": "test-03",
+      "variant": "fixed",
+      "run_id": "bc0a84367a634ce3ab92550fccd6f1f1",
+      "run_sha256": "6e27fc129dcb564c349fac5b8c41eabaf8fa21dafae3fbd4e60118b8d9f144ff",
+      "status": "insufficient_evidence",
+      "model_calls": 1,
+      "usage": {
+        "prompt_tokens": 2334,
+        "completion_tokens": 87,
+        "total_tokens": 2421
+      },
+      "semantic_review": "pending"
+    },
+    {
+      "case_id": "test-04",
+      "variant": "fixed",
+      "run_id": "a2f0f64d4d0b443292157b47fcfd1e6a",
+      "run_sha256": "e5ade1cfb153125e3dfe326c9e9b08155052a41e483745cfe77cfb48b69b8be9",
+      "status": "generated",
+      "model_calls": 1,
+      "usage": {
+        "prompt_tokens": 2366,
+        "completion_tokens": 463,
+        "total_tokens": 2829
+      },
+      "semantic_review": "pending"
+    },
+    {
+      "case_id": "test-05",
+      "variant": "fixed",
+      "run_id": "c49148a7da2b483cb9ec8fb6eb84fda7",
+      "run_sha256": "57f8aa3fa2201a75eface26f3b3138ac37147f829ed13ff369494263dcef9718",
+      "status": "insufficient_evidence",
+      "model_calls": 1,
+      "usage": {
+        "prompt_tokens": 3011,
+        "completion_tokens": 167,
+        "total_tokens": 3178
+      },
+      "semantic_review": "pending"
+    }
+  ],
+  "request_options": {
+    "enable_thinking": false
+  },
+  "endpoint_sha256": "5891aed827c4e67b2d7c0c73ea819327ce3f2b6ef72213cd79669486a26b1ead",
+  "code_sha256": {
+    "docpilot/agent.py": "3a416d8897a257e56e73a7a6055cd110292918d4f766a5846b12c2b47f2a216c",
+    "docpilot/evidence_agent.py": "ade096195fa52fa49e6e8d7c46e6247e27a676b723945b5ad242302319efa21e",
+    "docpilot/evidence_ledger.py": "5f78aa2bcf0dc13e6e2f4b28889245172243820720120465ff772b64c916a4a5",
+    "docpilot/answering.py": "4fe9282c2475310005413c7de01aa900a03da7b5f3863d46a9da756ef3664a41",
+    "docpilot/service.py": "5e5384275951e27abc763dd498da3916982c19a1563a787bc4b21781c5aaf1b3",
+    "docpilot/agent_tools.py": "8d1ff719c099fa5280b212cf23135eeef6c165047dd7b2a9422977f42c229de8",
+    "docpilot/llm.py": "4be933b72b352fb4746e8d4056c5e1a1bb1d53eb5233058bdde76c9ebd88f87e"
+  },
+  "batch_path": "runs/quality_batch_c844183754f649ff89d0848528c6c9d7.json"
+}

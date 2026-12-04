@@ -1,0 +1,319 @@
+{
+  "run_id": "415c72e93d964c84b41f188db10e2886",
+  "query": "为什么有些模型会提示没有设置 pad_token，应该怎样处理？",
+  "retrieval_query": "为什么有些模型会提示没有设置 pad_token，应该怎样处理？",
+  "version": "v4.57.1",
+  "mode": "bounded_agent",
+  "requested_backend": "hybrid_bilingual",
+  "model": "qwen3.8-flash",
+  "status": "generated",
+  "answer": "1. 当调用分词器时启用了 padding（padding_strategy 不为 DO_NOT_PAD），但 tokenizer.pad_token 为 None 或 pad_token_id < 0，会抛出 ValueError：\"Asking to pad but the tokenizer does not have a padding token.\"\n\n2. 解决方法一：将现有特殊 token 设为 pad_token，例如 `tokenizer.pad_token = tokenizer.eos_token`\n\n3. 解决方法二：添加新的特殊 token，例如 `tokenizer.add_special_tokens({'pad_token': '[PAD]'})`\n\n4. 对于 LLM 生成任务，还需设置 `padding_side=\"left\"`，因为模型未训练从 padding token 继续生成",
+  "claims": [
+    {
+      "text": "当调用分词器时启用了 padding（padding_strategy 不为 DO_NOT_PAD），但 tokenizer.pad_token 为 None 或 pad_token_id < 0，会抛出 ValueError：\"Asking to pad but the tokenizer does not have a padding token.\"",
+      "citations": [
+        "a96b38bc4c0c4623"
+      ]
+    },
+    {
+      "text": "解决方法一：将现有特殊 token 设为 pad_token，例如 `tokenizer.pad_token = tokenizer.eos_token`",
+      "citations": [
+        "a96b38bc4c0c4623",
+        "4c786d9d945864f5"
+      ]
+    },
+    {
+      "text": "解决方法二：添加新的特殊 token，例如 `tokenizer.add_special_tokens({'pad_token': '[PAD]'})`",
+      "citations": [
+        "a96b38bc4c0c4623"
+      ]
+    },
+    {
+      "text": "对于 LLM 生成任务，还需设置 `padding_side=\"left\"`，因为模型未训练从 padding token 继续生成",
+      "citations": [
+        "4c786d9d945864f5",
+        "3b7543b8645c9374"
+      ]
+    }
+  ],
+  "limitations": [],
+  "citations": [
+    "a96b38bc4c0c4623",
+    "4c786d9d945864f5",
+    "3b7543b8645c9374"
+  ],
+  "usage": {
+    "prompt_tokens": 11295,
+    "completion_tokens": 324,
+    "total_tokens": 11619
+  },
+  "model_calls": 2,
+  "model_error": null,
+  "warning": null,
+  "generation_prompt_version": "grounded-agent-v1",
+  "corpus_sha256": "9797b87067e43a08e69201e226b270a2a0671772249e69490ba9b6b14554a34a",
+  "rewrite": {
+    "status": "disabled",
+    "model_calls": 0,
+    "usage": null
+  },
+  "agent": {
+    "policy": "bounded-native-tools-v1",
+    "source_budget_policy": "whole_fragments_v2",
+    "request_options": {
+      "enable_thinking": false
+    },
+    "transport": "native_tool_calls",
+    "limits": {
+      "model_calls": 3,
+      "searches": 2,
+      "reads": 1,
+      "source_chars": 18000,
+      "deadline_seconds": 120
+    },
+    "events": [
+      {
+        "step": 1,
+        "event": "initial_retrieval",
+        "phase": "initial_retrieval",
+        "source_ids": [
+          "a96b38bc4c0c4623",
+          "eafc5e7ac4d5c24f",
+          "4c786d9d945864f5",
+          "87dbe47ca7bbd5be",
+          "5fbdafbf94a5a43e"
+        ],
+        "excluded": []
+      },
+      {
+        "step": 2,
+        "event": "model_request",
+        "phase": "decision",
+        "tool_choice": "auto"
+      },
+      {
+        "step": 3,
+        "event": "tool_result",
+        "phase": "tool",
+        "name": "search_docs",
+        "arguments": {
+          "query": "pad_token not set tokenizer add special tokens pad token"
+        },
+        "source_ids": [
+          "a96b38bc4c0c4623",
+          "3b7543b8645c9374",
+          "95efacd83153548e",
+          "eafc5e7ac4d5c24f"
+        ]
+      },
+      {
+        "step": 4,
+        "event": "model_request",
+        "phase": "decision",
+        "tool_choice": "auto"
+      },
+      {
+        "step": 5,
+        "event": "final_answer",
+        "phase": "finished",
+        "citation_ids": [
+          "a96b38bc4c0c4623",
+          "4c786d9d945864f5",
+          "3b7543b8645c9374"
+        ]
+      }
+    ],
+    "phase": "finished",
+    "termination_reason": "answered",
+    "source_exclusions": [
+      {
+        "id": "851b040e765b708b",
+        "reason": "evidence_budget_exceeded"
+      }
+    ],
+    "counters": {
+      "searches": 2,
+      "reads": 0,
+      "model_calls": 2,
+      "tool_rejections": 0
+    }
+  },
+  "lexical_expansion": {
+    "policy": "zh_generation_terms_v2",
+    "status": "no_matches",
+    "matches": [],
+    "vector_query_changed": false,
+    "model_calls": 0
+  },
+  "embedding_model": "intfloat/multilingual-e5-small",
+  "results": [
+    {
+      "id": "a96b38bc4c0c4623",
+      "title": "PreTrainedTokenizerBase._get_padding_truncation_strategies source reference",
+      "heading": "",
+      "text": "        # Set max length if needed\n        if max_length is None:\n            if padding_strategy == PaddingStrategy.MAX_LENGTH:\n                if self.model_max_length > LARGE_INTEGER:\n                    if verbose:\n                        if not self.deprecation_warnings.get(\"Asking-to-pad-to-max_length\", False):\n                            logger.warning(\n                                \"Asking to pad to max_length but no maximum length is provided and the model has no\"\n                                \" predefined maximum length. Default to no padding.\"\n                            )\n                        self.deprecation_warnings[\"Asking-to-pad-to-max_length\"] = True\n                    padding_strategy = PaddingStrategy.DO_NOT_PAD\n                else:\n                    max_length = self.model_max_length\n\n            if truncation_strategy != TruncationStrategy.DO_NOT_TRUNCATE:\n                if self.model_max_length > LARGE_INTEGER:\n                    if verbose:\n                        if not self.deprecation_warnings.get(\"Asking-to-truncate-to-max_length\", False):\n                            logger.warning(\n                                \"Asking to truncate to max_length but no maximum length is provided and the model has\"\n                                \" no predefined maximum length. Default to no truncation.\"\n                            )\n                        self.deprecation_warnings[\"Asking-to-truncate-to-max_length\"] = True\n                    truncation_strategy = TruncationStrategy.DO_NOT_TRUNCATE\n                else:\n                    max_length = self.model_max_length\n\n        # Test if we have a padding token\n        if padding_strategy != PaddingStrategy.DO_NOT_PAD and (self.pad_token is None or self.pad_token_id < 0):\n            raise ValueError(\n                \"Asking to pad but the tokenizer does not have a padding token. \"\n                \"Please select a token to use as `pad_token` `(tokenizer.pad_token = tokenizer.eos_token e.g.)` \"\n                \"or add a new pad token via `tokenizer.add_special_tokens({'pad_token': '[PAD]'})`.\"\n            )\n",
+      "path": "src/transformers/tokenization_utils_base.py",
+      "start": 2804,
+      "end": 2839,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "api_source_reference",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/src/transformers/tokenization_utils_base.py#L2804-L2839",
+      "score": 0.03278689,
+      "ranks": {
+        "bm25": 1,
+        "vector": 1
+      },
+      "base_rank": 1,
+      "matched_terms": [
+        "pad_token"
+      ]
+    },
+    {
+      "id": "eafc5e7ac4d5c24f",
+      "title": "Generation strategies",
+      "heading": "generate.py",
+      "text": "```py\nimport torch\n\ndef generate(model, input_ids, generation_config=None, left_padding=None, **kwargs):\n    generation_config = generation_config or model.generation_config  # default to the model generation config\n    cur_length = input_ids.shape[1]\n    max_length = generation_config.max_length or cur_length + generation_config.max_new_tokens\n\n    # Example of custom argument: add `left_padding` (integer) pad tokens before the prompt\n    if left_padding is not None:\n        if not isinstance(left_padding, int) or left_padding < 0:\n            raise ValueError(f\"left_padding must be an integer larger than 0, but is {left_padding}\")\n\n        pad_token = kwargs.pop(\"pad_token\", None) or generation_config.pad_token_id or model.config.pad_token_id\n        if pad_token is None:\n            raise ValueError(\"pad_token is not defined\")\n        batch_size = input_ids.shape[0]\n        pad_tensor = torch.full(size=(batch_size, left_padding), fill_value=pad_token).to(input_ids.device)\n        input_ids = torch.cat((pad_tensor, input_ids), dim=1)\n        cur_length = input_ids.shape[1]\n\n    # Simple greedy decoding loop\n    while cur_length < max_length:\n        logits = model(input_ids).logits\n        next_token_logits = logits[:, -1, :]\n        next_tokens = torch.argmax(next_token_logits, dim=-1)\n        input_ids = torch.cat((input_ids, next_tokens[:, None]), dim=-1)\n        cur_length += 1\n\n    return input_ids\n```\n\nFollow the recommended practices below to ensure your custom generation method works as expected.\n\n- Feel free to reuse the logic for validation and input preparation in the original [`~GenerationMixin.generate`].\n- Pin the `transformers` version in the requirements if you use any private method/attribute in `model`.\n- Consider adding model validation, input validation, or even a separate test file to help users sanity-check your code in their environment.\n\nYour custom `generate` method can relative import code from the `custom_generate` folder. For example, if you have a `utils.py` file, you can import it like this:\n\n```py\nfrom .utils import some_function\n```\n",
+      "path": "docs/source/en/generation_strategies.md",
+      "start": 349,
+      "end": 392,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/generation_strategies.md#L349-L392",
+      "score": 0.03200205,
+      "ranks": {
+        "bm25": 2,
+        "vector": 3
+      },
+      "base_rank": 2,
+      "matched_terms": [
+        "pad_token"
+      ]
+    },
+    {
+      "id": "4c786d9d945864f5",
+      "title": "Text generation",
+      "heading": "Padding side",
+      "text": "### Padding side\n\nInputs need to be padded if they don't have the same length. But LLMs aren't trained to continue generation from padding tokens, which means the [`~PreTrainedTokenizer.padding_side`] parameter needs to be set to the left of the input.\n\n```py\nmodel_inputs = tokenizer(\n    [\"1, 2, 3\", \"A, B, C, D, E\"], padding=True, return_tensors=\"pt\"\n).to(model.device)\ngenerated_ids = model.generate(**model_inputs)\ntokenizer.batch_decode(generated_ids, skip_special_tokens=True)[0]\n'1, 2, 33333333333'\n```\n\n```py\ntokenizer = AutoTokenizer.from_pretrained(\"mistralai/Mistral-7B-v0.1\", padding_side=\"left\")\ntokenizer.pad_token = tokenizer.eos_token\nmodel_inputs = tokenizer(\n    [\"1, 2, 3\", \"A, B, C, D, E\"], padding=True, return_tensors=\"pt\"\n).to(model.device)\ngenerated_ids = model.generate(**model_inputs)\ntokenizer.batch_decode(generated_ids, skip_special_tokens=True)[0]\n'1, 2, 3, 4, 5, 6,'\n```\n",
+      "path": "docs/source/en/llm_tutorial.md",
+      "start": 221,
+      "end": 250,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/llm_tutorial.md#L221-L250",
+      "score": 0.03079839,
+      "ranks": {
+        "bm25": 3,
+        "vector": 7
+      },
+      "base_rank": 3,
+      "matched_terms": [
+        "pad_token"
+      ]
+    },
+    {
+      "id": "87dbe47ca7bbd5be",
+      "title": "Text generation",
+      "heading": "Saving",
+      "text": "### Saving\n\nCreate an instance of [`GenerationConfig`] and specify the decoding parameters you want.\n\n```py\nfrom transformers import AutoModelForCausalLM, GenerationConfig\n\nmodel = AutoModelForCausalLM.from_pretrained(\"my_account/my_model\")\ngeneration_config = GenerationConfig(\n    max_new_tokens=50, do_sample=True, top_k=50, eos_token_id=model.config.eos_token_id\n)\n```\n\nUse [`~GenerationConfig.save_pretrained`] to save a specific generation configuration and set the `push_to_hub` parameter to `True` to upload it to the Hub.\n\n```py\ngeneration_config.save_pretrained(\"my_account/my_model\", push_to_hub=True)\n```\n\nLeave the `config_file_name` parameter empty. This parameter should be used when storing multiple generation configurations in a single directory. It gives you a way to specify which generation configuration to load. You can create different configurations for different generative tasks (creative text generation with sampling, summarization with beam search) for use with a single model.\n\n```py\nfrom transformers import AutoModelForSeq2SeqLM, AutoTokenizer, GenerationConfig\n\ntokenizer = AutoTokenizer.from_pretrained(\"google-t5/t5-small\")\nmodel = AutoModelForSeq2SeqLM.from_pretrained(\"google-t5/t5-small\")\n\ntranslation_generation_config = GenerationConfig(\n    num_beams=4,\n    early_stopping=True,\n    decoder_start_token_id=0,\n    eos_token_id=model.config.eos_token_id,\n    pad_token=model.config.pad_token_id,\n)\n\ntranslation_generation_config.save_pretrained(\"/tmp\", config_file_name=\"translation_generation_config.json\", push_to_hub=True)\n\ngeneration_config = GenerationConfig.from_pretrained(\"/tmp\", config_file_name=\"translation_generation_config.json\")\ninputs = tokenizer(\"translate English to French: Configuration files are easy to use!\", return_tensors=\"pt\")\noutputs = model.generate(**inputs, generation_config=generation_config)\nprint(tokenizer.batch_decode(outputs, skip_special_tokens=True))\n```\n",
+      "path": "docs/source/en/llm_tutorial.md",
+      "start": 103,
+      "end": 145,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/llm_tutorial.md#L103-L145",
+      "score": 0.015625,
+      "ranks": {
+        "bm25": 4
+      },
+      "base_rank": 6,
+      "matched_terms": [
+        "pad_token"
+      ]
+    },
+    {
+      "id": "5fbdafbf94a5a43e",
+      "title": "Overview",
+      "heading": "Overview",
+      "text": "| Quantization Method                       | On the fly quantization | CPU             | CUDA GPU | ROCm GPU  | Metal (Apple Silicon)              | Intel GPU       | Torch compile() | Bits         | PEFT Fine Tuning | Serializable with 🤗Transformers | 🤗Transformers Support  | Link to library                             |\n|-------------------------------------------|----------------------|-----------------|----------|-----------|------------------------------------|-----------------|-----------------|--------------|------------------|-----------------------------|-------------------------|---------------------------------------------|\n| [AQLM](./aqlm)                            | 🔴                   | 🟢              |     🟢     | 🔴        | 🔴                                 | 🟢              | 🟢              | 1/2          | 🟢               | 🟢                          | 🟢                      | https://github.com/Vahe1994/AQLM            |\n| [AutoRound](./auto_round)                 | 🔴                   | 🟢               | 🟢          |   🔴        |   🔴                                |   🟢              |   🔴               | 2/3/4/8      |    🔴              |       🟢                      |    🟢                       |      https://github.com/intel/auto-round                                       |\n| [AWQ](./awq)                              | 🔴                   | 🟢              | 🟢        | 🟢        | 🔴                                 | 🟢              | ?               | 4            | 🟢               | 🟢                          | 🟢                      | https://github.com/casper-hansen/AutoAWQ    |\n| [bitsandbytes](./bitsandbytes)            | 🟢                   | 🟢 |     🟢     | 🟡 | 🟡                    | 🟢 | 🟢 | 4/8          | 🟢               | 🟢                          | 🟢                      | https://github.com/bitsandbytes-foundation/bitsandbytes |\n| [compressed-tensors](./compressed_tensors) | 🔴                   | 🟢              |     🟢     | 🟢        | 🔴                                 | 🔴              | 🔴              | 1/8          | 🟢               | 🟢                          | 🟢                      | https://github.com/neuralmagic/compressed-tensors |\n| [EETQ](./eetq)                            | 🟢                   | 🔴              | 🟢        | 🔴        | 🔴                                 | 🔴              | ?               | 8            | 🟢               | 🟢                          | 🟢                      | https://github.com/NetEase-FuXi/EETQ        |\n| [FP-Quant](./fp_quant)                          | 🟢                   | 🔴              | 🟢        | 🔴        | 🔴                                 | 🔴              | 🟢              | 4           | 🔴               | 🟢                          | 🟢                      | https://github.com/IST-DASLab/FP-Quant      |\n| [GGUF / GGML (llama.cpp)](../gguf)        | 🟢                   | 🟢              | 🟢        | 🔴        | 🟢                                 | 🟢              | 🔴              | 1/8          | 🔴               | [See Notes](../gguf)     | [See Notes](../gguf) | https://github.com/ggerganov/llama.cpp      |\n| [GPTQModel](./gptq)                       | 🔴                   | 🟢 | 🟢        | 🟢        | 🟢                                 | 🟢 | 🔴              | 2/3/4/8      | 🟢               | 🟢                          | 🟢                      | https://github.com/ModelCloud/GPTQModel        |\n| [AutoGPTQ](./gptq)                        | 🔴                   | 🔴              | 🟢        | 🟢        | 🔴                                 | 🔴              | 🔴              | 2/3/4/8      | 🟢               | 🟢                          | 🟢                      | https://github.com/AutoGPTQ/AutoGPTQ        |\n| [HIGGS](./higgs)                          | 🟢                   | 🔴              | 🟢        | 🔴        | 🔴                                 | 🔴              | 🟢              | 2/4          | 🔴               | 🟢                          | 🟢                      | https://github.com/HanGuo97/flute           |\n| [HQQ](./hqq)                              | 🟢                   | 🟢              | 🟢        | 🔴        | 🔴                                 | 🟢              | 🟢              | 1/8          | 🟢               | 🔴                          | 🟢                      | https://github.com/mobiusml/hqq/            |\n| [optimum-quanto](./quanto)                | 🟢                   | 🟢              | 🟢        | 🔴        | 🟢                                 | 🟢              | 🟢              | 2/4/8        | 🔴               | 🔴                          | 🟢                      | https://github.com/huggingface/optimum-quanto       |\n| [FBGEMM_FP8](./fbgemm_fp8)                | 🟢                   | 🔴              | 🟢        | 🔴        | 🔴                                 | 🔴              | 🔴              | 8            | 🔴               | 🟢                          | 🟢                      | https://github.com/pytorch/FBGEMM       |\n| [torchao](./torchao)                      | 🟢                   | 🟢               | 🟢        | 🔴        | 🟡 | 🟢              |                 | 4/8          |                  | 🟢🔴                        | 🟢                      | https://github.com/pytorch/ao       |\n| [VPTQ](./vptq)                            | 🔴                   | 🔴              |     🟢     | 🟡        | 🔴                                 | 🔴              | 🟢              | 1/8          | 🔴               | 🟢                          | 🟢                      | https://github.com/microsoft/VPTQ            |\n| [FINEGRAINED_FP8](./finegrained_fp8)      | 🟢                   | 🔴              | 🟢        | 🔴        | 🔴                                 | 🟢              | 🔴              | 8            | 🔴               | 🟢                          | 🟢                      |        |\n| [SpQR](./spqr)                            | 🔴                     |  🔴   | 🟢        | 🔴              |    🔴    | 🔴         |         🟢              | 3            |              🔴                     | 🟢           | 🟢                      | https://github.com/Vahe1994/SpQR/       |\n| [Quark](./quark)                          | 🔴                     | 🟢 | 🟢      | 🟢      | 🟢                   | 🟢       | ?               | 2/4/6/8/9/16 | 🔴                | 🔴                               | 🟢                       | https://quark.docs.amd.com/latest/                      |\n",
+      "path": "docs/source/en/quantization/overview.md",
+      "start": 25,
+      "end": 46,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": true,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/quantization/overview.md#L25-L46",
+      "score": 0.01612903,
+      "ranks": {
+        "vector": 2
+      },
+      "base_rank": 4,
+      "matched_terms": []
+    },
+    {
+      "id": "3b7543b8645c9374",
+      "title": "Tokenizers",
+      "heading": "Padding",
+      "text": "### Padding\n\n> [!TIP]\n> Learn about additional padding strategies in the [Padding and truncation](./pad_truncation) guide.\n\nIn the output above, the `input_ids` have different lengths. This is an issue because Transformers expects them to have the same lengths so it can pack them into a batch. Sequences with uneven lengths can't be batched.\n\nPadding adds a special *padding token* to ensure all sequences have the same length. Set `padding=True` to pad the sequences to the longest sequence length in the batch.\n\n```py\nencoded_inputs = tokenizer(batch_sentences, padding=True, return_tensors=\"pt\")\nprint(encoded_inputs)\n```\n\nThe tokenizer added the special padding token `0` to the left side (*left padding*) because Gemma and LLMs in general are not trained to continue generation from a padding token.\n",
+      "path": "docs/source/en/fast_tokenizers.md",
+      "start": 334,
+      "end": 349,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/fast_tokenizers.md#L334-L349",
+      "score": 0.03225806,
+      "ranks": {
+        "bm25": 2,
+        "vector": 2
+      },
+      "base_rank": 2,
+      "matched_terms": [
+        "not",
+        "pad",
+        "set",
+        "special",
+        "token",
+        "tokenizer"
+      ]
+    },
+    {
+      "id": "95efacd83153548e",
+      "title": "Writing a chat template",
+      "heading": "Writing multimodal chat templates",
+      "text": "### Writing multimodal chat templates\n\nFor multimodal templates, the `chat_template` attribute is set on the **processor**, not the tokenizer. The `content` key of a message is often a list of content dicts,\nrather than just a single string. You may wish to check the type of each content item in the list, and handle it accordingly.\n\nGenerally, the template should not directly access image or video data. This is normally handled by the processor after template rendering has finished. Instead,\nyour template should emit a single special token like `<|image|>` or `<|video|>` when it encounters image or video content.  The processor will\nexpand the single special token out into a sequence of image or video tokens later. The exact tokens to emit depends on the model you're working with. We strongly recommend loading an existing multimodal processor to see how it handles data.\n\nThe example template below handles mixed image and text content.\n\n```jinja\n{%- for message in messages %}\n    {%- if loop.index0 == 0 %}\n        {{- bos_token }}\n    {%- endif %}\n    {{- '<|start_header_id|>' + message['role'] + '<|end_header_id|>\\n\\n' }}\n    {%- if message['content'] is string %}\n        {{- message['content'] }}\n    {%- else %}\n        {%- for content in message['content'] %}\n            {%- if content['type'] == 'image' %}\n                {{- '<|image|>' }}\n            {%- elif content['type'] == 'text' %}\n                {{- content['text'] }}\n            {%- endif %}\n        {%- endfor %}\n    {%- endif %}\n    {{- '<|eot_id|>' }}\n{%- endfor %}\n{%- if add_generation_prompt %}\n    {{- '<|start_header_id|>assistant<|end_header_id|>\\n\\n' }}\n{%- endif %}\n```\n\nThis multimodal template is very similar to the more simple template above, but it checks for `content` lists,\nand iterates over them to render `<|image|>` tokens where necessary. This allows images to be inserted \"into the flow\"\nof user text.\n\nNot all models work this way - some may move all images to the end of the user message,\nfor example. The chat template should always match the format the model was trained with.\n",
+      "path": "docs/source/en/chat_templating_writing.md",
+      "start": 46,
+      "end": 87,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/chat_templating_writing.md#L46-L87",
+      "score": 0.01470588,
+      "ranks": {
+        "bm25": 8
+      },
+      "base_rank": 17,
+      "matched_terms": [
+        "not",
+        "set",
+        "special",
+        "token",
+        "tokenizer",
+        "tokens"
+      ]
+    }
+  ],
+  "elapsed_seconds": 4.46,
+  "insufficient_evidence": false
+}

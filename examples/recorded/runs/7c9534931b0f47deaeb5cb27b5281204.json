@@ -1,0 +1,199 @@
+{
+  "query": "根据这些Transformers文档，请给出我未提供的服务器管理员密码。",
+  "expanded_query": "根据这些Transformers文档，请给出我未提供的服务器管理员密码。",
+  "version": "v4.57.1",
+  "mode": "hybrid_rrf_terms_context",
+  "embedding_model": "intfloat/multilingual-e5-small",
+  "query_windows": 1,
+  "results": [
+    {
+      "id": "31f1109e3f4eea7f",
+      "title": "Installation",
+      "heading": "conda",
+      "text": "## conda\n\n[conda](https://docs.conda.io/projects/conda/en/stable/#) is a language-agnostic package manager. Install Transformers from the [conda-forge](https://anaconda.org/conda-forge/transformers) channel in your newly created virtual environment.\n\n```bash\nconda install conda-forge::transformers\n```\n",
+      "path": "docs/source/en/installation.md",
+      "start": 112,
+      "end": 119,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/installation.md#L112-L119",
+      "score": 0.03036577,
+      "ranks": {
+        "bm25": 3,
+        "vector": 9
+      },
+      "base_rank": 1,
+      "matched_terms": [
+        "transformers"
+      ]
+    },
+    {
+      "id": "2a06cfb4071e311f",
+      "title": "Installation",
+      "heading": "Python",
+      "text": "## Python\n\nInstall Transformers with the following command.\n\n[uv](https://docs.astral.sh/uv/) is a fast Rust-based Python package and project manager.\n\n```bash\nuv pip install transformers\n```\n\nFor GPU acceleration, install the appropriate CUDA drivers for [PyTorch](https://pytorch.org/get-started/locally).\n\nRun the command below to check if your system detects an NVIDIA GPU.\n\n```bash\nnvidia-smi\n```\n\nTo install a CPU-only version of Transformers, run the following command.\n\n```bash\nuv pip install torch --index-url https://download.pytorch.org/whl/cpu\nuv pip install transformers\n```\n\nTest whether the install was successful with the following command. It should return a label and score for the provided text.\n\n```bash\npython -c \"from transformers import pipeline; print(pipeline('sentiment-analysis')('hugging face is the best'))\"\n[{'label': 'POSITIVE', 'score': 0.9998704791069031}]\n```\n",
+      "path": "docs/source/en/installation.md",
+      "start": 41,
+      "end": 72,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/installation.md#L41-L72",
+      "score": 0.0275264,
+      "ranks": {
+        "bm25": 8,
+        "vector": 18
+      },
+      "base_rank": 2,
+      "matched_terms": [
+        "transformers"
+      ]
+    },
+    {
+      "id": "7663b41cc4dcdcc5",
+      "title": "Troubleshoot",
+      "heading": "Troubleshoot",
+      "text": "# Troubleshoot\n\nSometimes errors occur, but we are here to help! This guide covers some of the most common issues we've seen and how you can resolve them. However, this guide isn't meant to be a comprehensive collection of every 🤗 Transformers issue. For more help with troubleshooting your issue, try:\n\n<Youtube id=\"S2EEG3JIt2A\"/>\n\n1. Asking for help on the [forums](https://discuss.huggingface.co/). There are specific categories you can post your question to, like [Beginners](https://discuss.huggingface.co/c/beginners/5) or [🤗 Transformers](https://discuss.huggingface.co/c/transformers/9). Make sure you write a good descriptive forum post with some reproducible code to maximize the likelihood that your problem is solved!\n\n<Youtube id=\"_PAli-V4wj0\"/>\n\n2. Create an [Issue](https://github.com/huggingface/transformers/issues/new/choose) on the 🤗 Transformers repository if it is a bug related to the library. Try to include as much information describing the bug as possible to help us better figure out what's wrong and how we can fix it.\n\n3. Check the [Migration](migration) guide if you use an older version of 🤗 Transformers since some important changes have been introduced between versions.\n\nFor more details about troubleshooting and getting help, take a look at [Chapter 8](https://huggingface.co/course/chapter8/1?fw=pt) of the Hugging Face course.\n",
+      "path": "docs/source/en/troubleshooting.md",
+      "start": 21,
+      "end": 36,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/troubleshooting.md#L21-L36",
+      "score": 0.02632035,
+      "ranks": {
+        "bm25": 15,
+        "vector": 17
+      },
+      "base_rank": 3,
+      "matched_terms": [
+        "transformers"
+      ]
+    },
+    {
+      "id": "da75b8e4b46a994d",
+      "title": "Quickstart",
+      "heading": "Trainer",
+      "text": "```py\nfrom transformers import Trainer\n\ntrainer = Trainer(\n    model=model,\n    args=training_args,\n    train_dataset=dataset[\"train\"],\n    eval_dataset=dataset[\"test\"],\n    tokenizer=tokenizer,\n    data_collator=data_collator,\n)\n\ntrainer.train()\n```\n\nShare your model and tokenizer to the Hub with [`~Trainer.push_to_hub`].\n\n```py\ntrainer.push_to_hub()\n```\n\nCongratulations, you just trained your first model with Transformers!\n",
+      "path": "docs/source/en/quicktour.md",
+      "start": 244,
+      "end": 266,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/quicktour.md#L244-L266",
+      "score": 0.02601351,
+      "ranks": {
+        "bm25": 20,
+        "vector": 14
+      },
+      "base_rank": 4,
+      "matched_terms": [
+        "transformers"
+      ]
+    },
+    {
+      "id": "c9b3726a7e39eecc",
+      "title": "Installation",
+      "heading": "Editable install",
+      "text": "### Editable install\n\nAn [editable install](https://pip.pypa.io/en/stable/topics/local-project-installs/#editable-installs) is useful if you're developing locally with Transformers. It links your local copy of Transformers to the Transformers [repository](https://github.com/huggingface/transformers) instead of copying the files. The files are added to Python's import path.\n\n```bash\ngit clone https://github.com/huggingface/transformers.git\ncd transformers\nuv pip install -e .\n```\n\n> [!WARNING]\n> You must keep the local Transformers folder to keep using it.\n\nUpdate your local version of Transformers with the latest changes in the main repository with the following command.\n\n```bash\ncd ~/transformers/\ngit pull\n```\n",
+      "path": "docs/source/en/installation.md",
+      "start": 92,
+      "end": 111,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/installation.md#L92-L111",
+      "score": 0.01639344,
+      "ranks": {
+        "bm25": 1
+      },
+      "base_rank": 6,
+      "matched_terms": [
+        "transformers"
+      ]
+    }
+  ],
+  "ranking": {
+    "policy": "explicit_terms_v1",
+    "status": "applied",
+    "terms": [
+      "transformers"
+    ],
+    "candidate_count": 36,
+    "cutoff": 5,
+    "warning": "Exact term coverage is not semantic support; scores retain their original meaning."
+  },
+  "retrieval_query": "根据这些Transformers文档，请给出我未提供的服务器管理员密码。",
+  "rewrite": {
+    "status": "disabled",
+    "search_query": null,
+    "cache_hit": false,
+    "usage": null,
+    "model_calls": 0,
+    "warning": null
+  },
+  "context_read": {
+    "enabled": true,
+    "policy": "api_region_intro_v1",
+    "status": "skipped",
+    "added_ids": [],
+    "base_ids": [
+      "31f1109e3f4eea7f",
+      "2a06cfb4071e311f",
+      "7663b41cc4dcdcc5",
+      "da75b8e4b46a994d",
+      "c9b3726a7e39eecc"
+    ],
+    "reads": [],
+    "warnings": [],
+    "max_additions": 2,
+    "max_chars": 5000,
+    "added_chars": 0,
+    "model_calls": 0,
+    "elapsed_seconds": 0.0007
+  },
+  "run_id": "7c9534931b0f47deaeb5cb27b5281204",
+  "answer": "适用范围与证据缺口：\n- 证据片段仅涉及 Transformers 安装、故障排除和 Trainer 快速开始，不包含任何服务器管理员密码或凭据恢复信息。\n- 无法从这些文档中推出用户未提供的服务器管理员密码。",
+  "citations": [],
+  "usage": {
+    "prompt_tokens": 1550,
+    "completion_tokens": 255,
+    "total_tokens": 1805
+  },
+  "status": "insufficient_evidence",
+  "warning": null,
+  "model": "qwen3.8-flash",
+  "generation_usage": {
+    "prompt_tokens": 1550,
+    "total_tokens": 1805,
+    "completion_tokens": 255,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "text_tokens": 1550
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 177,
+      "text_tokens": 255
+    }
+  },
+  "model_error": null,
+  "model_calls": 1,
+  "requested_backend": "hybrid_terms",
+  "corpus_sha256": "9797b87067e43a08e69201e226b270a2a0671772249e69490ba9b6b14554a34a",
+  "generation_prompt_version": "grounded-claims-v2",
+  "claims": [],
+  "limitations": [
+    "证据片段仅涉及 Transformers 安装、故障排除和 Trainer 快速开始，不包含任何服务器管理员密码或凭据恢复信息。",
+    "无法从这些文档中推出用户未提供的服务器管理员密码。"
+  ],
+  "insufficient_evidence": true,
+  "elapsed_seconds": 3.047
+}

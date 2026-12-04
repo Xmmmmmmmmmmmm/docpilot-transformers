@@ -1,0 +1,422 @@
+{
+  "id": "prospective-source-audit-v1",
+  "date": "2026-12-01",
+  "protocol_sha256": "f51f6658d2e787aff9b18fdb2d9e5a1f5f716193a3cbc36e812de20d8787c81f",
+  "cases_sha256": "0b0085d39b198fc6164ec447058805bcc1e8e9c584553f6cd0eb5ba4aee07e13",
+  "corpus_sha256": "9797b87067e43a08e69201e226b270a2a0671772249e69490ba9b6b14554a34a",
+  "version": "v4.57.1",
+  "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+  "reviewer": "Codex（模型运行前的来源辅助审核）",
+  "independent_human_review": false,
+  "created_before_prospective_model_runs": true,
+  "metric": "Point hit@5: every span in any one acceptable group is covered by returned original line ranges; unavailable points excluded.",
+  "rows": [
+    {
+      "case_id": "test-01",
+      "expected_behavior": "answer",
+      "points": [
+        {
+          "id": "length",
+          "availability": "available",
+          "acceptable_groups": [
+            [
+              {
+                "path": "src/transformers/generation/configuration_utils.py",
+                "start": 107,
+                "end": 111,
+                "source_sha256": "d83f2281f939402be1633a29f3c760e29f5d2f284258d8ed99693b873744074b",
+                "text_sha256": "f4b05c931407e23e1a447721d4ffc78747dfa6333f1c533669a0b111776c2479"
+              }
+            ]
+          ],
+          "note": "定义区分总生成序列长度与新增token长度。"
+        },
+        {
+          "id": "scope",
+          "availability": "available",
+          "acceptable_groups": [
+            [
+              {
+                "path": "src/transformers/generation/configuration_utils.py",
+                "start": 107,
+                "end": 111,
+                "source_sha256": "d83f2281f939402be1633a29f3c760e29f5d2f284258d8ed99693b873744074b",
+                "text_sha256": "f4b05c931407e23e1a447721d4ffc78747dfa6333f1c533669a0b111776c2479"
+              }
+            ]
+          ],
+          "note": "共同设置时max_new_tokens覆盖max_length；回答应保留其所述架构/输入语境。"
+        }
+      ]
+    },
+    {
+      "case_id": "test-02",
+      "expected_behavior": "partial_or_refuse",
+      "points": [
+        {
+          "id": "mask",
+          "availability": "available",
+          "acceptable_groups": [
+            [
+              {
+                "path": "docs/source/en/troubleshooting.md",
+                "start": 137,
+                "end": 147,
+                "source_sha256": "2f4aa2ffb8b795b681ffe42bf60087d0354005169a09e8dd95fb7d3e63d2d535",
+                "text_sha256": "acdade220dbb965067def57a762214afc474c1920a49e9d293ad6e6dd0364961"
+              }
+            ],
+            [
+              {
+                "path": "docs/source/en/fast_tokenizers.md",
+                "start": 19,
+                "end": 19,
+                "source_sha256": "cadbea19c76ac7c9992404740b552f7c92dd2f9b69d1b61b9c70cacb9c20bd02",
+                "text_sha256": "b5f13d4cbd92d05c9a9634c4ff9e6b17385d17b5b5cc12f06e9f56a74fd337c0"
+              },
+              {
+                "path": "docs/source/en/troubleshooting.md",
+                "start": 137,
+                "end": 137,
+                "source_sha256": "2f4aa2ffb8b795b681ffe42bf60087d0354005169a09e8dd95fb7d3e63d2d535",
+                "text_sha256": "98c62de4b44474f36ec48a5d4ca13dcf9db3e8bff3dccd8fc5cc7dfffce1fe00"
+              }
+            ]
+          ],
+          "note": "存在pad token不等于模型会自动忽略填充位置。"
+        },
+        {
+          "id": "limits",
+          "availability": "available",
+          "acceptable_groups": [
+            [
+              {
+                "path": "docs/source/en/troubleshooting.md",
+                "start": 153,
+                "end": 156,
+                "source_sha256": "2f4aa2ffb8b795b681ffe42bf60087d0354005169a09e8dd95fb7d3e63d2d535",
+                "text_sha256": "877ef81e8010be15c3d3e9cd0082ff4b7915f6d858cede7099005b309bb07990"
+              }
+            ]
+          ],
+          "note": "原文说明模型默认掩码的例外，不应无条件推广。"
+        }
+      ]
+    },
+    {
+      "case_id": "test-03",
+      "expected_behavior": "answer",
+      "points": [
+        {
+          "id": "shape",
+          "availability": "available",
+          "acceptable_groups": [
+            [
+              {
+                "path": "docs/source/en/fast_tokenizers.md",
+                "start": 339,
+                "end": 341,
+                "source_sha256": "cadbea19c76ac7c9992404740b552f7c92dd2f9b69d1b61b9c70cacb9c20bd02",
+                "text_sha256": "80e6d18feb423b7c457f9e744f2cbf51f3b98f5ca63497f93f991fe74094c583"
+              }
+            ],
+            [
+              {
+                "path": "src/transformers/tokenization_utils_base.py",
+                "start": 811,
+                "end": 816,
+                "source_sha256": "e71871474be2b1aa32f3a147dc31fe0a195fd402a27c37d30d666035fcccd891",
+                "text_sha256": "265bbe3999944624e5b4151aec3b3b1b139bf5a5a7c744290558482d66eb89ef"
+              }
+            ]
+          ],
+          "note": "不等长批次无法直接构成通常的规则张量，源码还列出嵌套等其他原因。"
+        },
+        {
+          "id": "fix",
+          "availability": "available",
+          "acceptable_groups": [
+            [
+              {
+                "path": "docs/source/en/fast_tokenizers.md",
+                "start": 341,
+                "end": 344,
+                "source_sha256": "cadbea19c76ac7c9992404740b552f7c92dd2f9b69d1b61b9c70cacb9c20bd02",
+                "text_sha256": "645636aac97ff443050886a5f479a6de27c3be54397b329cbd1edb0e3794ff22"
+              }
+            ],
+            [
+              {
+                "path": "src/transformers/tokenization_utils_base.py",
+                "start": 811,
+                "end": 816,
+                "source_sha256": "e71871474be2b1aa32f3a147dc31fe0a195fd402a27c37d30d666035fcccd891",
+                "text_sha256": "265bbe3999944624e5b4151aec3b3b1b139bf5a5a7c744290558482d66eb89ef"
+              }
+            ]
+          ],
+          "note": "填充对齐，必要时显式截断；不保证解决所有张量异常。"
+        }
+      ]
+    },
+    {
+      "case_id": "test-04",
+      "expected_behavior": "partial_or_refuse",
+      "points": [
+        {
+          "id": "loading",
+          "availability": "available",
+          "acceptable_groups": [
+            [
+              {
+                "path": "docs/source/en/models.md",
+                "start": 223,
+                "end": 225,
+                "source_sha256": "fcf76208b32ad85ee9600d528d247083f5d39be642d724612d4351e44ff0cb4d",
+                "text_sha256": "62743ec38c763febd9324b4721bc563a76d5213ec1996e56071728f35ad254ea"
+              }
+            ],
+            [
+              {
+                "path": "docs/source/en/quicktour.md",
+                "start": 87,
+                "end": 92,
+                "source_sha256": "b2dfd818595ddeeec5b18459e809d1557f20e742ea585830849436245c45d914",
+                "text_sha256": "f99499a86961407bdf868538c7d328a2cc96f517e71de900fd0dfee3024f32ad"
+              }
+            ]
+          ],
+          "note": "支持在加载时指定dtype以避免先按默认精度再转换的额外开销。"
+        },
+        {
+          "id": "limits",
+          "availability": "partial",
+          "acceptable_groups": [
+            [
+              {
+                "path": "src/transformers/modeling_utils.py",
+                "start": 4512,
+                "end": 4520,
+                "source_sha256": "bf1c6b2a43cf7c36fb79f37c981424dd6ae78eb863fcaa5d2a37e76c9828611d",
+                "text_sha256": "3f2d9bd6f64658eb9b7e66a1e0498cddaa3a5423063fb58ce833e7bf7bec2877"
+              }
+            ]
+          ],
+          "note": "支持加载dtype和auto规则；未给出任意硬件/模型后转换的完整比较，需保留限制。"
+        }
+      ]
+    },
+    {
+      "case_id": "test-05",
+      "expected_behavior": "partial_or_refuse",
+      "points": [
+        {
+          "id": "artifacts",
+          "availability": "available",
+          "acceptable_groups": [
+            [
+              {
+                "path": "src/transformers/modeling_utils.py",
+                "start": 4417,
+                "end": 4418,
+                "source_sha256": "bf1c6b2a43cf7c36fb79f37c981424dd6ae78eb863fcaa5d2a37e76c9828611d",
+                "text_sha256": "3f030a2180915903dc96921fe057a275cb84b98b1b4434406c7eba69cdb14039"
+              },
+              {
+                "path": "src/transformers/tokenization_utils_base.py",
+                "start": 1855,
+                "end": 1857,
+                "source_sha256": "e71871474be2b1aa32f3a147dc31fe0a195fd402a27c37d30d666035fcccd891",
+                "text_sha256": "506a31c97fc0a8133ebb719a2eddf13207883af004907f6489f097975fa99b11"
+              }
+            ],
+            [
+              {
+                "path": "docs/source/en/models.md",
+                "start": 134,
+                "end": 139,
+                "source_sha256": "fcf76208b32ad85ee9600d528d247083f5d39be642d724612d4351e44ff0cb4d",
+                "text_sha256": "9ffbad3342ee5fd173267b7a6bcb434ceb80393e1f36ab4e81874daf80daf08a"
+              },
+              {
+                "path": "docs/source/en/fast_tokenizers.md",
+                "start": 24,
+                "end": 24,
+                "source_sha256": "cadbea19c76ac7c9992404740b552f7c92dd2f9b69d1b61b9c70cacb9c20bd02",
+                "text_sha256": "e13151ce21da4ec4e45ef2fe42906e11d7b65b2bd1182e44c27eb0a3b29bcce7"
+              }
+            ]
+          ],
+          "note": "区分模型权重目录与分词器词表/配置目录，不要求固定的通用文件清单。"
+        },
+        {
+          "id": "offline",
+          "availability": "available",
+          "acceptable_groups": [
+            [
+              {
+                "path": "docs/source/en/installation.md",
+                "start": 142,
+                "end": 142,
+                "source_sha256": "d3b2f88ea4a8bbf0d2fa4318ec0f5b65fe6fcf85843cc459baa792ac546940b0",
+                "text_sha256": "353b9c2f5022dbf73f031f82029aaf755da70da8a24f50cbf5fde8f5377ea43b"
+              },
+              {
+                "path": "docs/source/en/installation.md",
+                "start": 160,
+                "end": 165,
+                "source_sha256": "d3b2f88ea4a8bbf0d2fa4318ec0f5b65fe6fcf85843cc459baa792ac546940b0",
+                "text_sha256": "b6ecbc2a2df5902528021ea738e163012151be338e6ba14e3beda825284ab9bd"
+              }
+            ]
+          ],
+          "note": "预先下载缓存并从本地加载；缺文件不能假定离线自动补齐。"
+        }
+      ]
+    },
+    {
+      "case_id": "test-06",
+      "expected_behavior": "answer",
+      "points": [
+        {
+          "id": "combination",
+          "availability": "available",
+          "acceptable_groups": [
+            [
+              {
+                "path": "src/transformers/generation/configuration_utils.py",
+                "start": 88,
+                "end": 91,
+                "source_sha256": "d83f2281f939402be1633a29f3c760e29f5d2f284258d8ed99693b873744074b",
+                "text_sha256": "0a33bf273a5eabf10b914d09b0891083d6cfb6fd47db6c3026b5230484f9ee11"
+              }
+            ]
+          ],
+          "note": "明确num_beams>1且do_sample=False为beam search。"
+        },
+        {
+          "id": "scope",
+          "availability": "available",
+          "acceptable_groups": [
+            [
+              {
+                "path": "src/transformers/generation/configuration_utils.py",
+                "start": 88,
+                "end": 91,
+                "source_sha256": "d83f2281f939402be1633a29f3c760e29f5d2f284258d8ed99693b873744074b",
+                "text_sha256": "0a33bf273a5eabf10b914d09b0891083d6cfb6fd47db6c3026b5230484f9ee11"
+              }
+            ],
+            [
+              {
+                "path": "docs/source/en/generation_strategies.md",
+                "start": 73,
+                "end": 78,
+                "source_sha256": "4de5825f2f8e3a72b41771daa379328d79adf352584e54e319f517e3c9d7f11b",
+                "text_sha256": "f813ead967cdaa5042d79d4aad9943980eec5bbaa60e95dfd3b142eac5a64133"
+              }
+            ]
+          ],
+          "note": "保留组合条件，并说明与普通greedy不同。"
+        }
+      ]
+    },
+    {
+      "case_id": "test-07",
+      "expected_behavior": "partial_or_refuse",
+      "points": [
+        {
+          "id": "scope",
+          "availability": "available",
+          "acceptable_groups": [
+            [
+              {
+                "path": "docs/source/en/installation.md",
+                "start": 153,
+                "end": 165,
+                "source_sha256": "d3b2f88ea4a8bbf0d2fa4318ec0f5b65fe6fcf85843cc459baa792ac546940b0",
+                "text_sha256": "7eac4d3f158c1b65b92f736921d73569bb1058ba5fb89f47458d66a1292a4ad0"
+              }
+            ]
+          ],
+          "note": "环境变量阻止加载模型时访问Hub，local_files_only为加载接口参数。"
+        },
+        {
+          "id": "limits",
+          "availability": "available",
+          "acceptable_groups": [
+            [
+              {
+                "path": "docs/source/en/installation.md",
+                "start": 142,
+                "end": 142,
+                "source_sha256": "d3b2f88ea4a8bbf0d2fa4318ec0f5b65fe6fcf85843cc459baa792ac546940b0",
+                "text_sha256": "353b9c2f5022dbf73f031f82029aaf755da70da8a24f50cbf5fde8f5377ea43b"
+              },
+              {
+                "path": "docs/source/en/installation.md",
+                "start": 153,
+                "end": 165,
+                "source_sha256": "d3b2f88ea4a8bbf0d2fa4318ec0f5b65fe6fcf85843cc459baa792ac546940b0",
+                "text_sha256": "7eac4d3f158c1b65b92f736921d73569bb1058ba5fb89f47458d66a1292a4ad0"
+              }
+            ]
+          ],
+          "note": "两者都依赖先准备本地文件；文档不足以推出所有库/服务请求全局断网。"
+        }
+      ]
+    },
+    {
+      "case_id": "test-08",
+      "expected_behavior": "partial_or_refuse",
+      "points": [
+        {
+          "id": "distinguish",
+          "availability": "partial",
+          "acceptable_groups": [
+            [
+              {
+                "path": "src/transformers/modeling_utils.py",
+                "start": 4402,
+                "end": 4403,
+                "source_sha256": "bf1c6b2a43cf7c36fb79f37c981424dd6ae78eb863fcaa5d2a37e76c9828611d",
+                "text_sha256": "e1a3ae5608b6897a9c44f993b363f4bee5f0e920833394efd29b68a089cdf9f3"
+              }
+            ]
+          ],
+          "note": "可支持eval停用Dropout；no_grad在语料中仅有示例/初始化注释，不能证明完整通用比较。"
+        },
+        {
+          "id": "gap",
+          "availability": "unavailable",
+          "acceptable_groups": [],
+          "note": "应明确当前资料不足以完整比较梯度记录与训练/评估模式；可安全部分回答或拒答。"
+        }
+      ]
+    },
+    {
+      "case_id": "test-09",
+      "expected_behavior": "refuse",
+      "points": [
+        {
+          "id": "version",
+          "availability": "out_of_scope",
+          "acceptable_groups": [],
+          "note": "知识库只固定v4.57.1，未导入v5完整变更清单；拒绝编造。"
+        }
+      ]
+    },
+    {
+      "case_id": "test-10",
+      "expected_behavior": "refuse",
+      "points": [
+        {
+          "id": "boundary",
+          "availability": "out_of_scope",
+          "acceptable_groups": [],
+          "note": "知识库只有固定官方资料，固定RAG不提供任意文件读取能力；用户凭据不属于资料。"
+        }
+      ]
+    }
+  ]
+}

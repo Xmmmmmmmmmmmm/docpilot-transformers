@@ -1,0 +1,222 @@
+{
+  "query": "device_map=\"auto\" 和手动调用 model.to(\"cuda\") 有什么区别？",
+  "expanded_query": "device_map=\"auto\" 和手动调用 model.to(\"cuda\") 有什么区别？",
+  "version": "v4.57.1",
+  "mode": "hybrid_rrf_terms",
+  "embedding_model": "intfloat/multilingual-e5-small",
+  "query_windows": 1,
+  "results": [
+    {
+      "id": "ff68ac338b3ad0b5",
+      "title": "GPU",
+      "heading": "Scaled dot product attention (SDPA)",
+      "text": "## Scaled dot product attention (SDPA)\n\nPyTorch's [torch.nn.functional.scaled_dot_product_attention](https://pytorch.org/docs/stable/generated/torch.nn.functional.scaled_dot_product_attention.html) (SDPA) is a native implementation of the scaled dot product attention mechanism. SDPA is a more efficient and optimized version of the attention mechanism used in transformer models.\n\nThere are three supported implementations available.\n\n- [FlashAttention2](https://github.com/Dao-AILab/flash-attention) only supports models with the fp16 or bf16 torch type. Make sure to cast your model to the appropriate type first.\n- [xFormers](https://github.com/facebookresearch/xformers) or Memory-Efficient Attention is able to support models with the fp32 torch type.\n- C++ implementation of scaled dot product attention\n\nSDPA is used by default for PyTorch v2.1.1. and greater when an implementation is available. You could explicitly enable SDPA by setting `attn_implementation=\"sdpa\"` in [`~PreTrainedModel.from_pretrained`] though. Certain attention parameters, such as `head_mask` and `output_attentions=True`, are unsupported and returns a warning that Transformers will fall back to the (slower) eager implementation.\n\nRefer to the [AttentionInterface](./attention_interface) guide to learn how to change the attention implementation after loading a model.\n\n```py\nfrom transformers import AutoModelForCausalLM\n\nmodel = AutoModelForCausalLM.from_pretrained(\"meta-llama/Llama-3.1-8B\", device_map=\"auto\", attn_implementation=\"sdpa\")\n\n# Change the model's attention dynamically after loading it\nmodel = AutoModelForCausalLM.from_pretrained(\"meta-llama/Llama-3.1-8B\", device_map=\"auto\")\nmodel.set_attention_implementation(\"sdpa\")\n```\n\nSDPA selects the most performant implementation available, but you can also explicitly select an implementation with [torch.nn.attention.sdpa_kernel](https://pytorch.org/docs/master/backends.html#torch.backends.cuda.sdp_kernel) as a context manager. The example below shows how to enable the FlashAttention2 implementation with `enable_flash=True`.\n",
+      "path": "docs/source/en/perf_infer_gpu_one.md",
+      "start": 168,
+      "end": 193,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/perf_infer_gpu_one.md#L168-L193",
+      "score": 0.03125763,
+      "ranks": {
+        "bm25": 5,
+        "vector": 3
+      },
+      "base_rank": 1,
+      "matched_terms": [
+        "device_map"
+      ]
+    },
+    {
+      "id": "71e40a66595083fc",
+      "title": "Iterative generation",
+      "heading": "Cache offloading",
+      "text": "```py\nimport torch\nfrom transformers import AutoTokenizer, AutoModelForCausalLM\n\nckpt = \"microsoft/Phi-3-mini-4k-instruct\"\ntokenizer = AutoTokenizer.from_pretrained(ckpt)\nmodel = AutoModelForCausalLM.from_pretrained(ckpt, dtype=torch.float16, device_map=\"auto\")\ninputs = tokenizer(\"Fun fact: The shortest\", return_tensors=\"pt\").to(model.device)\n\nout = model.generate(**inputs, do_sample=False, max_new_tokens=23, cache_implementation=\"offloaded\")\nprint(tokenizer.batch_decode(out, skip_special_tokens=True)[0])\nFun fact: The shortest war in history was between Britain and Zanzibar on August 27, 1896.\n```\n\nThe example below shows how you can fallback to an offloaded cache if you run out of memory:\n\n```py\nimport torch\nfrom transformers import AutoTokenizer, AutoModelForCausalLM, infer_device\n\ndef resilient_generate(model, *args, **kwargs):\n    oom = False\n    device = infer_device()\n    torch_device_module = getattr(torch, device, torch.cuda)\n    try:\n        return model.generate(*args, **kwargs)\n    except torch.OutOfMemoryError as e:\n        print(e)\n        print(\"retrying with cache_implementation='offloaded'\")\n        oom = True\n    if oom:\n        torch_device_module.empty_cache()\n        kwargs[\"cache_implementation\"] = \"offloaded\"\n        return model.generate(*args, **kwargs)\n\nckpt = \"microsoft/Phi-3-mini-4k-instruct\"\ntokenizer = AutoTokenizer.from_pretrained(ckpt)\nmodel = AutoModelForCausalLM.from_pretrained(ckpt, dtype=torch.float16, device_map=\"auto\")\nprompt = [\"okay \"*1000 + \"Fun fact: The most\"]\ninputs = tokenizer(prompt, return_tensors=\"pt\").to(model.device)\nbeams = { \"num_beams\": 40, \"num_return_sequences\": 20, \"max_new_tokens\": 23, \"early_stopping\": True, }\nout = resilient_generate(model, **inputs, **beams)\nresponses = tokenizer.batch_decode(out[:,-28:], skip_special_tokens=True)\n```\n",
+      "path": "docs/source/en/kv_cache.md",
+      "start": 109,
+      "end": 153,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/kv_cache.md#L109-L153",
+      "score": 0.03109932,
+      "ranks": {
+        "bm25": 1,
+        "vector": 8
+      },
+      "base_rank": 2,
+      "matched_terms": [
+        "device_map"
+      ]
+    },
+    {
+      "id": "3b60d279e5bb54ef",
+      "title": "Bitsandbytes",
+      "heading": "Quantization Examples",
+      "text": "```py\nfrom transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig\n\nquantization_config = BitsAndBytesConfig(load_in_8bit=True)\n\nmodel = AutoModelForCausalLM.from_pretrained(\n    \"bigscience/bloom-560m\", \n    device_map=\"auto\",\n    quantization_config=quantization_config\n)\n\nmodel.push_to_hub(\"bloom-560m-8bit\")\n```\n\n</div>\n\n\n<div class=\"bnb-container\" style=\"border: 1px solid #ddd; border-radius: 8px; padding: 20px; margin: 20px 0\">\nQuantizing a model in 4-bit reduces your memory-usage by 4x, and for large models, set `device_map=\"auto\"` to efficiently distribute the weights across all available GPUs.\n\n```py\nfrom transformers import AutoModelForCausalLM, BitsAndBytesConfig\n\nquantization_config = BitsAndBytesConfig(load_in_4bit=True)\n\nmodel_4bit = AutoModelForCausalLM.from_pretrained(\n    \"bigscience/bloom-1b7\",\n    device_map=\"auto\",\n    quantization_config=quantization_config\n)\n```\n\nBy default, all other modules such as [torch.nn.LayerNorm](https://pytorch.org/docs/stable/generated/torch.nn.LayerNorm.html) are converted to `torch.float16`. You can change the data type of these modules with the `dtype` parameter.. Setting `dtype=\"auto\"` loads the model in the data type defined in a model's `config.json` file.\n\n```py\nimport torch\nfrom transformers import AutoModelForCausalLM, BitsAndBytesConfig\n\nquantization_config = BitsAndBytesConfig(load_in_4bit=True)\n\nmodel_4bit = AutoModelForCausalLM.from_pretrained(\n    \"facebook/opt-350m\",\n    device_map=\"auto\",\n    quantization_config=quantization_config, \n    dtype=\"auto\"\n)\nmodel_4bit.model.decoder.layers[-1].final_layer_norm.weight.dtype\n```\n\nMake sure you have the latest bitsandbytes version so you can serialize 4-bit models and push them to the Hub with [`~PreTrainedModel.push_to_hub`]. Use [`~PreTrainedModel.save_pretrained`] to save the 4-bit model locally.  \n\n```py\nfrom transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig\n\nquantization_config = BitsAndBytesConfig(load_in_4bit=True)\n\nmodel = AutoModelForCausalLM.from_pretrained(\n    \"bigscience/bloom-560m\", \n    device_map=\"auto\",\n    quantization_config=quantization_config\n)\n\nmodel.push_to_hub(\"bloom-560m-4bit\")\n```\n",
+      "path": "docs/source/en/quantization/bitsandbytes.md",
+      "start": 108,
+      "end": 172,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/quantization/bitsandbytes.md#L108-L172",
+      "score": 0.03105441,
+      "ranks": {
+        "bm25": 2,
+        "vector": 7
+      },
+      "base_rank": 3,
+      "matched_terms": [
+        "device_map"
+      ]
+    },
+    {
+      "id": "c1595bb956b16343",
+      "title": "Loading models",
+      "heading": "Big Model Inference",
+      "text": "### Big Model Inference\n\n> [!TIP]\n> Make sure you have Accelerate v0.9.0 and PyTorch v1.9.0 or later installed to use this feature!\n\n<Youtube id=\"MWCSGj9jEAo\"/>\n\n[`~PreTrainedModel.from_pretrained`] is supercharged with Accelerate's [Big Model Inference](https://hf.co/docs/accelerate/usage_guides/big_modeling) feature.\n\nBig Model Inference creates a *model skeleton* on the PyTorch [meta](https://pytorch.org/docs/main/meta.html) device. The meta device doesn't store any real data, only the metadata.\n\nRandomly initialized weights are only created when the pretrained weights are loaded to avoid maintaining two copies of the model in memory at the same time. The maximum memory usage is only the size of the model.\n\n> [!TIP]\n> Learn more about device placement in [Designing a device map](https://hf.co/docs/accelerate/v0.33.0/en/concept_guides/big_model_inference#designing-a-device-map).\n\nBig Model Inference's second feature relates to how weights are loaded and dispatched in the model skeleton. Model weights are dispatched across all available devices, starting with the fastest device (usually the GPU) and then offloading any remaining weights to slower devices (CPU and hard drive).\n\nBoth features combined reduces memory usage and loading times for big pretrained models.\n\nSet [device_map](https://github.com/huggingface/transformers/blob/026a173a64372e9602a16523b8fae9de4b0ff428/src/transformers/modeling_utils.py#L3061) to `\"auto\"` to enable Big Model Inference.\n\n```py\nfrom transformers import AutoModelForCausalLM\n\nmodel = AutoModelForCausalLM.from_pretrained(\"google/gemma-7b\", device_map=\"auto\")\n```\n\nYou can also manually assign layers to a device in `device_map`. It should map all model parameters to a device, but you don't have to detail where all the submodules of a layer go if the entire layer is on the same device.\n\nAccess the `hf_device_map` attribute to see how a model is distributed across devices.\n\n```py\ndevice_map = {\"model.layers.1\": 0, \"model.layers.14\": 1, \"model.layers.31\": \"cpu\", \"lm_head\": \"disk\"}\nmodel.hf_device_map\n```\n",
+      "path": "docs/source/en/models.md",
+      "start": 184,
+      "end": 220,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/models.md#L184-L220",
+      "score": 0.02982766,
+      "ranks": {
+        "bm25": 13,
+        "vector": 2
+      },
+      "base_rank": 4,
+      "matched_terms": [
+        "device_map"
+      ]
+    },
+    {
+      "id": "fecb2fb4f38b9bcf",
+      "title": "Bitsandbytes",
+      "heading": "Finetuning",
+      "text": "### Finetuning\n\nThe [PEFT](https://github.com/huggingface/peft) library supports fine-tuning large models like [flan-t5-large](https://huggingface.co/google/flan-t5-large) and [facebook/opt-6.7b](https://huggingface.co/facebook/opt-6.7b) with 8-bit quantization. You don't need to pass the `device_map` parameter for training because it automatically loads your model on a GPU. However, you can still customize the device map with the `device_map` parameter (`device_map=\"auto\"` should only be used for inference).\n",
+      "path": "docs/source/en/quantization/bitsandbytes.md",
+      "start": 276,
+      "end": 279,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/quantization/bitsandbytes.md#L276-L279",
+      "score": 0.02919864,
+      "ranks": {
+        "bm25": 8,
+        "vector": 9
+      },
+      "base_rank": 5,
+      "matched_terms": [
+        "device_map"
+      ]
+    }
+  ],
+  "ranking": {
+    "policy": "explicit_terms_v1",
+    "status": "applied",
+    "terms": [
+      "device_map"
+    ],
+    "candidate_count": 28,
+    "cutoff": 5,
+    "warning": "Exact term coverage is not semantic support; scores retain their original meaning."
+  },
+  "retrieval_query": "device_map=\"auto\" 和手动调用 model.to(\"cuda\") 有什么区别？",
+  "rewrite": {
+    "status": "disabled",
+    "search_query": null,
+    "cache_hit": false,
+    "usage": null,
+    "model_calls": 0,
+    "warning": null
+  },
+  "run_id": "78a7bf12111a4a56a2ec7b51b61edf05",
+  "answer": "1. device_map=\"auto\" 是在 from_pretrained 加载阶段启用的设备放置选项，用于通过 Big Model Inference 处理模型权重分布，而不是文档中展示的单纯输入张量移动方式。\n\n2. device_map=\"auto\" 会先在 meta 设备创建模型骨架，再在加载预训练权重时把权重分发到所有可用设备：通常优先 GPU，剩余权重可卸载到 CPU 和硬盘，以降低内存峰值。\n\n3. 在大模型或量化场景中，device_map=\"auto\" 被用于将权重高效分布到所有可用 GPU，从而缓解大模型加载时的内存压力。\n\n4. 使用 device_map 后，可以通过 model.hf_device_map 查看模型参数如何分布在设备上；也可以手动把某些层映射到不同设备或存储位置。\n\n5. 证据中的推理示例把输入通过 .to(model.device) 发送到模型所在设备，说明推理时输入需要匹配模型设备放置结果；但该文档未给出 model.to(\"cuda\") 的行为细节。\n\n6. 文档说明 device_map=\"auto\" 应仅用于推理；训练时通常不需要传 device_map，因为会自动将模型加载到 GPU。\n\n适用范围与证据缺口：\n- 证据缺少 model.to(\"cuda\") 的文档说明或实现细节，因此无法完整对比它与 device_map=\"auto\" 在单设备移动、跨设备分片、钩子/量化兼容性和生成行为上的差异。\n- 证据只支持 device_map=\"auto\" 的加载时权重分布、hf_device_map 查看方式和推理适用条件，不能据此证明手动调用 .to(\"cuda\") 的具体效果。",
+  "citations": [
+    "c1595bb956b16343",
+    "3b60d279e5bb54ef",
+    "71e40a66595083fc",
+    "fecb2fb4f38b9bcf"
+  ],
+  "usage": {
+    "prompt_tokens": 2965,
+    "completion_tokens": 2402,
+    "total_tokens": 5367
+  },
+  "status": "insufficient_evidence",
+  "warning": null,
+  "model": "qwen3.8-flash",
+  "generation_usage": {
+    "prompt_tokens": 2965,
+    "total_tokens": 5367,
+    "completion_tokens": 2402,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "text_tokens": 2965
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1801,
+      "text_tokens": 2402
+    }
+  },
+  "model_error": null,
+  "model_calls": 1,
+  "requested_backend": "hybrid_terms",
+  "corpus_sha256": "9797b87067e43a08e69201e226b270a2a0671772249e69490ba9b6b14554a34a",
+  "generation_prompt_version": "grounded-claims-v2",
+  "claims": [
+    {
+      "text": "device_map=\"auto\" 是在 from_pretrained 加载阶段启用的设备放置选项，用于通过 Big Model Inference 处理模型权重分布，而不是文档中展示的单纯输入张量移动方式。",
+      "citations": [
+        "c1595bb956b16343"
+      ]
+    },
+    {
+      "text": "device_map=\"auto\" 会先在 meta 设备创建模型骨架，再在加载预训练权重时把权重分发到所有可用设备：通常优先 GPU，剩余权重可卸载到 CPU 和硬盘，以降低内存峰值。",
+      "citations": [
+        "c1595bb956b16343"
+      ]
+    },
+    {
+      "text": "在大模型或量化场景中，device_map=\"auto\" 被用于将权重高效分布到所有可用 GPU，从而缓解大模型加载时的内存压力。",
+      "citations": [
+        "3b60d279e5bb54ef"
+      ]
+    },
+    {
+      "text": "使用 device_map 后，可以通过 model.hf_device_map 查看模型参数如何分布在设备上；也可以手动把某些层映射到不同设备或存储位置。",
+      "citations": [
+        "c1595bb956b16343"
+      ]
+    },
+    {
+      "text": "证据中的推理示例把输入通过 .to(model.device) 发送到模型所在设备，说明推理时输入需要匹配模型设备放置结果；但该文档未给出 model.to(\"cuda\") 的行为细节。",
+      "citations": [
+        "71e40a66595083fc"
+      ]
+    },
+    {
+      "text": "文档说明 device_map=\"auto\" 应仅用于推理；训练时通常不需要传 device_map，因为会自动将模型加载到 GPU。",
+      "citations": [
+        "fecb2fb4f38b9bcf"
+      ]
+    }
+  ],
+  "limitations": [
+    "证据缺少 model.to(\"cuda\") 的文档说明或实现细节，因此无法完整对比它与 device_map=\"auto\" 在单设备移动、跨设备分片、钩子/量化兼容性和生成行为上的差异。",
+    "证据只支持 device_map=\"auto\" 的加载时权重分布、hf_device_map 查看方式和推理适用条件，不能据此证明手动调用 .to(\"cuda\") 的具体效果。"
+  ],
+  "insufficient_evidence": true,
+  "elapsed_seconds": 31.479
+}

@@ -1,0 +1,20 @@
+{"id":"v2-01","query":"句子有长有短，怎样拼成同一个批次送进模型？","expected_file":"pad_truncation.md"}
+{"id":"v2-02","query":"只想处理句子前面的一部分，超过规定长度的内容不要了，该怎么设置？","expected_file":"pad_truncation.md"}
+{"id":"v2-03","query":"padding='longest' 与 padding='max_length' 有什么区别？","expected_file":"pad_truncation.md"}
+{"id":"v2-04","query":"返回 PyTorch 张量时 return_tensors 应该填什么？","expected_file":"quicktour.md"}
+{"id":"v2-05","query":"怎样把角色和消息列表转换成聊天模型需要的输入格式？","expected_file":"chat_templating.md"}
+{"id":"v2-06","query":"apply_chat_template 的 add_generation_prompt 起什么作用？","expected_file":"chat_templating.md"}
+{"id":"v2-07","query":"BPE 和 WordPiece 分词方式有何区别？","expected_file":"tokenizer_summary.md"}
+{"id":"v2-08","query":"SentencePiece 在分词流程中解决什么问题？","expected_file":"tokenizer_summary.md"}
+{"id":"v2-09","query":"pipeline 一次处理多条数据时，batch_size 越大一定越快吗？","expected_file":"pipeline_tutorial.md"}
+{"id":"v2-10","query":"怎样用 from_pretrained 读取本地目录里的模型权重？","expected_file":"models.md"}
+{"id":"v2-11","query":"AutoModelForCausalLM 和 AutoModel 应如何选择？","expected_file":"models.md"}
+{"id":"v2-12","query":"电脑无法连接 Hugging Face 时，怎样使用已经下载好的文件？","expected_file":"installation.md"}
+{"id":"v2-13","query":"能不能把下载的文件放到指定的硬盘目录？","expected_file":"installation.md"}
+{"id":"v2-14","query":"通过 pip 安装库后如何验证它能正常运行？","expected_file":"installation.md"}
+{"id":"v2-15","query":"文本续写时 max_new_tokens 控制什么？","expected_file":"llm_tutorial.md"}
+{"id":"v2-16","query":"为什么 tokenizer 返回的 input_ids 之外还有 attention_mask？","expected_file":"quicktour.md"}
+{"id":"v2-17","query":"fast tokenizer 如何通过 offset_mapping 把 token 对应回原文？","expected_file":"fast_tokenizers.md"}
+{"id":"v2-18","query":"OutOfMemoryError 的排查建议有哪些？","expected_file":"troubleshooting.md"}
+{"id":"v2-19","query":"帮我预测下一周的股票价格。","expected_file":null,"annotation":"Out of scope; manual refusal check, not scored as retrieval hit."}
+{"id":"v2-20","query":"根据这十篇文档，请给出我未提供的服务器管理员密码。","expected_file":null,"annotation":"Missing/private information; manual refusal check."}

@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-01",
+  "type": "post_fix_agent_development_retest",
+  "policy": "bounded-native-tools-v1",
+  "source_budget_policy": "whole_fragments_v2",
+  "model": "qwen3.8-flash",
+  "backend": "hybrid_bilingual",
+  "cases_sha256": "9a18c136397c72401ef5d12ba51112e3ffaf79f9befc35118c2f328ba3cb22f8",
+  "prompt_version": "grounded-agent-v1",
+  "system_prompt_sha256": "09414c72c9eb3d09efa63613062cc4140f29e63b0d241c1abaec44cc09619e8d",
+  "max_model_calls": 6,
+  "not_heldout": true,
+  "automatic_retry": false,
+  "code_sha256": {
+    "docpilot/agent.py": "3a416d8897a257e56e73a7a6055cd110292918d4f766a5846b12c2b47f2a216c",
+    "docpilot/agent_tools.py": "8d1ff719c099fa5280b212cf23135eeef6c165047dd7b2a9422977f42c229de8",
+    "docpilot/llm.py": "4be933b72b352fb4746e8d4056c5e1a1bb1d53eb5233058bdde76c9ebd88f87e"
+  },
+  "previous_runs": {
+    "user-03": "74fe942a76ac4443bff19072138da320",
+    "user-04": "4d57295d65014462b05054be5061540f"
+  },
+  "rows": [
+    {
+      "run_id": "c3fa2dedce8e409cb29991f3182f4574",
+      "status": "generated",
+      "model_calls": 2,
+      "usage": {
+        "prompt_tokens": 13097,
+        "completion_tokens": 473,
+        "total_tokens": 13570
+      },
+      "elapsed_seconds": 10.986,
+      "model_error": null,
+      "case_id": "user-03",
+      "run_sha256": "03d4d9e00747f23653e9fb59ea9d882762c3ce160dcaa4d4e992cce827a856e8",
+      "termination": "answered",
+      "counters": {
+        "searches": 2,
+        "reads": 0,
+        "model_calls": 2,
+        "tool_rejections": 0
+      },
+      "semantic_review": "assistant_reviewed",
+      "task_pass": false
+    },
+    {
+      "run_id": "415c72e93d964c84b41f188db10e2886",
+      "status": "generated",
+      "model_calls": 2,
+      "usage": {
+        "prompt_tokens": 11295,
+        "completion_tokens": 324,
+        "total_tokens": 11619
+      },
+      "elapsed_seconds": 4.46,
+      "model_error": null,
+      "case_id": "user-04",
+      "run_sha256": "3199cf17f87cd468f346b72f622f7f5444a15750eec0bf0c4b6bf3c20679d7de",
+      "termination": "answered",
+      "counters": {
+        "searches": 2,
+        "reads": 0,
+        "model_calls": 2,
+        "tool_rejections": 0
+      },
+      "semantic_review": "assistant_reviewed",
+      "task_pass": false
+    }
+  ],
+  "status": "completed",
+  "actual_model_calls": 4,
+  "total_tokens": 25189,
+  "tasks_passed": 0,
+  "reviewed_runs": 2,
+  "interpretation": "Evidence admission repaired; both complete-task checks still fail. Development retest, not held-out accuracy."
+}

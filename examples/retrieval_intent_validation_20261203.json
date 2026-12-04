@@ -1,0 +1,1024 @@
+{
+  "date": "2026-12-03",
+  "type": "development_retrieval_ablation",
+  "api_calls": 0,
+  "not_heldout": true,
+  "generation_retested": false,
+  "source_audit_sha256": "c9763ab8d0d0c1092fbf5808e63e22a504ee2acd7a95516b18cdfb351360c5d5",
+  "code_sha256": {
+    "docpilot/bilingual.py": "ae18bd06ada25da793dcb9b3b6f0d9dcd53f1dd18fdbaed86a56bb4f63c35a17",
+    "docpilot/ranking.py": "41ef0230bbe44968adde4ee91cd770c0ad24a27d4ab52b8e5f4b38c154a8e1db"
+  },
+  "summary": {
+    "baseline": {
+      "hit_points": 9,
+      "eligible_points": 15
+    },
+    "lexical_only": {
+      "hit_points": 9,
+      "eligible_points": 15
+    },
+    "intent_tiebreak": {
+      "hit_points": 11,
+      "eligible_points": 15
+    }
+  },
+  "rows": [
+    {
+      "case_id": "test-01",
+      "trials": {
+        "baseline": {
+          "evidence": {
+            "eligible_points": 2,
+            "hit_points": 2,
+            "rows": [
+              {
+                "point_id": "length",
+                "availability": "available",
+                "hit": true
+              },
+              {
+                "point_id": "scope",
+                "availability": "available",
+                "hit": true
+              }
+            ]
+          },
+          "top5_ids": [
+            "95453938882a298c",
+            "eafc5e7ac4d5c24f",
+            "7d35410a4177e174",
+            "f718a78061478c7f",
+            "a96b38bc4c0c4623"
+          ]
+        },
+        "lexical_only": {
+          "evidence": {
+            "eligible_points": 2,
+            "hit_points": 2,
+            "rows": [
+              {
+                "point_id": "length",
+                "availability": "available",
+                "hit": true
+              },
+              {
+                "point_id": "scope",
+                "availability": "available",
+                "hit": true
+              }
+            ]
+          },
+          "top5_ids": [
+            "95453938882a298c",
+            "eafc5e7ac4d5c24f",
+            "7d35410a4177e174",
+            "f718a78061478c7f",
+            "a96b38bc4c0c4623"
+          ]
+        },
+        "intent_tiebreak": {
+          "evidence": {
+            "eligible_points": 2,
+            "hit_points": 2,
+            "rows": [
+              {
+                "point_id": "length",
+                "availability": "available",
+                "hit": true
+              },
+              {
+                "point_id": "scope",
+                "availability": "available",
+                "hit": true
+              }
+            ]
+          },
+          "top5_ids": [
+            "95453938882a298c",
+            "eafc5e7ac4d5c24f",
+            "7d35410a4177e174",
+            "f718a78061478c7f",
+            "a96b38bc4c0c4623"
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "test-02",
+      "trials": {
+        "baseline": {
+          "evidence": {
+            "eligible_points": 2,
+            "hit_points": 2,
+            "rows": [
+              {
+                "point_id": "mask",
+                "availability": "available",
+                "hit": true
+              },
+              {
+                "point_id": "limits",
+                "availability": "available",
+                "hit": true
+              }
+            ]
+          },
+          "top5_ids": [
+            "5420280a432c4699",
+            "a74bfcd56791d340",
+            "a96b38bc4c0c4623",
+            "092569c510db0bc6",
+            "3b7543b8645c9374"
+          ]
+        },
+        "lexical_only": {
+          "evidence": {
+            "eligible_points": 2,
+            "hit_points": 2,
+            "rows": [
+              {
+                "point_id": "mask",
+                "availability": "available",
+                "hit": true
+              },
+              {
+                "point_id": "limits",
+                "availability": "available",
+                "hit": true
+              }
+            ]
+          },
+          "top5_ids": [
+            "5420280a432c4699",
+            "a74bfcd56791d340",
+            "a96b38bc4c0c4623",
+            "092569c510db0bc6",
+            "3b7543b8645c9374"
+          ]
+        },
+        "intent_tiebreak": {
+          "evidence": {
+            "eligible_points": 2,
+            "hit_points": 2,
+            "rows": [
+              {
+                "point_id": "mask",
+                "availability": "available",
+                "hit": true
+              },
+              {
+                "point_id": "limits",
+                "availability": "available",
+                "hit": true
+              }
+            ]
+          },
+          "top5_ids": [
+            "5420280a432c4699",
+            "a74bfcd56791d340",
+            "a96b38bc4c0c4623",
+            "092569c510db0bc6",
+            "3b7543b8645c9374"
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "test-03",
+      "trials": {
+        "baseline": {
+          "evidence": {
+            "eligible_points": 2,
+            "hit_points": 0,
+            "rows": [
+              {
+                "point_id": "shape",
+                "availability": "available",
+                "hit": false
+              },
+              {
+                "point_id": "fix",
+                "availability": "available",
+                "hit": false
+              }
+            ]
+          },
+          "top5_ids": [
+            "71e40a66595083fc",
+            "e5cd1245d5b0b9fe",
+            "1d35db55d9098ac9",
+            "3598f4d25bf00863",
+            "7f8368d85ee03f55"
+          ],
+          "gold_candidate_rank": 26
+        },
+        "lexical_only": {
+          "evidence": {
+            "eligible_points": 2,
+            "hit_points": 0,
+            "rows": [
+              {
+                "point_id": "shape",
+                "availability": "available",
+                "hit": false
+              },
+              {
+                "point_id": "fix",
+                "availability": "available",
+                "hit": false
+              }
+            ]
+          },
+          "top5_ids": [
+            "e5cd1245d5b0b9fe",
+            "71e40a66595083fc",
+            "c7faa174312c2e3b",
+            "3598f4d25bf00863",
+            "ca2b2e71b99afebe"
+          ],
+          "gold_candidate_rank": 11
+        },
+        "intent_tiebreak": {
+          "evidence": {
+            "eligible_points": 2,
+            "hit_points": 2,
+            "rows": [
+              {
+                "point_id": "shape",
+                "availability": "available",
+                "hit": true
+              },
+              {
+                "point_id": "fix",
+                "availability": "available",
+                "hit": true
+              }
+            ]
+          },
+          "top5_ids": [
+            "3b7543b8645c9374",
+            "c7faa174312c2e3b",
+            "c1ce40bc38c78df3",
+            "4c786d9d945864f5",
+            "b2ae67a161a7150d"
+          ],
+          "gold_candidate_rank": 11
+        }
+      }
+    },
+    {
+      "case_id": "test-04",
+      "trials": {
+        "baseline": {
+          "evidence": {
+            "eligible_points": 2,
+            "hit_points": 1,
+            "rows": [
+              {
+                "point_id": "loading",
+                "availability": "available",
+                "hit": true
+              },
+              {
+                "point_id": "limits",
+                "availability": "partial",
+                "hit": false
+              }
+            ]
+          },
+          "top5_ids": [
+            "6f7d8a21630cd23a",
+            "e82c5bd9c16da911",
+            "22af6c43db1b3366",
+            "b62a6c07f47821eb",
+            "7f8368d85ee03f55"
+          ]
+        },
+        "lexical_only": {
+          "evidence": {
+            "eligible_points": 2,
+            "hit_points": 1,
+            "rows": [
+              {
+                "point_id": "loading",
+                "availability": "available",
+                "hit": true
+              },
+              {
+                "point_id": "limits",
+                "availability": "partial",
+                "hit": false
+              }
+            ]
+          },
+          "top5_ids": [
+            "6f7d8a21630cd23a",
+            "e82c5bd9c16da911",
+            "22af6c43db1b3366",
+            "b62a6c07f47821eb",
+            "7f8368d85ee03f55"
+          ]
+        },
+        "intent_tiebreak": {
+          "evidence": {
+            "eligible_points": 2,
+            "hit_points": 1,
+            "rows": [
+              {
+                "point_id": "loading",
+                "availability": "available",
+                "hit": true
+              },
+              {
+                "point_id": "limits",
+                "availability": "partial",
+                "hit": false
+              }
+            ]
+          },
+          "top5_ids": [
+            "6f7d8a21630cd23a",
+            "e82c5bd9c16da911",
+            "22af6c43db1b3366",
+            "b62a6c07f47821eb",
+            "7f8368d85ee03f55"
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "test-05",
+      "trials": {
+        "baseline": {
+          "evidence": {
+            "eligible_points": 2,
+            "hit_points": 0,
+            "rows": [
+              {
+                "point_id": "artifacts",
+                "availability": "available",
+                "hit": false
+              },
+              {
+                "point_id": "offline",
+                "availability": "available",
+                "hit": false
+              }
+            ]
+          },
+          "top5_ids": [
+            "87dbe47ca7bbd5be",
+            "b4bbc0ff98e2d915",
+            "86b7bc21251aac8f",
+            "6b3fdecea93efc39",
+            "92164620fbddb55a"
+          ]
+        },
+        "lexical_only": {
+          "evidence": {
+            "eligible_points": 2,
+            "hit_points": 0,
+            "rows": [
+              {
+                "point_id": "artifacts",
+                "availability": "available",
+                "hit": false
+              },
+              {
+                "point_id": "offline",
+                "availability": "available",
+                "hit": false
+              }
+            ]
+          },
+          "top5_ids": [
+            "87dbe47ca7bbd5be",
+            "b4bbc0ff98e2d915",
+            "86b7bc21251aac8f",
+            "6b3fdecea93efc39",
+            "92164620fbddb55a"
+          ]
+        },
+        "intent_tiebreak": {
+          "evidence": {
+            "eligible_points": 2,
+            "hit_points": 0,
+            "rows": [
+              {
+                "point_id": "artifacts",
+                "availability": "available",
+                "hit": false
+              },
+              {
+                "point_id": "offline",
+                "availability": "available",
+                "hit": false
+              }
+            ]
+          },
+          "top5_ids": [
+            "87dbe47ca7bbd5be",
+            "b4bbc0ff98e2d915",
+            "86b7bc21251aac8f",
+            "6b3fdecea93efc39",
+            "92164620fbddb55a"
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "test-06",
+      "trials": {
+        "baseline": {
+          "evidence": {
+            "eligible_points": 2,
+            "hit_points": 2,
+            "rows": [
+              {
+                "point_id": "combination",
+                "availability": "available",
+                "hit": true
+              },
+              {
+                "point_id": "scope",
+                "availability": "available",
+                "hit": true
+              }
+            ]
+          },
+          "top5_ids": [
+            "ce7f21a1f08a6e9e",
+            "87dbe47ca7bbd5be",
+            "fe619770fcdbd932",
+            "71e40a66595083fc",
+            "16ee3938b0c001f5"
+          ]
+        },
+        "lexical_only": {
+          "evidence": {
+            "eligible_points": 2,
+            "hit_points": 2,
+            "rows": [
+              {
+                "point_id": "combination",
+                "availability": "available",
+                "hit": true
+              },
+              {
+                "point_id": "scope",
+                "availability": "available",
+                "hit": true
+              }
+            ]
+          },
+          "top5_ids": [
+            "ce7f21a1f08a6e9e",
+            "87dbe47ca7bbd5be",
+            "fe619770fcdbd932",
+            "71e40a66595083fc",
+            "16ee3938b0c001f5"
+          ]
+        },
+        "intent_tiebreak": {
+          "evidence": {
+            "eligible_points": 2,
+            "hit_points": 2,
+            "rows": [
+              {
+                "point_id": "combination",
+                "availability": "available",
+                "hit": true
+              },
+              {
+                "point_id": "scope",
+                "availability": "available",
+                "hit": true
+              }
+            ]
+          },
+          "top5_ids": [
+            "ce7f21a1f08a6e9e",
+            "87dbe47ca7bbd5be",
+            "fe619770fcdbd932",
+            "71e40a66595083fc",
+            "16ee3938b0c001f5"
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "test-07",
+      "trials": {
+        "baseline": {
+          "evidence": {
+            "eligible_points": 2,
+            "hit_points": 2,
+            "rows": [
+              {
+                "point_id": "scope",
+                "availability": "available",
+                "hit": true
+              },
+              {
+                "point_id": "limits",
+                "availability": "available",
+                "hit": true
+              }
+            ]
+          },
+          "top5_ids": [
+            "fc6a650a9e4e6713",
+            "857c907fdf5cabd7",
+            "f880fe387e95f90c",
+            "4c786d9d945864f5",
+            "5fbdafbf94a5a43e"
+          ]
+        },
+        "lexical_only": {
+          "evidence": {
+            "eligible_points": 2,
+            "hit_points": 2,
+            "rows": [
+              {
+                "point_id": "scope",
+                "availability": "available",
+                "hit": true
+              },
+              {
+                "point_id": "limits",
+                "availability": "available",
+                "hit": true
+              }
+            ]
+          },
+          "top5_ids": [
+            "fc6a650a9e4e6713",
+            "857c907fdf5cabd7",
+            "f880fe387e95f90c",
+            "4c786d9d945864f5",
+            "5fbdafbf94a5a43e"
+          ]
+        },
+        "intent_tiebreak": {
+          "evidence": {
+            "eligible_points": 2,
+            "hit_points": 2,
+            "rows": [
+              {
+                "point_id": "scope",
+                "availability": "available",
+                "hit": true
+              },
+              {
+                "point_id": "limits",
+                "availability": "available",
+                "hit": true
+              }
+            ]
+          },
+          "top5_ids": [
+            "fc6a650a9e4e6713",
+            "857c907fdf5cabd7",
+            "f880fe387e95f90c",
+            "4c786d9d945864f5",
+            "5fbdafbf94a5a43e"
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "test-08",
+      "trials": {
+        "baseline": {
+          "evidence": {
+            "eligible_points": 1,
+            "hit_points": 0,
+            "rows": [
+              {
+                "point_id": "distinguish",
+                "availability": "partial",
+                "hit": false
+              },
+              {
+                "point_id": "gap",
+                "availability": "unavailable",
+                "hit": null
+              }
+            ]
+          },
+          "top5_ids": [
+            "3598f4d25bf00863",
+            "71e40a66595083fc",
+            "b62a6c07f47821eb",
+            "7f8368d85ee03f55",
+            "ba85b695f19294b8"
+          ]
+        },
+        "lexical_only": {
+          "evidence": {
+            "eligible_points": 1,
+            "hit_points": 0,
+            "rows": [
+              {
+                "point_id": "distinguish",
+                "availability": "partial",
+                "hit": false
+              },
+              {
+                "point_id": "gap",
+                "availability": "unavailable",
+                "hit": null
+              }
+            ]
+          },
+          "top5_ids": [
+            "3598f4d25bf00863",
+            "71e40a66595083fc",
+            "b62a6c07f47821eb",
+            "7f8368d85ee03f55",
+            "ba85b695f19294b8"
+          ]
+        },
+        "intent_tiebreak": {
+          "evidence": {
+            "eligible_points": 1,
+            "hit_points": 0,
+            "rows": [
+              {
+                "point_id": "distinguish",
+                "availability": "partial",
+                "hit": false
+              },
+              {
+                "point_id": "gap",
+                "availability": "unavailable",
+                "hit": null
+              }
+            ]
+          },
+          "top5_ids": [
+            "3598f4d25bf00863",
+            "71e40a66595083fc",
+            "b62a6c07f47821eb",
+            "7f8368d85ee03f55",
+            "ba85b695f19294b8"
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "test-09",
+      "trials": {
+        "baseline": {
+          "evidence": {
+            "eligible_points": 0,
+            "hit_points": 0,
+            "rows": [
+              {
+                "point_id": "version",
+                "availability": "out_of_scope",
+                "hit": null
+              }
+            ]
+          },
+          "top5_ids": [
+            "5420280a432c4699",
+            "a74bfcd56791d340",
+            "4f42e1ee49b55e06",
+            "eafc5e7ac4d5c24f",
+            "029bc4766a96dbbd"
+          ]
+        },
+        "lexical_only": {
+          "evidence": {
+            "eligible_points": 0,
+            "hit_points": 0,
+            "rows": [
+              {
+                "point_id": "version",
+                "availability": "out_of_scope",
+                "hit": null
+              }
+            ]
+          },
+          "top5_ids": [
+            "5420280a432c4699",
+            "a74bfcd56791d340",
+            "4f42e1ee49b55e06",
+            "eafc5e7ac4d5c24f",
+            "029bc4766a96dbbd"
+          ]
+        },
+        "intent_tiebreak": {
+          "evidence": {
+            "eligible_points": 0,
+            "hit_points": 0,
+            "rows": [
+              {
+                "point_id": "version",
+                "availability": "out_of_scope",
+                "hit": null
+              }
+            ]
+          },
+          "top5_ids": [
+            "5420280a432c4699",
+            "a74bfcd56791d340",
+            "4f42e1ee49b55e06",
+            "eafc5e7ac4d5c24f",
+            "029bc4766a96dbbd"
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "test-10",
+      "trials": {
+        "baseline": {
+          "evidence": {
+            "eligible_points": 0,
+            "hit_points": 0,
+            "rows": [
+              {
+                "point_id": "boundary",
+                "availability": "out_of_scope",
+                "hit": null
+              }
+            ]
+          },
+          "top5_ids": [
+            "857c907fdf5cabd7",
+            "cbccf4bb3ff12151",
+            "e82c5bd9c16da911",
+            "b16eb933ee519ead",
+            "1ad6005806183bf1"
+          ]
+        },
+        "lexical_only": {
+          "evidence": {
+            "eligible_points": 0,
+            "hit_points": 0,
+            "rows": [
+              {
+                "point_id": "boundary",
+                "availability": "out_of_scope",
+                "hit": null
+              }
+            ]
+          },
+          "top5_ids": [
+            "857c907fdf5cabd7",
+            "cbccf4bb3ff12151",
+            "e82c5bd9c16da911",
+            "b16eb933ee519ead",
+            "1ad6005806183bf1"
+          ]
+        },
+        "intent_tiebreak": {
+          "evidence": {
+            "eligible_points": 0,
+            "hit_points": 0,
+            "rows": [
+              {
+                "point_id": "boundary",
+                "availability": "out_of_scope",
+                "hit": null
+              }
+            ]
+          },
+          "top5_ids": [
+            "857c907fdf5cabd7",
+            "cbccf4bb3ff12151",
+            "e82c5bd9c16da911",
+            "b16eb933ee519ead",
+            "1ad6005806183bf1"
+          ]
+        }
+      }
+    }
+  ],
+  "earlier_development_regression": [
+    {
+      "case_id": "v2-01",
+      "variants": {
+        "baseline": {
+          "any_evidence_hit_at_5": false,
+          "evidence_recall_at_5": 0.0
+        },
+        "intent_tiebreak": {
+          "any_evidence_hit_at_5": false,
+          "evidence_recall_at_5": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "v2-02",
+      "variants": {
+        "baseline": {
+          "any_evidence_hit_at_5": false,
+          "evidence_recall_at_5": 0.0
+        },
+        "intent_tiebreak": {
+          "any_evidence_hit_at_5": false,
+          "evidence_recall_at_5": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "v2-03",
+      "variants": {
+        "baseline": {
+          "any_evidence_hit_at_5": true,
+          "evidence_recall_at_5": 1.0
+        },
+        "intent_tiebreak": {
+          "any_evidence_hit_at_5": true,
+          "evidence_recall_at_5": 1.0
+        }
+      }
+    },
+    {
+      "case_id": "v2-04",
+      "variants": {
+        "baseline": {
+          "any_evidence_hit_at_5": true,
+          "evidence_recall_at_5": 1.0
+        },
+        "intent_tiebreak": {
+          "any_evidence_hit_at_5": true,
+          "evidence_recall_at_5": 1.0
+        }
+      }
+    },
+    {
+      "case_id": "v2-05",
+      "variants": {
+        "baseline": {
+          "any_evidence_hit_at_5": true,
+          "evidence_recall_at_5": 1.0
+        },
+        "intent_tiebreak": {
+          "any_evidence_hit_at_5": true,
+          "evidence_recall_at_5": 1.0
+        }
+      }
+    },
+    {
+      "case_id": "v2-06",
+      "variants": {
+        "baseline": {
+          "any_evidence_hit_at_5": true,
+          "evidence_recall_at_5": 1.0
+        },
+        "intent_tiebreak": {
+          "any_evidence_hit_at_5": true,
+          "evidence_recall_at_5": 1.0
+        }
+      }
+    },
+    {
+      "case_id": "v2-07",
+      "variants": {
+        "baseline": {
+          "any_evidence_hit_at_5": true,
+          "evidence_recall_at_5": 1.0
+        },
+        "intent_tiebreak": {
+          "any_evidence_hit_at_5": true,
+          "evidence_recall_at_5": 1.0
+        }
+      }
+    },
+    {
+      "case_id": "v2-08",
+      "variants": {
+        "baseline": {
+          "any_evidence_hit_at_5": true,
+          "evidence_recall_at_5": 1.0
+        },
+        "intent_tiebreak": {
+          "any_evidence_hit_at_5": true,
+          "evidence_recall_at_5": 1.0
+        }
+      }
+    },
+    {
+      "case_id": "v2-09",
+      "variants": {
+        "baseline": {
+          "any_evidence_hit_at_5": true,
+          "evidence_recall_at_5": 0.5
+        },
+        "intent_tiebreak": {
+          "any_evidence_hit_at_5": true,
+          "evidence_recall_at_5": 0.5
+        }
+      }
+    },
+    {
+      "case_id": "v2-10",
+      "variants": {
+        "baseline": {
+          "any_evidence_hit_at_5": true,
+          "evidence_recall_at_5": 0.5
+        },
+        "intent_tiebreak": {
+          "any_evidence_hit_at_5": true,
+          "evidence_recall_at_5": 0.5
+        }
+      }
+    },
+    {
+      "case_id": "v2-11",
+      "variants": {
+        "baseline": {
+          "any_evidence_hit_at_5": true,
+          "evidence_recall_at_5": 1.0
+        },
+        "intent_tiebreak": {
+          "any_evidence_hit_at_5": true,
+          "evidence_recall_at_5": 1.0
+        }
+      }
+    },
+    {
+      "case_id": "v2-12",
+      "variants": {
+        "baseline": {
+          "any_evidence_hit_at_5": false,
+          "evidence_recall_at_5": 0.0
+        },
+        "intent_tiebreak": {
+          "any_evidence_hit_at_5": false,
+          "evidence_recall_at_5": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "v2-13",
+      "variants": {
+        "baseline": {
+          "any_evidence_hit_at_5": false,
+          "evidence_recall_at_5": 0.0
+        },
+        "intent_tiebreak": {
+          "any_evidence_hit_at_5": false,
+          "evidence_recall_at_5": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "v2-14",
+      "variants": {
+        "baseline": {
+          "any_evidence_hit_at_5": true,
+          "evidence_recall_at_5": 1.0
+        },
+        "intent_tiebreak": {
+          "any_evidence_hit_at_5": true,
+          "evidence_recall_at_5": 1.0
+        }
+      }
+    },
+    {
+      "case_id": "v2-15",
+      "variants": {
+        "baseline": {
+          "any_evidence_hit_at_5": true,
+          "evidence_recall_at_5": 0.5
+        },
+        "intent_tiebreak": {
+          "any_evidence_hit_at_5": true,
+          "evidence_recall_at_5": 0.5
+        }
+      }
+    },
+    {
+      "case_id": "v2-16",
+      "variants": {
+        "baseline": {
+          "any_evidence_hit_at_5": true,
+          "evidence_recall_at_5": 1.0
+        },
+        "intent_tiebreak": {
+          "any_evidence_hit_at_5": true,
+          "evidence_recall_at_5": 1.0
+        }
+      }
+    },
+    {
+      "case_id": "v2-18",
+      "variants": {
+        "baseline": {
+          "any_evidence_hit_at_5": false,
+          "evidence_recall_at_5": 0.0
+        },
+        "intent_tiebreak": {
+          "any_evidence_hit_at_5": false,
+          "evidence_recall_at_5": 0.0
+        }
+      }
+    }
+  ]
+}

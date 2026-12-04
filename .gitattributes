@@ -1,0 +1,11 @@
+# Hash-bound fixtures and licenses must retain their exact original bytes.
+*.json -text
+*.jsonl -text
+licenses/* -text
+LICENSE -text
+*.py text eol=lf
+*.md text eol=lf
+*.js text eol=lf
+*.cjs text eol=lf
+*.html text eol=lf
+*.txt text eol=lf

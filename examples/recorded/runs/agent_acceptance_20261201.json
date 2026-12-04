@@ -1,0 +1,36 @@
+{
+  "policy": "bounded-native-tools-v1",
+  "cases_sha256": "9a18c136397c72401ef5d12ba51112e3ffaf79f9befc35118c2f328ba3cb22f8",
+  "not_heldout": true,
+  "max_generation_calls": 6,
+  "rows": [
+    {
+      "case_id": "user-03",
+      "run_id": "74fe942a76ac4443bff19072138da320",
+      "run_sha256": "83373cad3fae363265a8df2044da7326c66907488c114c4c7fb09615c75292ae",
+      "status": "insufficient_evidence",
+      "model_calls": 3,
+      "usage": {
+        "prompt_tokens": 12440,
+        "completion_tokens": 337,
+        "total_tokens": 12777
+      },
+      "termination": "answered_with_gap",
+      "semantic_review": "pending"
+    },
+    {
+      "case_id": "user-04",
+      "run_id": "4d57295d65014462b05054be5061540f",
+      "run_sha256": "e5f3590978840596aad086ec0430f5c25162888be25412ccb398ff07ff3299e8",
+      "status": "generated",
+      "model_calls": 2,
+      "usage": {
+        "prompt_tokens": 8198,
+        "completion_tokens": 430,
+        "total_tokens": 8628
+      },
+      "termination": "answered",
+      "semantic_review": "pending"
+    }
+  ]
+}

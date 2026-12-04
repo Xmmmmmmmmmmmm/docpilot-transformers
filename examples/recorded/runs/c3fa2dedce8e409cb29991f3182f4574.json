@@ -1,0 +1,346 @@
+{
+  "run_id": "c3fa2dedce8e409cb29991f3182f4574",
+  "query": "do_sample、temperature 和 top_p 分别怎样影响生成结果？",
+  "retrieval_query": "do_sample、temperature 和 top_p 分别怎样影响生成结果？",
+  "version": "v4.57.1",
+  "mode": "bounded_agent",
+  "requested_backend": "hybrid_bilingual",
+  "model": "qwen3.8-flash",
+  "status": "generated",
+  "answer": "1. `do_sample=True` 启用多项式采样，根据完整词表的概率分布随机选择下一个 token；默认 `do_sample=False` 使用贪心搜索，直接选最可能的 token。\n\n2. `temperature` 用于调节下一个 token 的概率，并控制采样随机性；文档建议创意任务使用较高值（如 >0.8），需要“思考”的任务使用较低值（如 <0.4）。该参数要求 `do_sample=True`。\n\n3. `top_p` 仅在小于 1 时生效：只保留累计概率达到 `top_p` 或更高的最小高概率 token 集合进行生成；默认值为 1.0。它通常与采样配合使用，但当前证据未明确说明 `top_p` 是否硬性要求 `do_sample=True`。\n\n适用范围与证据缺口：\n- 现有片段没有给出 `top_p` 与 `do_sample` 的强制依赖关系，也没有展示 `top_p` 的独立代码示例。\n- 关于 temperature 的具体数值建议来自常见选项说明，并非对所有模型都适用的固定阈值。",
+  "claims": [
+    {
+      "text": "`do_sample=True` 启用多项式采样，根据完整词表的概率分布随机选择下一个 token；默认 `do_sample=False` 使用贪心搜索，直接选最可能的 token。",
+      "citations": [
+        "0f18df791a9cbbbf",
+        "ce7f21a1f08a6e9e",
+        "8000fcea81208ae4"
+      ]
+    },
+    {
+      "text": "`temperature` 用于调节下一个 token 的概率，并控制采样随机性；文档建议创意任务使用较高值（如 >0.8），需要“思考”的任务使用较低值（如 <0.4）。该参数要求 `do_sample=True`。",
+      "citations": [
+        "955e40266061ca8a",
+        "ce7f21a1f08a6e9e",
+        "be1bc349e3c2b81d"
+      ]
+    },
+    {
+      "text": "`top_p` 仅在小于 1 时生效：只保留累计概率达到 `top_p` 或更高的最小高概率 token 集合进行生成；默认值为 1.0。它通常与采样配合使用，但当前证据未明确说明 `top_p` 是否硬性要求 `do_sample=True`。",
+      "citations": [
+        "955e40266061ca8a"
+      ]
+    }
+  ],
+  "limitations": [
+    "现有片段没有给出 `top_p` 与 `do_sample` 的强制依赖关系，也没有展示 `top_p` 的独立代码示例。",
+    "关于 temperature 的具体数值建议来自常见选项说明，并非对所有模型都适用的固定阈值。"
+  ],
+  "citations": [
+    "0f18df791a9cbbbf",
+    "ce7f21a1f08a6e9e",
+    "8000fcea81208ae4",
+    "955e40266061ca8a",
+    "be1bc349e3c2b81d"
+  ],
+  "usage": {
+    "prompt_tokens": 13097,
+    "completion_tokens": 473,
+    "total_tokens": 13570
+  },
+  "model_calls": 2,
+  "model_error": null,
+  "warning": null,
+  "generation_prompt_version": "grounded-agent-v1",
+  "corpus_sha256": "9797b87067e43a08e69201e226b270a2a0671772249e69490ba9b6b14554a34a",
+  "rewrite": {
+    "status": "disabled",
+    "model_calls": 0,
+    "usage": null
+  },
+  "agent": {
+    "policy": "bounded-native-tools-v1",
+    "source_budget_policy": "whole_fragments_v2",
+    "request_options": {
+      "enable_thinking": false
+    },
+    "transport": "native_tool_calls",
+    "limits": {
+      "model_calls": 3,
+      "searches": 2,
+      "reads": 1,
+      "source_chars": 18000,
+      "deadline_seconds": 120
+    },
+    "events": [
+      {
+        "step": 1,
+        "event": "initial_retrieval",
+        "phase": "initial_retrieval",
+        "source_ids": [
+          "955e40266061ca8a",
+          "029bc4766a96dbbd",
+          "be1bc349e3c2b81d",
+          "ce7f21a1f08a6e9e",
+          "1d35db55d9098ac9"
+        ],
+        "excluded": []
+      },
+      {
+        "step": 2,
+        "event": "model_request",
+        "phase": "decision",
+        "tool_choice": "auto"
+      },
+      {
+        "step": 3,
+        "event": "tool_result",
+        "phase": "tool",
+        "name": "search_docs",
+        "arguments": {
+          "query": "top_p nucleus sampling do_sample temperature generation strategies"
+        },
+        "source_ids": [
+          "0f18df791a9cbbbf",
+          "955e40266061ca8a",
+          "fe619770fcdbd932",
+          "8000fcea81208ae4",
+          "be1bc349e3c2b81d"
+        ]
+      },
+      {
+        "step": 4,
+        "event": "model_request",
+        "phase": "decision",
+        "tool_choice": "auto"
+      },
+      {
+        "step": 5,
+        "event": "final_answer",
+        "phase": "finished",
+        "citation_ids": [
+          "0f18df791a9cbbbf",
+          "ce7f21a1f08a6e9e",
+          "8000fcea81208ae4",
+          "955e40266061ca8a",
+          "be1bc349e3c2b81d"
+        ]
+      }
+    ],
+    "phase": "finished",
+    "termination_reason": "answered",
+    "source_exclusions": [],
+    "counters": {
+      "searches": 2,
+      "reads": 0,
+      "model_calls": 2,
+      "tool_rejections": 0
+    }
+  },
+  "lexical_expansion": {
+    "policy": "zh_generation_terms_v2",
+    "status": "no_matches",
+    "matches": [],
+    "vector_query_changed": false,
+    "model_calls": 0
+  },
+  "embedding_model": "intfloat/multilingual-e5-small",
+  "results": [
+    {
+      "id": "955e40266061ca8a",
+      "title": "GenerationConfig parameter documentation",
+      "heading": "",
+      "text": "        temperature (`float`, *optional*, defaults to 1.0):\n            The value used to module the next token probabilities. This value is set in a model's `generation_config.json` file. If it isn't set, the default value is 1.0\n        top_k (`int`, *optional*, defaults to 50):\n            The number of highest probability vocabulary tokens to keep for top-k-filtering. This value is set in a model's `generation_config.json` file. If it isn't set, the default value is 50.\n        top_p (`float`, *optional*, defaults to 1.0):\n            If set to float < 1, only the smallest set of most probable tokens with probabilities that add up to\n            `top_p` or higher are kept for generation. This value is set in a model's `generation_config.json` file. If it isn't set, the default value is 1.0\n        min_p (`float`, *optional*):\n            Minimum token probability, which will be scaled by the probability of the most likely token. It must be a\n            value between 0 and 1. Typical values are in the 0.01-0.2 range, comparably selective as setting `top_p` in\n            the 0.99-0.8 range (use the opposite of normal `top_p` values).\n        typical_p (`float`, *optional*, defaults to 1.0):\n            Local typicality measures how similar the conditional probability of predicting a target token next is to\n            the expected conditional probability of predicting a random token next, given the partial text already\n            generated. If set to float < 1, the smallest set of the most locally typical tokens with probabilities that\n            add up to `typical_p` or higher are kept for generation. See [this\n            paper](https://huggingface.co/papers/2202.00666) for more details.\n        epsilon_cutoff (`float`, *optional*, defaults to 0.0):\n            If set to float strictly between 0 and 1, only tokens with a conditional probability greater than\n            `epsilon_cutoff` will be sampled. In the paper, suggested values range from 3e-4 to 9e-4, depending on the\n            size of the model. See [Truncation Sampling as Language Model\n            Desmoothing](https://huggingface.co/papers/2210.15191) for more details.\n        eta_cutoff (`float`, *optional*, defaults to 0.0):\n            Eta sampling is a hybrid of locally typical sampling and epsilon sampling. If set to float strictly between\n            0 and 1, a token is only considered if it is greater than either `eta_cutoff` or `sqrt(eta_cutoff) *\n            exp(-entropy(softmax(next_token_logits)))`. The latter term is intuitively the expected next token\n            probability, scaled by `sqrt(eta_cutoff)`. In the paper, suggested values range from 3e-4 to 2e-3,\n            depending on the size of the model. See [Truncation Sampling as Language Model\n            Desmoothing](https://huggingface.co/papers/2210.15191) for more details.\n        repetition_penalty (`float`, *optional*, defaults to 1.0):\n            The parameter for repetition penalty. 1.0 means no penalty. See [this\n            paper](https://huggingface.co/papers/1909.05858) for more details.\n        encoder_repetition_penalty (`float`, *optional*, defaults to 1.0):\n            The parameter for encoder_repetition_penalty. An exponential penalty on sequences that are not in the\n            original input. 1.0 means no penalty.\n        length_penalty (`float`, *optional*, defaults to 1.0):\n            Exponential penalty to the length that is used with beam-based generation. It is applied as an exponent to\n            the sequence length, which in turn is used to divide the score of the sequence. Since the score is the log\n            likelihood of the sequence (i.e. negative), `length_penalty` > 0.0 promotes longer sequences, while\n            `length_penalty` < 0.0 encourages shorter sequences.\n        no_repeat_ngram_size (`int`, *optional*, defaults to 0):\n            If set to int > 0, all ngrams of that size can only occur once.\n        bad_words_ids (`list[list[int]]`, *optional*):\n            List of list of token ids that are not allowed to be generated. Check\n            [`~generation.NoBadWordsLogitsProcessor`] for further documentation and examples.\n        renormalize_logits (`bool`, *optional*, defaults to `False`):\n            Whether to renormalize the logits after applying all the logits processors (including the custom\n            ones). It's highly recommended to set this flag to `True` as the search algorithms suppose the score logits\n            are normalized but some logit processors break the normalization.\n        forced_bos_token_id (`int`, *optional*, defaults to `model.config.forced_bos_token_id`):\n            The id of the token to force as the first generated token after the `decoder_start_token_id`. Useful for\n            multilingual models like [mBART](../model_doc/mbart) where the first generated token needs to be the target\n            language token.\n        forced_eos_token_id (`int` or list[int]`, *optional*, defaults to `model.config.forced_eos_token_id`):\n            The id of the token to force as the last generated token when `max_length` is reached. Optionally, use a\n            list to set multiple *end-of-sequence* tokens.\n        remove_invalid_values (`bool`, *optional*, defaults to `model.config.remove_invalid_values`):\n            Whether to remove possible *nan* and *inf* outputs of the model to prevent the generation method to crash.\n            Note that using `remove_invalid_values` can slow down generation.\n        exponential_decay_length_penalty (`tuple(int, float)`, *optional*):\n            This Tuple adds an exponentially increasing length penalty, after a certain amount of tokens have been\n            generated. The tuple shall consist of: `(start_index, decay_factor)` where `start_index` indicates where\n            penalty starts and `decay_factor` represents the factor of exponential decay\n        suppress_tokens (`list[int]`, *optional*):\n            A list of tokens that will be suppressed at generation. The `SuppressTokens` logit processor will set their\n            log probs to `-inf` so that they are not sampled.\n        begin_suppress_tokens  (`list[int]`, *optional*):\n            A list of tokens that will be suppressed at the beginning of the generation. The `SuppressBeginTokens` logit\n            processor will set their log probs to `-inf` so that they are not sampled.\n        sequence_bias (`dict[tuple[int], float]`, *optional*)):\n            Dictionary that maps a sequence of tokens to its bias term. Positive biases increase the odds of the\n            sequence being selected, while negative biases do the opposite. Check\n            [`~generation.SequenceBiasLogitsProcessor`] for further documentation and examples.\n        token_healing (`bool`, *optional*, defaults to `False`):\n            Heal tail tokens of prompts by replacing them with their appropriate extensions.\n            This enhances the quality of completions for prompts affected by greedy tokenization bias.\n        guidance_scale (`float`, *optional*):\n            The guidance scale for classifier free guidance (CFG). CFG is enabled by setting `guidance_scale > 1`.\n            Higher guidance scale encourages the model to generate samples that are more closely linked to the input\n            prompt, usually at the expense of poorer quality.\n        watermarking_config (`BaseWatermarkingConfig` or `dict`, *optional*):\n            Arguments used to watermark the model outputs by adding a small bias to randomly selected set of \"green\"\n            tokens. See the docs of [`SynthIDTextWatermarkingConfig`] and [`WatermarkingConfig`] for more\n            details. If passed as `Dict`, it will be converted to a `WatermarkingConfig` internally.\n",
+      "path": "src/transformers/generation/configuration_utils.py",
+      "start": 159,
+      "end": 243,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "api_source_reference",
+      "oversized": true,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/src/transformers/generation/configuration_utils.py#L159-L243",
+      "score": 0.03125763,
+      "ranks": {
+        "bm25": 5,
+        "vector": 3
+      },
+      "base_rank": 1,
+      "matched_terms": [
+        "temperature",
+        "top_p"
+      ]
+    },
+    {
+      "id": "029bc4766a96dbbd",
+      "title": "Generation strategies",
+      "heading": "Speculative decoding",
+      "text": "```py\nfrom transformers import AutoModelForCausalLM, AutoTokenizer\n\ntokenizer = AutoTokenizer.from_pretrained(\"HuggingFaceTB/SmolLM-1.7B\")\nmodel = AutoModelForCausalLM.from_pretrained(\"HuggingFaceTB/SmolLM-1.7B\")\nassistant_model = AutoModelForCausalLM.from_pretrained(\"HuggingFaceTB/SmolLM-135M\")\ninputs = tokenizer(\"Hugging Face is an open-source company\", return_tensors=\"pt\")\n\noutputs = model.generate(**inputs, assistant_model=assistant_model, do_sample=True, temperature=0.5)\ntokenizer.batch_decode(outputs, skip_special_tokens=True)\n'Hugging Face is an open-source company that is dedicated to creating a better world through technology.'\n```\n",
+      "path": "docs/source/en/generation_strategies.md",
+      "start": 145,
+      "end": 157,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/generation_strategies.md#L145-L157",
+      "score": 0.01639344,
+      "ranks": {
+        "bm25": 1
+      },
+      "base_rank": 7,
+      "matched_terms": [
+        "do_sample",
+        "temperature"
+      ]
+    },
+    {
+      "id": "be1bc349e3c2b81d",
+      "title": "Generation strategies",
+      "heading": "Speculative decoding",
+      "text": "### Speculative decoding\n\n[Speculative](https://hf.co/papers/2211.17192) or assistive decoding isn't a search or sampling strategy. Instead, speculative decoding adds a second smaller model to generate candidate tokens. The main model verifies the candidate tokens in a single `forward` pass, which speeds up the decoding process overall. This method is especially useful for LLMs where it can be more costly and slower to generate tokens. Refer to the [speculative decoding](./llm_optims#speculative-decoding) guide to learn more.\n\nCurrently, only greedy search and multinomial sampling are supported with speculative decoding. Batched inputs aren't supported either.\n\nEnable speculative decoding with the `assistant_model` parameter. You'll notice the fastest speed up with an assistant model that is much smaller than the main model. Add `do_sample=True` to enable token validation with resampling.\n\n```py\nfrom transformers import AutoModelForCausalLM, AutoTokenizer\n\ntokenizer = AutoTokenizer.from_pretrained(\"HuggingFaceTB/SmolLM-1.7B\")\nmodel = AutoModelForCausalLM.from_pretrained(\"HuggingFaceTB/SmolLM-1.7B\")\nassistant_model = AutoModelForCausalLM.from_pretrained(\"HuggingFaceTB/SmolLM-135M\")\ninputs = tokenizer(\"Hugging Face is an open-source company\", return_tensors=\"pt\")\n\noutputs = model.generate(**inputs, assistant_model=assistant_model)\ntokenizer.batch_decode(outputs, skip_special_tokens=True)\n'Hugging Face is an open-source company that provides a platform for developers to build and deploy machine'\n```\n\nSpeculative decoding is also supported in [`Pipeline`] with the `assistant_model` parameter.\n\n```python\nfrom transformers import pipeline\nimport torch\n\npipe = pipeline(\n    \"text-generation\",\n    model=\"meta-llama/Llama-3.1-8B\",\n    assistant_model=\"meta-llama/Llama-3.2-1B\",\n    dtype=torch.bfloat16\n)\npipe_output = pipe(\"Once upon a time, \", max_new_tokens=50, do_sample=False)\npipe_output[0][\"generated_text\"]\n```\n\nAdd the `temperature` parameter to control sampling randomness. For speculative decoding, a lower temperature may improve latency.\n",
+      "path": "docs/source/en/generation_strategies.md",
+      "start": 100,
+      "end": 144,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/generation_strategies.md#L100-L144",
+      "score": 0.01612903,
+      "ranks": {
+        "bm25": 2
+      },
+      "base_rank": 10,
+      "matched_terms": [
+        "do_sample",
+        "temperature"
+      ]
+    },
+    {
+      "id": "ce7f21a1f08a6e9e",
+      "title": "Text generation",
+      "heading": "Common Options",
+      "text": "## Common Options\n\n[`~GenerationMixin.generate`] is a powerful tool that can be heavily customized. This can be daunting for a new users. This section contains a list of popular generation options that you can define in most text generation tools in Transformers: [`~GenerationMixin.generate`], [`GenerationConfig`], `pipelines`, the `chat` CLI, ...\n\n| Option name | Type | Simplified description |\n|---|---|---|\n| `max_new_tokens` | `int` | Controls the maximum generation length. Be sure to define it, as it usually defaults to a small value. |\n| `do_sample` | `bool` | Defines whether generation will sample the next token (`True`), or is greedy instead (`False`). Most use cases should set this flag to `True`. Check [this guide](./generation_strategies) for more information. |\n| `temperature` | `float` | How unpredictable the next selected token will be. High values (`>0.8`) are good for creative tasks, low values (e.g. `<0.4`) for tasks that require \"thinking\". Requires `do_sample=True`. |\n| `num_beams` | `int` | When set to `>1`, activates the beam search algorithm. Beam search is good on input-grounded tasks. Check [this guide](./generation_strategies) for more information. |\n| `repetition_penalty` | `float` | Set it to `>1.0` if you're seeing the model repeat itself often. Larger values apply a larger penalty. |\n| `eos_token_id` | `list[int]` | The token(s) that will cause generation to stop. The default value is usually good, but you can specify a different token. |\n",
+      "path": "docs/source/en/llm_tutorial.md",
+      "start": 146,
+      "end": 158,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/llm_tutorial.md#L146-L158",
+      "score": 0.01587302,
+      "ranks": {
+        "bm25": 3
+      },
+      "base_rank": 11,
+      "matched_terms": [
+        "do_sample",
+        "temperature"
+      ]
+    },
+    {
+      "id": "1d35db55d9098ac9",
+      "title": "Iterative generation",
+      "heading": "Default cache",
+      "text": "## Default cache\n\nThe [`DynamicCache`] is the default cache class for all models. It allows the cache size to grow dynamically in order to store an increasing number of keys and values as generation progresses.\n\nNote that for models using sliding window attention (Mistral, Gemma2,...) or chunked attention (Llama4), the cache will stop growing when the layers using these types of attention have reached their maximum size (the sliding window or chunk size).\n\nDisable the cache by configuring `use_cache=False` in [`~GenerationMixin.generate`].\n\n```py\nimport torch\nfrom transformers import AutoTokenizer, AutoModelForCausalLM\n\ntokenizer = AutoTokenizer.from_pretrained(\"meta-llama/Llama-2-7b-chat-hf\")\nmodel = AutoModelForCausalLM.from_pretrained(\"meta-llama/Llama-2-7b-chat-hf\", dtype=torch.float16, device_map=\"auto\")\ninputs = tokenizer(\"I like rock music because\", return_tensors=\"pt\").to(model.device)\n\nmodel.generate(**inputs, do_sample=False, max_new_tokens=20, use_cache=False)\n```\n\nCache classes can also be initialized first before calling and passing it to the models [past_key_values](https://hf.co/docs/transformers/internal/generation_utils#transformers.generation.GenerateDecoderOnlyOutput.past_key_values) parameter. This can be useful for more fine-grained control, or more advanced usage such as context caching.\n\nIn most cases, it's easier to define the cache strategy in the [cache_implementation](https://hf.co/docs/transformers/main_classes/text_generation#transformers.GenerationConfig.cache_implementation) parameter.\n\n```py\nimport torch\nfrom transformers import AutoTokenizer, AutoModelForCausalLM, DynamicCache\n\ntokenizer = AutoTokenizer.from_pretrained(\"meta-llama/Llama-2-7b-chat-hf\")\nmodel = AutoModelForCausalLM.from_pretrained(\"meta-llama/Llama-2-7b-chat-hf\", dtype=torch.float16, device_map=\"auto\")\ninputs = tokenizer(\"I like rock music because\", return_tensors=\"pt\").to(model.device)\n\npast_key_values = DynamicCache(config=model.config)\nout = model.generate(**inputs, do_sample=False, max_new_tokens=20, past_key_values=past_key_values)\n```\n",
+      "path": "docs/source/en/kv_cache.md",
+      "start": 33,
+      "end": 67,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/kv_cache.md#L33-L67",
+      "score": 0.02970951,
+      "ranks": {
+        "bm25": 11,
+        "vector": 4
+      },
+      "base_rank": 2,
+      "matched_terms": [
+        "do_sample"
+      ]
+    },
+    {
+      "id": "0f18df791a9cbbbf",
+      "title": "Generation strategies",
+      "heading": "Sampling",
+      "text": "### Sampling\n\nSampling, or multinomial sampling, randomly selects a token based on the probability distribution over the entire model's vocabulary (as opposed to the most likely token, as in greedy search). This means every token with a non-zero probability has a chance to be selected. Sampling strategies reduce repetition and can generate more creative and diverse outputs.\n\nEnable multinomial sampling with `do_sample=True` and `num_beams=1`.\n\n```py\nimport torch\nfrom transformers import AutoModelForCausalLM, AutoTokenizer, infer_device\n\ndevice = infer_device()\n\ntokenizer = AutoTokenizer.from_pretrained(\"meta-llama/Llama-2-7b-hf\")\ninputs = tokenizer(\"Hugging Face is an open-source company\", return_tensors=\"pt\").to(device)\n\nmodel = AutoModelForCausalLM.from_pretrained(\"meta-llama/Llama-2-7b-hf\", dtype=torch.float16).to(device)\n# explicitly set to 100 because Llama2 generation length is 4096\noutputs = model.generate(**inputs, max_new_tokens=50, do_sample=True, num_beams=1)\ntokenizer.batch_decode(outputs, skip_special_tokens=True)\n'Hugging Face is an open-source company 🤗\\nWe are open-source and believe that open-source is the best way to build technology. Our mission is to make AI accessible to everyone, and we believe that open-source is the best way to achieve that.'\n```\n",
+      "path": "docs/source/en/generation_strategies.md",
+      "start": 49,
+      "end": 70,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/generation_strategies.md#L49-L70",
+      "score": 0.03200205,
+      "ranks": {
+        "bm25": 3,
+        "vector": 2
+      },
+      "base_rank": 1,
+      "matched_terms": [
+        "do_sample",
+        "generation",
+        "sampling",
+        "strategies"
+      ]
+    },
+    {
+      "id": "fe619770fcdbd932",
+      "title": "Text generation",
+      "heading": "Generation configuration",
+      "text": "## Generation configuration\n\nAll generation settings are contained in [`GenerationConfig`]. In the example above, the generation settings are derived from the `generation_config.json` file of [mistralai/Mistral-7B-v0.1](https://huggingface.co/mistralai/Mistral-7B-v0.1). A default decoding strategy is used when no configuration is saved with a model.\n\nInspect the configuration through the `generation_config` attribute. It only shows values that are different from the default configuration, in this case, the `bos_token_id` and `eos_token_id`.\n\n```py\nfrom transformers import AutoModelForCausalLM\n\nmodel = AutoModelForCausalLM.from_pretrained(\"mistralai/Mistral-7B-v0.1\", device_map=\"auto\")\nmodel.generation_config\nGenerationConfig {\n  \"bos_token_id\": 1,\n  \"eos_token_id\": 2\n}\n```\n\nYou can customize [`~GenerationMixin.generate`] by overriding the parameters and values in [`GenerationConfig`]. See [this section below](#common-options) for commonly adjusted parameters.\n\n```py\n# enable beam search sampling strategy\nmodel.generate(**inputs, num_beams=4, do_sample=True)\n```\n\n[`~GenerationMixin.generate`] can also be extended with external libraries or custom code:\n\n1. the `logits_processor` parameter accepts custom [`LogitsProcessor`] instances for manipulating the next token probability distribution;\n2. the `stopping_criteria` parameters supports custom [`StoppingCriteria`] to stop text generation;\n3. other custom generation methods can be loaded through the `custom_generate` flag ([docs](generation_strategies.md/#custom-decoding-methods)).\n\nRefer to the [Generation strategies](./generation_strategies) guide to learn more about search, sampling, and decoding strategies.\n",
+      "path": "docs/source/en/llm_tutorial.md",
+      "start": 71,
+      "end": 102,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/llm_tutorial.md#L71-L102",
+      "score": 0.03077652,
+      "ranks": {
+        "bm25": 6,
+        "vector": 4
+      },
+      "base_rank": 3,
+      "matched_terms": [
+        "do_sample",
+        "generation",
+        "sampling",
+        "strategies"
+      ]
+    },
+    {
+      "id": "8000fcea81208ae4",
+      "title": "Text generation",
+      "heading": "Decoding strategy",
+      "text": "### Decoding strategy\n\nThe default decoding strategy in [`~GenerationMixin.generate`] is *greedy search*, which selects the next most likely token, unless otherwise specified in a models [`GenerationConfig`]. While this decoding strategy works well for input-grounded tasks (transcription, translation), it is not optimal for more creative use cases (story writing, chat applications).\n\nFor example, enable a [multinomial sampling](./generation_strategies#multinomial-sampling) strategy to generate more diverse outputs. Refer to the [Generation strategy](./generation_strategies) guide for more decoding strategies.\n\n```py\nmodel_inputs = tokenizer([\"I am a cat.\"], return_tensors=\"pt\").to(model.device)\n```\n\n```py\ngenerated_ids = model.generate(**model_inputs)\ntokenizer.batch_decode(generated_ids, skip_special_tokens=True)[0]\n```\n\n```py\ngenerated_ids = model.generate(**model_inputs, do_sample=True)\ntokenizer.batch_decode(generated_ids, skip_special_tokens=True)[0]\n```\n",
+      "path": "docs/source/en/llm_tutorial.md",
+      "start": 192,
+      "end": 217,
+      "version": "v4.57.1",
+      "revision": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "source_kind": "guide",
+      "oversized": false,
+      "url": "https://github.com/huggingface/transformers/blob/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/docs/source/en/llm_tutorial.md#L192-L217",
+      "score": 0.03076923,
+      "ranks": {
+        "bm25": 5,
+        "vector": 5
+      },
+      "base_rank": 4,
+      "matched_terms": [
+        "do_sample",
+        "generation",
+        "sampling",
+        "strategies"
+      ]
+    }
+  ],
+  "elapsed_seconds": 10.986,
+  "insufficient_evidence": false
+}

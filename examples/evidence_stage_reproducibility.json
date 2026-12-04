@@ -1,0 +1,121 @@
+{
+  "stage": "evidence_ledger_development",
+  "date": "2026-12-01",
+  "status": "passed",
+  "model_api_calls": 0,
+  "credentials_removed": true,
+  "bootstrap": {
+    "status": "prepared",
+    "files": 33,
+    "chunks": 293,
+    "index_sha256": "9797b87067e43a08e69201e226b270a2a0671772249e69490ba9b6b14554a34a",
+    "api_calls": 0,
+    "network_downloads": 0,
+    "source": "local_verified_cache"
+  },
+  "vectors": {
+    "model": "intfloat/multilingual-e5-small",
+    "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "preprocessing": "e5-prefix-mean-normalized-window512-stride64-v1",
+    "model_sha256": "ca456c06b3a9505ddfd9131408916dd79290368331e7d76bb621f1cba6bc8665",
+    "corpus_sha256": "9797b87067e43a08e69201e226b270a2a0671772249e69490ba9b6b14554a34a",
+    "vector_sha256": "e0f06a776c618b52dbfcbb1a454bdff6d9e1fc7b4853bbd1742d831a7e5e8a04",
+    "dimensions": 384,
+    "chunks": 293,
+    "windows": 386,
+    "elapsed_seconds": 52.381
+  },
+  "model_acquisition": "verified_cached_files_no_weight_redownload",
+  "http_smoke": "passed",
+  "steps": [
+    {
+      "name": "create_venv",
+      "exit_code": 0,
+      "seconds": 4.894
+    },
+    {
+      "name": "credential_check",
+      "exit_code": 0,
+      "seconds": 0.159
+    },
+    {
+      "name": "bootstrap",
+      "exit_code": 0,
+      "seconds": 0.294
+    },
+    {
+      "name": "restore_demo",
+      "exit_code": 0,
+      "seconds": 0.224
+    },
+    {
+      "name": "prepare_review",
+      "exit_code": 0,
+      "seconds": 0.179
+    },
+    {
+      "name": "score_answers",
+      "exit_code": 0,
+      "seconds": 0.241
+    },
+    {
+      "name": "score_evidence",
+      "exit_code": 0,
+      "seconds": 0.235
+    },
+    {
+      "name": "stdlib_tests",
+      "exit_code": 0,
+      "seconds": 1.037
+    },
+    {
+      "name": "frontend_tests",
+      "exit_code": 0,
+      "seconds": 0.175
+    },
+    {
+      "name": "keyword_query",
+      "exit_code": 0,
+      "seconds": 0.181
+    },
+    {
+      "name": "install_vector",
+      "exit_code": 0,
+      "seconds": 36.729
+    },
+    {
+      "name": "pip_check",
+      "exit_code": 0,
+      "seconds": 0.688
+    },
+    {
+      "name": "dependency_freeze",
+      "exit_code": 0,
+      "seconds": 0.431
+    },
+    {
+      "name": "build_vectors",
+      "exit_code": 0,
+      "seconds": 57.292
+    },
+    {
+      "name": "full_tests",
+      "exit_code": 0,
+      "seconds": 1.412
+    },
+    {
+      "name": "vector_query",
+      "exit_code": 0,
+      "seconds": 4.031
+    },
+    {
+      "name": "bilingual_comparison",
+      "exit_code": 0,
+      "seconds": 5.258
+    }
+  ],
+  "tested_runtime_files_match_at_check_time": true,
+  "tested_source_archive_sha256": "e7fa680be62d0fc6df4f122e8e927f2d83dc47a385719b744cb8559d9a80a2ca",
+  "runtime": "Windows / Python 3.13 / fresh venv and CPU dependencies",
+  "note": "Uses verified cached raw sources/model weights. Real model quality result is recorded separately."
+}
