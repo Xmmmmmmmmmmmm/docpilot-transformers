@@ -30,7 +30,9 @@ class BootstrapTests(unittest.TestCase):
     def test_clean_initialization_needs_no_prior_annotations_or_model(self):
         with tempfile.TemporaryDirectory() as folder:
             root,cache,recipe=self.fixture(folder)
-            with patch('docpilot.corpus.ROOT',root),patch('docpilot.corpus.DATA',root/'data'),patch('docpilot.corpus.get') as network:
+            # Exercise an alias for the same directory, as on Windows short paths.
+            root_alias=root/'..'/root.name
+            with patch('docpilot.corpus.ROOT',root_alias),patch('docpilot.corpus.DATA',root_alias/'data'),patch('docpilot.corpus.get') as network:
                 result=bootstrap(cache)
                 self.assertEqual(result['chunks'],1)
                 self.assertEqual(result['index_sha256'],recipe['expected_index_sha256'])

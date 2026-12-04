@@ -19,7 +19,7 @@ def checked_path(base, relative):
 
 
 def bootstrap(source_dir=None):
-    root, data = corpus.ROOT, corpus.DATA
+    root, data = corpus.ROOT.resolve(), corpus.DATA.resolve()
     recipe = json.loads((root/'evaluation/corpus_recipe.json').read_text(encoding='utf-8'))
     if not re.fullmatch(r'[0-9a-f]{40}',recipe['revision']):
         raise ValueError('Recipe revision must be a full commit')
